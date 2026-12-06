@@ -26,7 +26,7 @@ jobs:
 
       - name: Estä yksityisten lähteiden päätyminen repoon
         run: |
-          if git ls-files | grep -E '^tuotanto/.*/lahteet/(alkuperaiset|kasitellyt|snapshots)/'; then
+          if git ls-files | grep -E '^tuotanto/.*/lahteet/(alkuperaiset|kasitellyt|snapshots)/' | grep -v '/\.gitkeep$'; then
             echo "Virhe: yksityisiä lähdetiedostoja on commitoitu." >&2
             exit 1
           fi
