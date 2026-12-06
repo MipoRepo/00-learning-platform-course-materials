@@ -1,45 +1,43 @@
 ---
-title: Fast English – lähteet
+title: "Fast English (B1 → C2) – Tehokurssi – lähteet"
 ---
 
 # Julkinen lähdeluettelo
 
-Tämä sivu näyttää kurssin lähteet julkisesti. Sivu generoidaan rekisteristä `tuotanto/kurssit/fast-english-b1-c2/lahteet/lahderekisteri.json` työkalulla `koosta_sivut.py` (HUB-035).
+Kurssin **Fast English (B1 → C2) – Tehokurssi** julkinen lähdeluettelo. Sivu generoidaan rekisteristä `tuotanto/kurssit/fast-english-b1-c2/lahteet/lahderekisteri.json` työkalulla `koosta_sivut.py`.
+
+!!! warning "Generoitu sivu"
+    Älä muokkaa tätä sivua käsin. Muutokset tehdään lähderekisteriin, minkä jälkeen sivu generoidaan uudelleen.
 
 !!! info "Mitä julkisesti näytetään"
-    Vain kentät, joiden `public_citation` sallii näyttämisen. Alkuperäiset tiedostot, purettu teksti ja snapshotit eivät ole julkisia eivätkä gitissä.
+    Vain lähteet, joiden `public_citation` on `true`. Alkuperäiset tiedostot, purettu teksti, snapshotit ja tiedostopolut eivät ole julkisia eivätkä gitissä.
 
 ## Rekisterin tila
 
 | Kohde | Arvo |
 | :--- | :--- |
-| Rekisteri | `lahderekisteri.json` |
 | Lähteitä | 0 |
-| Tarkistettu | 0 |
+| Ihmisen tarkistamia | 0 |
 | Julkisesti viitattavia | 0 |
-| Päivitetty | 5.12.2026 |
+| Rekisterin päiväys | 6.12.2026 |
 
 ## Lähteet
 
-| ID | Tyyppi | Otsikko | Tekijä / julkaisija | Lisenssi | Julkinen viittaus |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| – | – | Ei lähteitä vielä | – | – | – |
+| ID | Tyyppi | Otsikko | Tekijä / julkaisija | Lisenssi | Lähde | Noudettu |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| – | – | Ei julkisia lähteitä vielä | – | – | – | – |
 
-## Lähdekentät
+## Julkiset lähdekentät
 
 | Kenttä | Merkitys |
 | :--- | :--- |
 | `source_id` | Pysyvä tunnus, esimerkiksi `SRC-0001` |
-| `type` | `file`, `web`, `connector` tai `AI` |
-| `format` | `pdf`, `txt`, `md`, `docx` tai `html` |
+| `type`, `format` | Lähteen tyyppi ja tiedostomuoto |
 | `title` | Lähteen nimi |
 | `author`, `publisher` | Tekijä ja julkaisija |
 | `license` | Lisenssi tai käyttöoikeus |
-| `original_location` | Alkuperäinen polku tai URL |
-| `retrieved_at`, `published_at` | Nouto- ja julkaisupäivä (ISO 8601) |
-| `original_sha256` | Alkuperäisen tiedoston tiiviste |
-| `extraction_status` | `onnistui`, `osittainen`, `epaonnistui` tai `vaatii_tarkistuksen` |
-| `review_status` | `tarkistamatta`, `ihminen_tarkistanut` tai `hylatty` |
+| `published_at`, `retrieved_at` | Julkaisu- ja noutopäivä |
+| `review_status` | Ihmisen tarkistuksen tila |
 | `public_citation` | Saako lähteen näyttää julkisesti |
 
 ## Lisenssit
@@ -48,3 +46,5 @@ Tämä sivu näyttää kurssin lähteet julkisesti. Sivu generoidaan rekisterist
 - Epäselvä lisenssi estää julkaisun.
 - Pitkät lainaukset pidetään yksityisessä `kasitellyt/`-kansiossa.
 - Julkinen sisältö kirjoitetaan omin sanoin.
+
+Takaisin [kurssisivulle](index.md).

@@ -1,9 +1,9 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.4  
+**Versio:** 1.5  
 **Päiväys:** 6.12.2026  
-**Tila:** Toteutus käynnissä – runko ja sivusto valmiina  
+**Tila:** Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina  
 **Omistaja:** Mikko  
 **Päämäärä:** yksi kurssi alusta loppuun ja vienti app-repoon
 
@@ -147,7 +147,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-032 | Toteuta web-nouto ja snapshot | P1 | HUB-031 | done | 6.12.2026 | URL, päiväys, snapshot, robots- ja virhetiedot. |
 | HUB-033 | Toteuta rekisterin luku ja kirjoitus | P0 | HUB-018 | done | 6.12.2026 | Idempotentti, validoi kentät eikä ylikirjoita. |
 | HUB-034 | Toteuta poimintaraportti | P1 | HUB-031 | done | 6.12.2026 | Sivut, tyhjät, virheet ja epävarmat kohdat. |
-| HUB-035 | Toteuta `koosta_sivut.py` | P1 | HUB-018, HUB-023 | todo | 5.12.2026 | Katalogi ja julkinen lähdeluettelo generoituvat. |
+| HUB-035 | Toteuta `koosta_sivut.py` | P1 | HUB-018, HUB-023 | done | 6.12.2026 | Katalogi ja julkinen lähdeluettelo generoituvat. |
 | HUB-036 | Kirjoita testit ja fixturet | P1 | HUB-031 | done | 6.12.2026 | PDF, DOCX, TXT ja web-testi; ei verkkoa CI:ssä. |
 | HUB-037 | Aja pilottilähteet | P0 | HUB-031, HUB-036 | todo | 5.12.2026 | Kaikki pilottilähteet rekisterissä ja purettu. |
 | HUB-038 | Tee ihmisen laadunvarmistus | P0 | HUB-037 | todo | 5.12.2026 | Epävarmat poiminnat merkitty ja tarkistettu. |
@@ -190,6 +190,8 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-065 | Ota GitHub Pages käyttöön | P1 | HUB-060 | done | 6.12.2026 | Julkinen URL toimii. |
 | HUB-066 | Ota branch protection ja CODEOWNERS käyttöön | P1 | HUB-060 | todo | 5.12.2026 | Suojatut tiedostot ja pakollinen CI. |
 | HUB-067 | Tee savutesti | P0 | HUB-056, HUB-065 | todo | 5.12.2026 | Julkinen sivu ja app toimivat. |
+
+Katalogin ja lähdeluetteloiden diff-check on käytössä (`koosta_sivut.py --check`). HUB-062 on siksi osittain valmis; dashboardin check odottaa HUB-045:tä.
 
 ### Vaihe 6 – v1.1 backlog
 
@@ -245,7 +247,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-035** `koosta_sivut.py` ja **HUB-037** pilottilähteet, kun lähdetiedostot on toimitettu.
+Seuraavaksi: **HUB-045** `koosta_todo.py` ja **HUB-037** pilottilähteet, kun lähdetiedostot on toimitettu.
 
 ---
 
@@ -281,3 +283,4 @@ Seuraavaksi: **HUB-035** `koosta_sivut.py` ja **HUB-037** pilottilähteet, kun l
 | 1.2 | 6.12.2026 | MVP-päätökset kirjattu ja MVP lukittu. `scaffold_course.py` toteutettu testeineen. HUB-001, HUB-002 ja HUB-030 valmiina. |
 | 1.3 | 6.12.2026 | `extract_sources.py` toteutettu: PDF/TXT/MD/DOCX/HTML, SHA-256, rekisteri, versioarkisto ja poimintaraportti. 18 testiä vihreänä. HUB-031, HUB-033 ja HUB-034 valmiina; HUB-036 työn alla. |
 | 1.4 | 6.12.2026 | Verkkonouto ja snapshot toteutettu: `urlit.txt`, robots.txt, kokorajat, uudelleenohjaukset, SSRF-esto ja HTTP-virheiden raportointi. 34 testiä vihreänä. HUB-032 ja HUB-036 valmiina. |
+| 1.5 | 6.12.2026 | `koosta_sivut.py` toteutettu: kurssikatalogi ja julkiset lähdeluettelot generoituvat rekistereistä, `--check` estää vanhentuneet sivut ja CI tarkistaa ne. 47 testiä vihreänä. HUB-035 valmis. |

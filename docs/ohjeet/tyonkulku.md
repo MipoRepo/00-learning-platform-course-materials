@@ -22,6 +22,8 @@ Kurssi etenee kymmenen vaiheen läpi. Jokainen vaihe tuottaa näkyvän tuloksen 
 | 8 Vienti | Vie app-repoon | PR ja `export.json` | App-repon CI vihreä |
 | 9 Julkaisu | Deploy ja savutesti | Julkinen kurssi | Kurssi näkyy appissa |
 
+Kun kurssi on luotu tai sen metadata muuttuu, aja `koosta_sivut.py`. Se päivittää kurssikatalogin ja julkiset lähdeluettelot. Älä muokkaa generoituja sivuja käsin.
+
 ## Vaihe 1 – Lähteet
 
 1. Kopioi alkuperäiset tiedostot kansioon `tuotanto/kurssit/<id>/lahteet/alkuperaiset/`.

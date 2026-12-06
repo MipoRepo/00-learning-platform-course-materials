@@ -13,7 +13,7 @@ Tämä kansio sisältää kurssituotannon kahdeksan kanonista työkalua. Työkal
 | `export_course.py` | Vie hyväksytyn kurssin app-repoon | HUB-053 | tulossa |
 | `sync_schema.py` | Generoi JSON Schemat app-repon skeemasta | HUB-050 | tulossa |
 | `koosta_todo.py` | Generoi dashboardin ja TODO-yhteenvedon | HUB-045 | tulossa |
-| `koosta_sivut.py` | Generoi katalogin ja julkiset lähdeluettelot | HUB-035 | tulossa |
+| `koosta_sivut.py` | Generoi katalogin ja julkiset lähdeluettelot | HUB-035 | valmis |
 
 ## Yhteiset periaatteet
 
@@ -45,6 +45,8 @@ py -3 -m unittest discover -s tyokalut/tests -v
 `extract_sources.py`-työkalun testit kattavat TXT-, MD-, PDF-, DOCX- ja HTML-lähteet, tukemattoman formaatin, puuttuvan tiedoston, idempotenssin, `--force`-tilan, `--dry-run`-tilan sekä ihmisen lisäämien metatietojen säilymisen ja vanhan version arkistoinnin. PDF-fixture rakennetaan testissä, joten testit eivät käytä verkkoa.
 
 Verkkonoudon testit käynnistävät paikallisen fixture-palvelimen localhost-osoitteeseen ja kattavat robots.txt-tarkistuksen (sallittu, estetty, puuttuva ja palvelinvirhe), HTTP-virheet, uudelleenohjauksen, sisältötyypit, snapshotin, idempotenssin, `--force`-tilan sekä yksityisverkon ja virheellisen skeeman eston. Ulkoista verkkoa ei käytetä.
+
+`koosta_sivut.py`-työkalun testit kattavat katalogin ja julkisen lähdeluettelon, `public_citation`-suodatuksen, tyhjän rekisterin, idempotenssin, `--check`-tilan, usean kurssin järjestyksen, Markdown-escauksen sekä virheellisen metadatan ja puuttuvan rekisterin. Testit eivät näytä tiedostopolkuja, tiivisteitä tai snapshotteja julkisella sivulla.
 
 ## Riippuvuudet
 

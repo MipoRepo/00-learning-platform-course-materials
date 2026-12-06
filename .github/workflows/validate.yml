@@ -24,6 +24,9 @@ jobs:
       - name: Aja työkalujen testit
         run: python -m unittest discover -s tyokalut/tests -v
 
+      - name: Tarkista generoidut sivut
+        run: python tyokalut/koosta_sivut.py --check
+
       - name: Rakenna sivusto tiukassa tilassa
         run: mkdocs build --strict
 
@@ -41,5 +44,5 @@ jobs:
             exit 1
           fi
 
-  # Skeeman, generoitujen sivujen ja JSON-validoinnin työt lisätään,
-  # kun sync_schema.py, koosta_sivut.py ja validate_course.py on toteutettu.
+  # Skeeman ja JSON-validoinnin työt lisätään,
+  # kun sync_schema.py ja validate_course.py on toteutettu.
