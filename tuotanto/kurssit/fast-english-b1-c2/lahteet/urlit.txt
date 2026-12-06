@@ -1,0 +1,4 @@
+# Verkkolähteet: yksi URL per rivi.
+# Tyhjä rivi ja #-alkuiset rivit ohitetaan.
+# Aja tämän jälkeen:
+#   py -3 tyokalut/extract_sources.py --course fast-english-b1-c2

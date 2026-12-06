@@ -45,6 +45,15 @@ Alkuperäiset lähteet säilytetään paikallisesti tai erillisessä yksityisess
 - Pitkät lainaukset pidetään yksityisessä `kasitellyt/`-kansiossa.
 - Julkinen sisältö kirjoitetaan omin sanoin.
 
+## Verkkonoudon rajat
+
+- Vain `http`- ja `https`-URLit sallitaan; muut skeemat hylätään.
+- Sisäverkkoon, loopbackiin ja link-local-osoitteisiin osoittavat URLit estetään.
+- Uudelleenohjaukset rajataan viiteen ja jokainen kohde-URL tarkistetaan erikseen.
+- Vastauksen enimmäiskoko on 10 Mt ja `robots.txt`-tiedostoa kunnioitetaan.
+- HTTP-virheet, robots-estot ja uudelleenohjaukset kirjataan poimintaraporttiin.
+- Snapshot tallennetaan uutena versiona, ei ylikirjoittaen.
+
 ## Tekoälyn oma tieto
 
 Tekoälyn oma tieto merkitään `AI`-tyypiksi ja `vaatii_tarkistuksen`-tilaan. Sille ei keksitä lähdeviitettä. Ihminen tarkistaa väitteen ennen hyväksyntää.

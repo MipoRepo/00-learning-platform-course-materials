@@ -25,12 +25,13 @@ Kurssi etenee kymmenen vaiheen läpi. Jokainen vaihe tuottaa näkyvän tuloksen 
 ## Vaihe 1 – Lähteet
 
 1. Kopioi alkuperäiset tiedostot kansioon `tuotanto/kurssit/<id>/lahteet/alkuperaiset/`.
-2. Aja `extract_sources.py`.
-3. Tarkista poimintaraportti: sivut, tyhjät sivut, virheet ja epävarmat kohdat.
-4. Täydennä lisenssi ja `public_citation`.
-5. Merkitse ihmisen tarkistus.
+2. Lisää verkkolähteet tiedostoon `tuotanto/kurssit/<id>/lahteet/urlit.txt`, yksi URL per rivi.
+3. Aja `extract_sources.py`.
+4. Tarkista poimintaraportti: sivut, tyhjät sivut, HTTP- ja robots-virheet sekä epävarmat kohdat.
+5. Täydennä lisenssi ja `public_citation`.
+6. Merkitse ihmisen tarkistus.
 
-Alkuperäiset tiedostot eivät ole gitissä. Vain rekisteri ja julkinen `lahteet.md` ovat.
+Alkuperäiset tiedostot eivät ole gitissä. Vain rekisteri ja julkinen `lahteet.md` ovat. Verkkolähteistä tallennetaan raaka snapshot ja SHA-256. Noudossa kunnioitetaan `robots.txt`-tiedostoa, rajoitetaan vastauksen kokoa ja estetään sisäverkkoon osoittavat URLit. Myös snapshotit ja purettu teksti pysyvät gitin ulkopuolella.
 
 ## Vaihe 3 – Luonnos
 

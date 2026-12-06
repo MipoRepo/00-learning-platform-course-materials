@@ -52,6 +52,7 @@ class ScaffoldCourseTest(unittest.TestCase):
                 "docs/kurssit/test-course/luonnos/index.md",
                 "tuotanto/kurssit/test-course/tuotanto.json",
                 "tuotanto/kurssit/test-course/lahteet/lahderekisteri.json",
+                "tuotanto/kurssit/test-course/lahteet/urlit.txt",
                 "tuotanto/kurssit/test-course/lahteet/alkuperaiset/.gitkeep",
                 "tuotanto/kurssit/test-course/sisalto/fi/.gitkeep",
             ]

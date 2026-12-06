@@ -50,7 +50,7 @@ Tämä repo on **kurssien suunnittelu- ja tuotantovaihetta** varten.
 
 ## Työnkulku
 
-1. Kerää lähteet kansioon `tuotanto/kurssit/<id>/lahteet/alkuperaiset/`.
+1. Kerää lähteet kansioon `tuotanto/kurssit/<id>/lahteet/alkuperaiset/` ja verkkolähteet tiedostoon `tuotanto/kurssit/<id>/lahteet/urlit.txt`.
 2. Aja `/tuo-lahteet <id>`: pura tekstit, täytä rekisteri ja poimintaraportti.
 3. Laadi tavoitteet ja kurssirunko `docs/kurssit/<id>/suunnitelma.md`-sivulle.
 4. Anna tekoälylle järjestelmäprompti, lähdepolku ja kurssirunko.

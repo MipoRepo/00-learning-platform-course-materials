@@ -324,6 +324,15 @@ Tämä sivu kirjaa kurssikohtaiset päätökset. Projektin laajat linjaukset ova
 )
 
 
+URLS_TEMPLATE = Template(
+    """# Verkkolähteet: yksi URL per rivi.
+# Tyhjä rivi ja #-alkuiset rivit ohitetaan.
+# Aja tämän jälkeen:
+#   py -3 tyokalut/extract_sources.py --course $id
+"""
+)
+
+
 LUONNOS_TEMPLATE = Template(
     """---
 title: $title – luonnokset
@@ -586,6 +595,7 @@ def scaffold(args: argparse.Namespace) -> tuple[WriteResult, Path, Path]:
         (docs_dir / "promptit" / ".gitkeep", ""),
         (prod_dir / "tuotanto.json", build_tuotanto_json(course_id, title, languages, owner, today)),
         (prod_dir / "lahteet" / "lahderekisteri.json", build_registry_json(course_id, today)),
+        (prod_dir / "lahteet" / "urlit.txt", URLS_TEMPLATE.substitute(values)),
     ]
 
     for relative in (

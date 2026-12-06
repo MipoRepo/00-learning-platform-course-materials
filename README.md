@@ -54,6 +54,7 @@ Windowsissa käytetään `py -3`-komentoa ja UTF-8-koodausta (`PYTHONUTF8=1`). C
 - Vain `hyväksytty`-tilassa oleva sisältö konvertoidaan JSONiksi ja viedään app-repoon.
 - Tekoäly ei hyväksy sisältöä; hyväksyntä on aina ihmisen tekemä.
 - Alkuperäiset lähteet, purettu teksti ja snapshotit eivät ole gitissä.
+- Verkkolähteet luetaan `tuotanto/kurssit/<id>/lahteet/urlit.txt`-tiedostosta; noudossa kunnioitetaan `robots.txt`-tiedostoa.
 - Älä muokkaa `skeemat/*.json`-tiedostoja käsin; aja `sync_schema.py`.
 - Älä kirjoita app-repon `content-modules/`-kansioon käsin.
 
