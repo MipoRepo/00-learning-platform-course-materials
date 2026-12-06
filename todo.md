@@ -245,7 +245,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-040** kurssin suunnitelma ja **HUB-037** pilottilähteet, kun lähdetiedostot on toimitettu.
+Seuraavaksi: **HUB-048** `validate_course.py` ja **HUB-037** pilottilähteet heti, kun lähdetiedostot on toimitettu. HUB-040 ja HUB-042 etenevät lähteiden jälkeen.
 
 ---
 
