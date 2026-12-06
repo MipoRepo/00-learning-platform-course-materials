@@ -1,0 +1,42 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  docs:
+    name: Docs, rakenne ja vuodot
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hae repo
+        uses: actions/checkout@v4
+
+      - name: Asenna Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Asenna riippuvuudet
+        run: pip install -r requirements.txt
+
+      - name: Rakenna sivusto tiukassa tilassa
+        run: mkdocs build --strict
+
+      - name: Estä yksityisten lähteiden päätyminen repoon
+        run: |
+          if git ls-files | grep -E '^tuotanto/.*/lahteet/(alkuperaiset|kasitellyt|snapshots)/'; then
+            echo "Virhe: yksityisiä lähdetiedostoja on commitoitu." >&2
+            exit 1
+          fi
+
+      - name: Estä PDF-, DOCX- ja XLSX-tiedostot julkisessa buildissa
+        run: |
+          if find site -type f \( -iname '*.pdf' -o -iname '*.docx' -o -iname '*.xlsx' \) | grep -q .; then
+            echo "Virhe: julkinen build sisältää yksityisiä tiedostoja." >&2
+            exit 1
+          fi
+
+  # Skeeman, generoitujen sivujen ja JSON-validoinnin työt lisätään,
+  # kun sync_schema.py, koosta_sivut.py ja validate_course.py on toteutettu.

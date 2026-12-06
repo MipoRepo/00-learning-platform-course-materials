@@ -1,0 +1,43 @@
+# Paikalliset suunnitelmadokumentit – eivät kuulu julkiseen repoon.
+kurssituotannon-mvp-suunnitelma.md
+kurssituotannon-mvp-suunnitelma.pdf
+kurssituotannon-mvp-suunnitelma-yhdistetty.pdf
+
+# Yksityiset lähdeaineistot. Vain rekisteri ja julkiset projektiot ovat gitissä.
+tuotanto/**/lahteet/alkuperaiset/*
+tuotanto/**/lahteet/kasitellyt/*
+tuotanto/**/lahteet/snapshots/*
+!tuotanto/**/lahteet/alkuperaiset/.gitkeep
+!tuotanto/**/lahteet/kasitellyt/.gitkeep
+!tuotanto/**/lahteet/snapshots/.gitkeep
+
+# Salaisuudet ja avaimet
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# MkDocs
+site/
+.cache/
+
+# Editorit ja käyttöjärjestelmä
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Lokit ja väliaikaiset tiedostot
+*.log
+tmp/

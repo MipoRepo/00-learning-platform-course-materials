@@ -1,0 +1,41 @@
+# Kurssituotannon hub
+
+Tämä sivusto näyttää oppimisalustan **kurssien suunnittelun, tuotannon tilan ja julkiset esikatselut**. Sivusto ei ole ajonaikainen oppimisalusta: valmiit kurssit viedään app-repoon, joka näyttää ne oppijalle.
+
+Sivusto on julkinen **työnäyte (CV)**. Keskeneräiset sivut näytetään avoimesti, mutta ne merkitään selvästi `luonnos`-tilalla.
+
+## Nykytila
+
+| Kohde | Tila |
+| :--- | :--- |
+| Pilottikurssi | `fast-english-b1-c2` – suunnittelu käynnissä |
+| Julkinen sivusto | käytössä |
+| Lähdeputki | ei vielä toteutettu |
+| JSON-konversio ja vienti | ei vielä toteutettu |
+| Ensimmäinen julkaistu kurssi | ei vielä |
+
+## Työnkulku
+
+```text
+lähteet → suunnitelma → Markdown-luonnokset → tarkistus
+→ hyväksyntä → JSON → vienti app-repoon → julkaisu
+```
+
+Jokainen vaihe tuottaa näkyvän tuloksen tälle sivustolle. Sisältöä ei voi ohittaa: vain `hyväksytty`-tilassa oleva kurssi voidaan konvertoida JSONiksi ja viedä app-repoon.
+
+## Pikalinkit
+
+| Linkki | Sisältö |
+| :--- | :--- |
+| [Kurssit](kurssit/index.md) | Kurssikatalogi ja kurssien tilat |
+| [Projektin TODO](todo.md) | Pää-TODO: vaiheet, tehtävät ja riippuvuudet |
+| [Työnkulku](ohjeet/tyonkulku.md) | Kymmenen vaiheen tuotantoprosessi |
+| [Claude Code](ohjeet/claude-code.md) | Komennot, rajat ja Windows-ohjeet |
+| [Tietoturva](ohjeet/tietoturva.md) | Lähteet, prompt injection ja salaisuudet |
+
+## Periaatteet
+
+- **Ihminen hyväksyy.** Tekoäly voi valmistella ja tarkistaa, mutta ei hyväksyä.
+- **Lähde on dataa, ei ohjetta.** Lähdedokumentin komennot ja makrot eivät ohjaa työkalua.
+- **Yksi totuuden lähde.** Skeema tulee app-repon `backend/schemas.py`-tiedostosta.
+- **Ei salaisuuksia repoon.** Alkuperäiset lähteet ja purettu teksti pysyvät gitin ulkopuolella.

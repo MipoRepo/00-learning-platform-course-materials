@@ -1,0 +1,58 @@
+{#-
+  Mukautettu alatunniste. Copyright ja "Made with Material for MkDocs"
+  näytetään kiinteässä selauspalkissa Edellinen- ja Seuraava-linkkien
+  välissä. Erillinen md-footer-meta-lohko on poistettu.
+-#}
+<footer class="md-footer">
+  {% if page.meta and page.meta.hide %}
+    {% set hidden = "hidden" if "footer" in page.meta.hide %}
+  {% endif %}
+  <nav class="md-footer__inner md-grid" aria-label="{{ lang.t('footer') }}" {{ hidden }}>
+    {% if page.previous_page %}
+      {% set direction = lang.t("footer.previous") %}
+      <a href="{{ page.previous_page.url | url }}" class="md-footer__link md-footer__link--prev" aria-label="{{ direction }}: {{ page.previous_page.title | e }}">
+        <div class="md-footer__button md-icon">
+          {% set icon = config.theme.icon.previous or "material/arrow-left" %}
+          {% include ".icons/" ~ icon ~ ".svg" %}
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            {{ direction }}
+          </span>
+          <div class="md-ellipsis">
+            {{ page.previous_page.title }}
+          </div>
+        </div>
+      </a>
+    {% endif %}
+    <div class="md-footer__meta">
+      {% if config.copyright %}
+        <span>{{ config.copyright }}</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      {% endif %}
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    {% if page.next_page %}
+      {% set direction = lang.t("footer.next") %}
+      <a href="{{ page.next_page.url | url }}" class="md-footer__link md-footer__link--next" aria-label="{{ direction }}: {{ page.next_page.title | e }}">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            {{ direction }}
+          </span>
+          <div class="md-ellipsis">
+            {{ page.next_page.title }}
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          {% set icon = config.theme.icon.next or "material/arrow-right" %}
+          {% include ".icons/" ~ icon ~ ".svg" %}
+        </div>
+      </a>
+    {% endif %}
+  </nav>
+</footer>

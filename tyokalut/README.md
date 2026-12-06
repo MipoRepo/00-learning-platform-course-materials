@@ -1,0 +1,45 @@
+# Työkalut
+
+Tämä kansio sisältää kurssituotannon kahdeksan kanonista työkalua. Työkalut ovat Python-skriptejä, jotka toimivat Windowsilla ja CI:ssä.
+
+## Työkalut
+
+| Työkalu | Tehtävä | Tehtävä-ID | Tila |
+| :--- | :--- | :--- | :--- |
+| `scaffold_course.py` | Luo kurssin rungon idempotentisti | HUB-030 | tulossa |
+| `extract_sources.py` | Purkaa PDF/TXT/MD/DOCX/web-lähteet ja täyttää rekisterin | HUB-031 | tulossa |
+| `build_course_json.py` | Muodostaa app-JSONin hyväksytyistä sivuista | HUB-051 | tulossa |
+| `validate_course.py` | Validoi JSONin skeemaa ja sisältösääntöjä vasten | HUB-048 | tulossa |
+| `export_course.py` | Vie hyväksytyn kurssin app-repoon | HUB-053 | tulossa |
+| `sync_schema.py` | Generoi JSON Schemat app-repon skeemasta | HUB-050 | tulossa |
+| `koosta_todo.py` | Generoi dashboardin ja TODO-yhteenvedon | HUB-045 | tulossa |
+| `koosta_sivut.py` | Generoi katalogin ja julkiset lähdeluettelot | HUB-035 | tulossa |
+
+## Yhteiset periaatteet
+
+- Käytä `pathlib`-kirjastoa, ei merkkijonopolkuja.
+- Kirjoita UTF-8 ja käytä `PYTHONUTF8=1`-ympäristömuuttujaa.
+- Älä kirjoita tiedostoa, jos sisältö ei muutu.
+- Älä ohita validointia `--force`-lipulla ilman erillistä syytä.
+- Tulosta selkeä virhe ja palauta ei-nolla-vientikoodi.
+- Älä lue salaisuuksia.
+
+## Ajo
+
+```powershell
+$env:PYTHONUTF8 = "1"
+py -3 tyokalut/validate_course.py --course fast-english-b1-c2
+```
+
+## Testit
+
+Jokaisella työkalulla on testit `tyokalut/tests/`-kansiossa. Testit eivät käytä verkkoa CI:ssä; web-nouto testataan fixtureilla.
+
+## Riippuvuudet
+
+- `pypdf` PDF-tekstin poistoon
+- `python-docx` DOCX-tiedostoihin
+- `requests` ja `beautifulsoup4` web-noutoon
+- `jsonschema` validointiin
+
+Riippuvuudet lisätään `requirements.txt`-tiedostoon, kun työkalut toteutetaan.

@@ -1,0 +1,69 @@
+# Työnkulku
+
+Kurssi etenee kymmenen vaiheen läpi. Jokainen vaihe tuottaa näkyvän tuloksen ja jokaisella vaiheella on portti, joka pitää läpäistä ennen seuraavaa.
+
+```text
+0 idea → 1 lähteet → 2 suunnittelu → 3 luonnos → 4 tarkistus
+→ 5 hyväksyntä → 6 käännös → 7 validointi → 8 vienti → 9 julkaisu
+```
+
+## Vaiheet
+
+| Vaihe | Tekee | Tulos | Portti |
+| :--- | :--- | :--- | :--- |
+| 0 Idea | Määritä kurssi ja tunnus | Kurssin runko | Tunnus ja tavoite kirjattu |
+| 1 Lähteet | Kokoa ja pura lähteet | Lähderekisteri ja poimintaraportti | Jokaisella lähteellä `source_id` ja SHA-256 |
+| 2 Suunnittelu | Laadi tavoitteet ja rakenne | `suunnitelma.md` | Moduulit ja oppitunnit päätetty |
+| 3 Luonnos | Kirjoita Markdown | `luonnos/*.md` | Jokainen sivu on `luonnos`-tilassa |
+| 4 Tarkistus | Tarkista pedagogiikka, kieli ja lisenssi | `tarkistettu`-tila | Ihminen on tarkistanut |
+| 5 Hyväksyntä | Hyväksy kurssi | `hyväksytty`-tila | Nimi, päiväys ja commit kirjattu |
+| 6 Käännös | Käännä fi ↔ en | Kieliversiot | Sama rakenne ja lohkojärjestys |
+| 7 Validointi | Rakenna ja validoi JSON | `sisalto/` ja validointiraportti | Skeema ja sisältösäännöt vihreä |
+| 8 Vienti | Vie app-repoon | PR ja `export.json` | App-repon CI vihreä |
+| 9 Julkaisu | Deploy ja savutesti | Julkinen kurssi | Kurssi näkyy appissa |
+
+## Vaihe 1 – Lähteet
+
+1. Kopioi alkuperäiset tiedostot kansioon `tuotanto/kurssit/<id>/lahteet/alkuperaiset/`.
+2. Aja `extract_sources.py`.
+3. Tarkista poimintaraportti: sivut, tyhjät sivut, virheet ja epävarmat kohdat.
+4. Täydennä lisenssi ja `public_citation`.
+5. Merkitse ihmisen tarkistus.
+
+Alkuperäiset tiedostot eivät ole gitissä. Vain rekisteri ja julkinen `lahteet.md` ovat.
+
+## Vaihe 3 – Luonnos
+
+Kirjoita yksi oppitunti kerrallaan. Käytä front matteria ja merkitse lähteet. Älä käytä listoja, koodia, kuvia tai videoita, koska ne hylätään MVP:n konversiossa.
+
+## Vaihe 4 – Tarkistus
+
+Tarkista vähintään:
+
+- pedagoginen eteneminen ja esitiedot
+- väitteiden totuudenmukaisuus ja lähdeviitteet
+- lisenssi ja lainausten pituus
+- kielen oikeellisuus ja terminologia
+- kieliversioiden vastaavuus
+
+## Vaihe 5 – Hyväksyntä
+
+Hyväksyjä on ihminen. Hyväksyntä kirjataan `hyvaksynta.md`-sivulle ja `tuotanto.json`-tiedostoon. Tekoäly ei voi hyväksyä.
+
+## Vaiheet 7–9 – JSON ja vienti
+
+1. `build_course_json.py` lukee vain `hyväksytty`-sivut.
+2. `validate_course.py` tarkistaa skeeman ja sisältösäännöt.
+3. `export_course.py` kopioi `sisalto/`-kansion app-repoon ja avaa PR:n.
+4. App-repon CI validoi kurssin uudelleen.
+5. App merkitsee kurssin `julkaistu`-tilaan vasta onnistuneen deployn jälkeen.
+
+## Pysäytyskohdat
+
+| Tilanne | Toimenpide |
+| :--- | :--- |
+| Lähde puuttuu tai on epävarma | Merkitse `vaatii_tarkistuksen`, älä kirjoita väitettä |
+| Lisenssi epäselvä | Pysäytä julkaisu, pyydä lupa |
+| Skeema ja app-repo eroavat | Aja `sync_schema.py`, älä muokkaa skeemaa käsin |
+| Validointi epäonnistuu | Korjaa lähde tai Markdown, älä ohita validointia |
+| App-repon CI epäonnistuu | Korjaa hubissa ja vie uudelleen |

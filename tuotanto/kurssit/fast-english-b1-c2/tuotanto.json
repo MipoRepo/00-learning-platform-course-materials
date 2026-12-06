@@ -1,0 +1,31 @@
+{
+  "course_id": "fast-english-b1-c2",
+  "title": "Fast English (B1 → C2) – Tehokurssi",
+  "status": "luonnos",
+  "language": "fi",
+  "languages": ["fi", "en"],
+  "default_language": "fi",
+  "level": "B1-C2",
+  "version": "0.1.0",
+  "schema_version": "0.1.0",
+  "owner": "Mikko Pohjola",
+  "created": "2026-12-05",
+  "updated": "2026-12-06",
+  "approved_by": null,
+  "approved_commit": null,
+  "source_registry": "lahteet/lahderekisteri.json",
+  "paths": {
+    "public": "docs/kurssit/fast-english-b1-c2",
+    "drafts": "docs/kurssit/fast-english-b1-c2/luonnos",
+    "sources": "lahteet",
+    "runs": "ajot",
+    "content": "sisalto",
+    "validation": "validointi",
+    "exports": "vienti"
+  },
+  "app": {
+    "repo": "MipoRepo/learning-platform-app",
+    "content_path": "content-modules/fast-english-b1-c2"
+  },
+  "notes": "MVP:n pilottikurssi. Vain hyväksytty sisältö viedään app-repoon."
+}

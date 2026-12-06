@@ -1,0 +1,66 @@
+site_name: "Kurssituotanto"
+site_description: "Oppimisalustan kurssien suunnittelu ja tuotanto"
+site_url: https://miporepo.github.io/00-learning-platform-course-materials/
+copyright: "© 2026 Mikko Pohjola. All rights reserved."
+repo_url: https://github.com/MipoRepo/00-learning-platform-course-materials
+repo_name: MipoRepo/00-learning-platform-course-materials
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: fi
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Vaihda tummaan tilaan
+    - scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Vaihda vaaleaan tilaan
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.footer
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - tables
+  - toc:
+      permalink: true
+
+# Kurssien alasivut eivät ole sivupalkissa. Ne löytyvät katalogisivun kautta.
+not_in_nav: |
+  /todo.md
+  /kurssit/**
+
+nav:
+  - Etusivu: index.md
+  - Kurssit: kurssit/index.md
+  - Ohjeet:
+      - Työnkulku: ohjeet/tyonkulku.md
+      - Claude Code: ohjeet/claude-code.md
+      - Tietoturva: ohjeet/tietoturva.md
