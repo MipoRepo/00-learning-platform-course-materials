@@ -2,8 +2,6 @@
 
 Tämä sivusto näyttää oppimisalustan **kurssien suunnittelun, tuotannon tilan ja julkiset esikatselut**. Sivusto ei ole ajonaikainen oppimisalusta: valmiit kurssit viedään app-repoon, joka näyttää ne oppijalle.
 
-Sivusto on julkinen **työnäyte (CV)**. Keskeneräiset sivut näytetään avoimesti, mutta ne merkitään selvästi `luonnos`-tilalla.
-
 ## Nykytila
 
 | Kohde | Tila |
