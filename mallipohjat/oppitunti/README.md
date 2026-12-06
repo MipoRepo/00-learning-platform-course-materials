@@ -1,6 +1,6 @@
 # Oppitunnin mallipohja
 
-Jokainen oppitunti on yksi Markdown-tiedosto kurssin `luonnos/`-kansiossa. Tiedostonimi on sama kuin app-repon oppituntitunnus.
+Jokainen oppitunti on yksi Markdown-tiedosto kurssin `luonnos/`-kansiossa. Tiedostonimi on sama kuin app-repon oppituntitunnus. Suomenkielinen perusversio on `luonnos/<tunnus>.md` ja englanninkielinen käännös `luonnos/en/<tunnus>.md`.
 
 ## Front matter
 

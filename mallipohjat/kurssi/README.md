@@ -13,7 +13,8 @@ docs/kurssit/<id>/
 ├── hyvaksynta.md
 ├── paatokset.md
 └── luonnos/
-    └── index.md
+    ├── index.md
+    └── en/
 
 tuotanto/kurssit/<id>/
 ├── tuotanto.json

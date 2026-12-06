@@ -15,6 +15,7 @@ Tämä sivusto näyttää oppimisalustan **kurssien suunnittelun, tuotannon tila
 | Lähdeputki | paikalliset ja verkkolähteet tuettu (robots, snapshot, virherajaus) |
 | Katalogi | generaattori tuottaa kurssisivun ja julkiset lähdeluettelot; CI tarkistaa |
 | Dashboard | generaattori tuottaa TODO-yhteenvedon; CI tarkistaa |
+| Promptit | `00`–`06` versioitu ja testattu; toiminnallinen testi odottaa pilottilähteitä |
 | JSON-konversio ja vienti | ei vielä toteutettu |
 | Ensimmäinen julkaistu kurssi | ei vielä |
 

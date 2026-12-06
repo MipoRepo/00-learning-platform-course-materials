@@ -23,7 +23,7 @@ Tämä on **kurssikohtainen TODO**. Projektin yleiset tehtävät ovat [pää-TOD
 | FEC-003 | Lähteet | Aja lähteiden poiminta | FEC-002 | todo | Jokaisella lähteellä on `source_id`, SHA-256 ja poimintaraportti. |
 | FEC-004 | Lähteet | Tarkista poiminnat ihmisenä | FEC-003 | todo | Epävarmat kohdat on merkitty ja tarkistettu. |
 | FEC-005 | Suunnittelu | Laadi moduuli- ja oppituntirakenne | FEC-004 | todo | Moduulit, oppitunnit ja tavoitteet ovat taulukkona `suunnitelma.md`-sivulla. |
-| FEC-006 | Luonnos | Kirjoita oppitunti `01-01-sanajarjestys` | FEC-005 | todo | Markdown, front matter, lähdeviitteet ja tuetut lohkot valmiina. |
+| FEC-006 | Luonnos | Kirjoita oppitunti `01-01-sanajarjestys` | FEC-005 | todo | Markdown, front matter, lähdeviitteet ja tuetut lohkot valmiina sekä promptin toiminnallinen testi kirjattuna `ajot/`-lokkiin. |
 | FEC-007 | Luonnos | Kirjoita loput oppitunnit | FEC-006 | todo | Kaikki suunnitelman oppitunnit ovat `luonnos/`-kansiossa. |
 | FEC-008 | Käännös | Käännä sisältö englanniksi | FEC-007 | todo | `en`-versioilla on sama rakenne ja lohkojärjestys kuin `fi`-versioilla. |
 | FEC-009 | Tarkistus | Tarkista pedagogiikka, kieli ja lisenssit | FEC-008 | todo | Sivut ovat `tarkistettu`-tilassa ja huomiot kirjattu. |

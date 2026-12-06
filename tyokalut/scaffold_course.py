@@ -344,7 +344,7 @@ status: luonnos
 !!! warning "Luonnos"
     Tämä on Markdown-esikatselu ennen JSON-konversiota. Sisältöä ei ole tarkistettu eikä hyväksytty.
 
-Luonnokset kirjoitetaan tähän kansioon yksi tiedosto per oppitunti. Tiedostonimi on sama kuin app-repon oppituntitunnus, esimerkiksi `01-01-ensimmainen-oppitunti.md`.
+Luonnokset kirjoitetaan tähän kansioon yksi tiedosto per oppitunti. Tiedostonimi on sama kuin app-repon oppituntitunnus, esimerkiksi `01-01-ensimmainen-oppitunti.md`. Suomenkielinen perusversio on kansiossa `luonnos/` ja englanninkielinen käännös alikansiossa `luonnos/en/` samalla tiedostonimellä.
 
 ## Oppitunnit
 
@@ -592,6 +592,7 @@ def scaffold(args: argparse.Namespace) -> tuple[WriteResult, Path, Path]:
         (docs_dir / "hyvaksynta.md", HYVAKSYNTA_TEMPLATE.substitute(values)),
         (docs_dir / "paatokset.md", PAATOKSET_TEMPLATE.substitute(values)),
         (docs_dir / "luonnos" / "index.md", LUONNOS_TEMPLATE.substitute(values)),
+        (docs_dir / "luonnos" / "en" / ".gitkeep", ""),
         (docs_dir / "promptit" / ".gitkeep", ""),
         (prod_dir / "tuotanto.json", build_tuotanto_json(course_id, title, languages, owner, today)),
         (prod_dir / "lahteet" / "lahderekisteri.json", build_registry_json(course_id, today)),

@@ -8,7 +8,7 @@ status: luonnos
 !!! warning "Luonnos"
     Tämä on Markdown-esikatselu ennen JSON-konversiota. Sisältöä ei ole tarkistettu eikä hyväksytty.
 
-Luonnokset kirjoitetaan tähän kansioon yksi tiedosto per oppitunti. Tiedostonimi on sama kuin app-repon oppituntitunnus, esimerkiksi `01-01-sanajarjestys.md`.
+Luonnokset kirjoitetaan tähän kansioon yksi tiedosto per oppitunti. Tiedostonimi on sama kuin app-repon oppituntitunnus, esimerkiksi `01-01-sanajarjestys.md`. Suomenkielinen perusversio on tässä kansiossa ja englanninkielinen käännös alikansiossa `en/` samalla tiedostonimellä.
 
 ## Oppitunnit
 

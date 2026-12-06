@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.6  
+**Versio:** 1.7  
 **Päiväys:** 6.12.2026  
 **Tila:** Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina  
 **Omistaja:** Mikko  
@@ -157,7 +157,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | ID | Tehtävä | Prio | Riippuu | Tila | Päivitetty | Valmis kun |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | HUB-040 | Laadi kurssin suunnitelma | P0 | HUB-037 | todo | 5.12.2026 | Tavoitteet, moduulit, oppitunnit ja arviointi. |
-| HUB-041 | Kirjoita promptit 00–06 | P1 | HUB-006 | todo | 5.12.2026 | Jokainen prompti versioitu ja testattu. |
+| HUB-041 | Kirjoita promptit 00–06 | P1 | HUB-006 | done | 6.12.2026 | Jokainen prompti versioitu ja testattu. |
 | HUB-042 | Kirjoita ensimmäinen oppitunti | P0 | HUB-040, HUB-041 | todo | 5.12.2026 | Markdown, front matter ja lähdeviitteet. |
 | HUB-043 | Kirjoita kaikki oppitunnit | P0 | HUB-042 | todo | 5.12.2026 | Kurssin kaikki oppitunnit luonnoksina. |
 | HUB-044 | Käännä fi/en | P1 | HUB-043 | todo | 5.12.2026 | Sama rakenne ja terminologia. |
@@ -245,7 +245,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-041** promptit 00–06 ja **HUB-037** pilottilähteet, kun lähdetiedostot on toimitettu.
+Seuraavaksi: **HUB-040** kurssin suunnitelma ja **HUB-037** pilottilähteet, kun lähdetiedostot on toimitettu.
 
 ---
 
@@ -283,3 +283,4 @@ Seuraavaksi: **HUB-041** promptit 00–06 ja **HUB-037** pilottilähteet, kun l�
 | 1.4 | 6.12.2026 | Verkkonouto ja snapshot toteutettu: `urlit.txt`, robots.txt, kokorajat, uudelleenohjaukset, SSRF-esto ja HTTP-virheiden raportointi. 34 testiä vihreänä. HUB-032 ja HUB-036 valmiina. |
 | 1.5 | 6.12.2026 | `koosta_sivut.py` toteutettu: kurssikatalogi ja julkiset lähdeluettelot generoituvat rekistereistä, `--check` estää vanhentuneet sivut ja CI tarkistaa ne. 47 testiä vihreänä. HUB-035 valmis. |
 | 1.6 | 6.12.2026 | `koosta_todo.py` toteutettu: dashboard kokoaa pää-TODO:n ja kurssien TODOt, laskee valmiusasteen, seuraavan tehtävän, estot ja tarkistusjonon. 60 testiä vihreänä. HUB-045 ja HUB-062 valmiina. Julkisen sivun paikalliset polut poistettu ja CI estää ne jatkossa. |
+| 1.7 | 6.12.2026 | Promptit 00–06 toteutettu: järjestelmä, lähteet, kurssirunko, oppitunti, käännös, validointi ja korjaus. Jokainen prompti on versioitu ja 13 rakennesopimustestiä tarkistaa front matterin, turvarajat ja README-synkronin. Käännösluonnokset kirjoitetaan `luonnos/en/`-kansioon. 73 testiä vihreänä. HUB-041 valmis. |

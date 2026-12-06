@@ -50,6 +50,8 @@ Verkkonoudon testit käynnistävät paikallisen fixture-palvelimen localhost-oso
 
 `koosta_todo.py`-työkalun testit kattavat yhteenvedon luvut, vaihetaulukon, seuraavan tehtävän, kurssien tilan, estot, tarkistusjonon, idempotenssin, `--check`-tilan, usean kurssin järjestyksen, Markdown-escauksen sekä virheellisen tilan, duplicate-tunnuksen, puuttuvan riippuvuuden ja puuttuvan kurssin TODO:n.
 
+`test_promptit.py` tarkistaa promptien rakennesopimuksen: seitsemän promptia, front matterin version ja päiväyksen, pakolliset osiot, turvarajat, kielletyt polut ja salaisuudet, promptikohtaiset vaatimukset sekä README:n ja tiedostojen synkronin. Testi ei kutsu tekoälyä; toiminnallinen testi ajetaan oikealla lähteellä ja kirjataan `ajot/`-lokkiin.
+
 ## Riippuvuudet
 
 - `pypdf` PDF-tekstin poistoon (lisätty)

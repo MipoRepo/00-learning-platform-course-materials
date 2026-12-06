@@ -47,17 +47,17 @@ Kielletty:
 
 ## Promptien rakenne
 
-| Prompti | Sijainti | Tarkoitus |
-| :--- | :--- | :--- |
-| Järjestelmä | `promptit/00-jarjestelma.md` | Rooli, rajoitteet, skeema ja tyyli |
-| Lähteet | `promptit/01-lahteet.md` | Lähteiden tiivistys ja jäsennys |
-| Kurssirunko | `promptit/02-kurssirunko.md` | Moduuli- ja oppituntirakenne |
-| Oppitunti | `promptit/03-oppitunti.md` | Yhden oppitunnin sisältö |
-| Käännös | `promptit/04-kaannos.md` | fi ↔ en |
-| Validointi | `promptit/05-validointi.md` | Virheiden etsintä |
-| Korjaus | `promptit/06-korjaus.md` | Validointivirheiden korjaus |
+| Prompti | Sijainti | Tarkoitus | Versio |
+| :--- | :--- | :--- | :--- |
+| Järjestelmä | `promptit/00-jarjestelma.md` | Rooli, rajoitteet, skeema ja tyyli | 1.0 |
+| Lähteet | `promptit/01-lahteet.md` | Lähteiden tiivistys ja jäsennys | 1.0 |
+| Kurssirunko | `promptit/02-kurssirunko.md` | Moduuli- ja oppituntirakenne | 1.0 |
+| Oppitunti | `promptit/03-oppitunti.md` | Yhden oppitunnin sisältö | 1.0 |
+| Käännös | `promptit/04-kaannos.md` | fi → en | 1.0 |
+| Validointi | `promptit/05-validointi.md` | Virheiden etsintä | 1.0 |
+| Korjaus | `promptit/06-korjaus.md` | Validointivirheiden korjaus | 1.0 |
 
-Prompti saa syötteenä paikallisen lähdekansion polun. Aineistoa ei liitetä käsin viestiin.
+Prompti saa syötteenä paikallisen lähdekansion polun. Aineistoa ei liitetä käsin viestiin. Jokaisen promptin rakenne testataan automaattisesti `tyokalut/tests/test_promptit.py`-testillä. Toiminnallinen testi ajetaan yhdellä oikealla lähteellä ja kirjataan `ajot/`-lokkiin.
 
 ## AI-ajon loki
 
