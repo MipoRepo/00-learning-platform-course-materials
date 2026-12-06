@@ -55,6 +55,7 @@ markdown_extensions:
 # Kurssien alasivut eivät ole sivupalkissa. Ne löytyvät katalogisivun kautta.
 not_in_nav: |
   /todo.md
+  /kurssien-tila.md
   /kurssit/**
 
 nav:

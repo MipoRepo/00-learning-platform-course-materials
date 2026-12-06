@@ -12,7 +12,7 @@ Tämä kansio sisältää kurssituotannon kahdeksan kanonista työkalua. Työkal
 | `validate_course.py` | Validoi JSONin skeemaa ja sisältösääntöjä vasten | HUB-048 | tulossa |
 | `export_course.py` | Vie hyväksytyn kurssin app-repoon | HUB-053 | tulossa |
 | `sync_schema.py` | Generoi JSON Schemat app-repon skeemasta | HUB-050 | tulossa |
-| `koosta_todo.py` | Generoi dashboardin ja TODO-yhteenvedon | HUB-045 | tulossa |
+| `koosta_todo.py` | Generoi dashboardin ja TODO-yhteenvedon | HUB-045 | valmis |
 | `koosta_sivut.py` | Generoi katalogin ja julkiset lähdeluettelot | HUB-035 | valmis |
 
 ## Yhteiset periaatteet
@@ -47,6 +47,8 @@ py -3 -m unittest discover -s tyokalut/tests -v
 Verkkonoudon testit käynnistävät paikallisen fixture-palvelimen localhost-osoitteeseen ja kattavat robots.txt-tarkistuksen (sallittu, estetty, puuttuva ja palvelinvirhe), HTTP-virheet, uudelleenohjauksen, sisältötyypit, snapshotin, idempotenssin, `--force`-tilan sekä yksityisverkon ja virheellisen skeeman eston. Ulkoista verkkoa ei käytetä.
 
 `koosta_sivut.py`-työkalun testit kattavat katalogin ja julkisen lähdeluettelon, `public_citation`-suodatuksen, tyhjän rekisterin, idempotenssin, `--check`-tilan, usean kurssin järjestyksen, Markdown-escauksen sekä virheellisen metadatan ja puuttuvan rekisterin. Testit eivät näytä tiedostopolkuja, tiivisteitä tai snapshotteja julkisella sivulla.
+
+`koosta_todo.py`-työkalun testit kattavat yhteenvedon luvut, vaihetaulukon, seuraavan tehtävän, kurssien tilan, estot, tarkistusjonon, idempotenssin, `--check`-tilan, usean kurssin järjestyksen, Markdown-escauksen sekä virheellisen tilan, duplicate-tunnuksen, puuttuvan riippuvuuden ja puuttuvan kurssin TODO:n.
 
 ## Riippuvuudet
 

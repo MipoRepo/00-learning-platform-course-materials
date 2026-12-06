@@ -25,7 +25,9 @@ jobs:
         run: python -m unittest discover -s tyokalut/tests -v
 
       - name: Tarkista generoidut sivut
-        run: python tyokalut/koosta_sivut.py --check
+        run: |
+          python tyokalut/koosta_sivut.py --check
+          python tyokalut/koosta_todo.py --check
 
       - name: Rakenna sivusto tiukassa tilassa
         run: mkdocs build --strict
@@ -41,6 +43,14 @@ jobs:
         run: |
           if find site -type f \( -iname '*.pdf' -o -iname '*.docx' -o -iname '*.xlsx' \) | grep -q .; then
             echo "Virhe: julkinen build sisältää yksityisiä tiedostoja." >&2
+            exit 1
+          fi
+
+      - name: Estä paikalliset absoluuttiset polut julkisessa buildissa
+        run: |
+          if grep -rIE '[A-Za-z]:\\|/Users/|/home/' site --include='*.html' | grep -q .; then
+            echo "Virhe: julkinen build sisältää paikallisia tiedostopolkuja." >&2
+            grep -rIE '[A-Za-z]:\\|/Users/|/home/' site --include='*.html' | head -5 >&2
             exit 1
           fi
 

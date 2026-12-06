@@ -11,9 +11,10 @@ Tämä sivusto näyttää oppimisalustan **kurssien suunnittelun, tuotannon tila
 | Julkinen sivusto | käytössä |
 | CI | vihreä: docs-build ja vuototarkistus |
 | GitHub Pages | käytössä |
-| Työkalut | `scaffold_course.py`, `extract_sources.py` ja `koosta_sivut.py` valmiina ja testattuina |
+| Työkalut | `scaffold_course.py`, `extract_sources.py`, `koosta_sivut.py` ja `koosta_todo.py` valmiina ja testattuina |
 | Lähdeputki | paikalliset ja verkkolähteet tuettu (robots, snapshot, virherajaus) |
 | Katalogi | generaattori tuottaa kurssisivun ja julkiset lähdeluettelot; CI tarkistaa |
+| Dashboard | generaattori tuottaa TODO-yhteenvedon; CI tarkistaa |
 | JSON-konversio ja vienti | ei vielä toteutettu |
 | Ensimmäinen julkaistu kurssi | ei vielä |
 
@@ -30,6 +31,7 @@ Jokainen vaihe tuottaa näkyvän tuloksen tälle sivustolle. Sisältöä ei voi 
 
 | Linkki | Sisältö |
 | :--- | :--- |
+| [Projektin tila](kurssien-tila.md) | TODO-yhteenveto, seuraava tehtävä ja estot |
 | [Kurssit](kurssit/index.md) | Kurssikatalogi ja kurssien tilat |
 | [Projektin TODO](todo.md) | Pää-TODO: vaiheet, tehtävät ja riippuvuudet |
 | [Työnkulku](ohjeet/tyonkulku.md) | Kymmenen vaiheen tuotantoprosessi |

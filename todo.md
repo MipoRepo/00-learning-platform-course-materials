@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.5  
+**Versio:** 1.6  
 **Päiväys:** 6.12.2026  
 **Tila:** Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina  
 **Omistaja:** Mikko  
@@ -161,7 +161,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-042 | Kirjoita ensimmäinen oppitunti | P0 | HUB-040, HUB-041 | todo | 5.12.2026 | Markdown, front matter ja lähdeviitteet. |
 | HUB-043 | Kirjoita kaikki oppitunnit | P0 | HUB-042 | todo | 5.12.2026 | Kurssin kaikki oppitunnit luonnoksina. |
 | HUB-044 | Käännä fi/en | P1 | HUB-043 | todo | 5.12.2026 | Sama rakenne ja terminologia. |
-| HUB-045 | Toteuta `koosta_todo.py` | P1 | HUB-020 | todo | 5.12.2026 | Dashboard generoituu ja CI tarkistaa. |
+| HUB-045 | Toteuta `koosta_todo.py` | P1 | HUB-020 | done | 6.12.2026 | Dashboard generoituu ja CI tarkistaa. |
 | HUB-046 | Toteuta tarkistusprosessi | P0 | HUB-042 | todo | 5.12.2026 | `luonnos → tarkistettu` kirjautuu. |
 | HUB-047 | Toteuta hyväksynnän valvonta | P0 | HUB-024 | todo | 5.12.2026 | CODEOWNERS, ihmisen commit ja `approved_commit`. |
 | HUB-048 | Toteuta `validate_course.py` | P0 | HUB-041 | todo | 5.12.2026 | Tunnisteet, rakenne, lohkot ja lähteet validoitu. |
@@ -184,14 +184,12 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | HUB-060 | Toteuta CI `validate.yml` | P0 | HUB-026, HUB-048 | doing | 6.12.2026 | Schema, docs, generated, validate ja leak -jobit. |
 | HUB-061 | Toteuta skeeman diff-check | P0 | HUB-050 | todo | 5.12.2026 | Ero kaataa buildin. |
-| HUB-062 | Toteuta generoitujen sivujen diff-check | P1 | HUB-035, HUB-045 | todo | 5.12.2026 | Ero kaataa buildin. |
+| HUB-062 | Toteuta generoitujen sivujen diff-check | P1 | HUB-035, HUB-045 | done | 6.12.2026 | Ero kaataa buildin. |
 | HUB-063 | Toteuta vuototarkistus | P0 | HUB-004 | done | 6.12.2026 | Lähteet, PDF/DOCX ja salaisuudet estetty. |
 | HUB-064 | Toteuta linkki- ja build-tarkistus | P1 | HUB-026 | done | 6.12.2026 | `--strict` ja linkkicheck vihreä. |
 | HUB-065 | Ota GitHub Pages käyttöön | P1 | HUB-060 | done | 6.12.2026 | Julkinen URL toimii. |
 | HUB-066 | Ota branch protection ja CODEOWNERS käyttöön | P1 | HUB-060 | todo | 5.12.2026 | Suojatut tiedostot ja pakollinen CI. |
 | HUB-067 | Tee savutesti | P0 | HUB-056, HUB-065 | todo | 5.12.2026 | Julkinen sivu ja app toimivat. |
-
-Katalogin ja lähdeluetteloiden diff-check on käytössä (`koosta_sivut.py --check`). HUB-062 on siksi osittain valmis; dashboardin check odottaa HUB-045:tä.
 
 ### Vaihe 6 – v1.1 backlog
 
@@ -247,7 +245,7 @@ Katalogin ja lähdeluetteloiden diff-check on käytössä (`koosta_sivut.py --ch
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-045** `koosta_todo.py` ja **HUB-037** pilottilähteet, kun lähdetiedostot on toimitettu.
+Seuraavaksi: **HUB-041** promptit 00–06 ja **HUB-037** pilottilähteet, kun lähdetiedostot on toimitettu.
 
 ---
 
@@ -269,8 +267,8 @@ Seuraavaksi: **HUB-045** `koosta_todo.py` ja **HUB-037** pilottilähteet, kun l�
 
 - Suunnitelma: `kurssituotannon-mvp-suunnitelma.pdf`
 - Kurssin TODO: `docs/kurssit/fast-english-b1-c2/todo.md`
-- App-repo: `F:\00-Learning-platform-app`
-- Docs-repo: `F:\00-Learning-platform-docs`
+- App-repo: `learning-platform-app` (erillinen repo)
+- Docs-repo: `learning-platform-docs` (erillinen repo)
 
 ---
 
@@ -284,3 +282,4 @@ Seuraavaksi: **HUB-045** `koosta_todo.py` ja **HUB-037** pilottilähteet, kun l�
 | 1.3 | 6.12.2026 | `extract_sources.py` toteutettu: PDF/TXT/MD/DOCX/HTML, SHA-256, rekisteri, versioarkisto ja poimintaraportti. 18 testiä vihreänä. HUB-031, HUB-033 ja HUB-034 valmiina; HUB-036 työn alla. |
 | 1.4 | 6.12.2026 | Verkkonouto ja snapshot toteutettu: `urlit.txt`, robots.txt, kokorajat, uudelleenohjaukset, SSRF-esto ja HTTP-virheiden raportointi. 34 testiä vihreänä. HUB-032 ja HUB-036 valmiina. |
 | 1.5 | 6.12.2026 | `koosta_sivut.py` toteutettu: kurssikatalogi ja julkiset lähdeluettelot generoituvat rekistereistä, `--check` estää vanhentuneet sivut ja CI tarkistaa ne. 47 testiä vihreänä. HUB-035 valmis. |
+| 1.6 | 6.12.2026 | `koosta_todo.py` toteutettu: dashboard kokoaa pää-TODO:n ja kurssien TODOt, laskee valmiusasteen, seuraavan tehtävän, estot ja tarkistusjonon. 60 testiä vihreänä. HUB-045 ja HUB-062 valmiina. Julkisen sivun paikalliset polut poistettu ja CI estää ne jatkossa. |
