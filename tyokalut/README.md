@@ -6,7 +6,7 @@ Tämä kansio sisältää kurssituotannon kahdeksan kanonista työkalua. Työkal
 
 | Työkalu | Tehtävä | Tehtävä-ID | Tila |
 | :--- | :--- | :--- | :--- |
-| `scaffold_course.py` | Luo kurssin rungon idempotentisti | HUB-030 | tulossa |
+| `scaffold_course.py` | Luo kurssin rungon idempotentisti | HUB-030 | valmis |
 | `extract_sources.py` | Purkaa PDF/TXT/MD/DOCX/web-lähteet ja täyttää rekisterin | HUB-031 | tulossa |
 | `build_course_json.py` | Muodostaa app-JSONin hyväksytyistä sivuista | HUB-051 | tulossa |
 | `validate_course.py` | Validoi JSONin skeemaa ja sisältösääntöjä vasten | HUB-048 | tulossa |
@@ -34,6 +34,13 @@ py -3 tyokalut/validate_course.py --course fast-english-b1-c2
 ## Testit
 
 Jokaisella työkalulla on testit `tyokalut/tests/`-kansiossa. Testit eivät käytä verkkoa CI:ssä; web-nouto testataan fixtureilla.
+
+```powershell
+$env:PYTHONUTF8 = "1"
+py -3 -m unittest discover -s tyokalut/tests -v
+```
+
+`scaffold_course.py`-työkalun testit kattavat rungon luonnin, idempotenssin, `--force`-ylikirjoituksen, virheellisen tunnuksen, tehtäväetuliitteen ja `--dry-run`-tilan.
 
 ## Riippuvuudet
 

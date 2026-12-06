@@ -6,6 +6,9 @@ title: Fast English – päätökset
 
 Tämä sivu kirjaa kurssikohtaiset päätökset. Projektin laajat linjaukset ovat suunnitelmassa (`kurssituotannon-mvp-suunnitelma.pdf`, paikallinen).
 
+!!! info "MVP lukittu 6.12.2026"
+    Kuusi avointa päätöstä on ratkaistu. Uudet ideat kirjataan v1.1-backlogiin, eivät kesken olevaan MVP:hen.
+
 ## Päätökset
 
 | ID | Päätös | Perustelu | Päiväys |
@@ -14,16 +17,24 @@ Tämä sivu kirjaa kurssikohtaiset päätökset. Projektin laajat linjaukset ova
 | FEC-D02 | Kielet ovat fi ja en | App tukee molempia ja rakenne on jo olemassa | 5.12.2026 |
 | FEC-D03 | Moduuleja on kuusi ja oppitunteja 14 | Riittävä laajuus konseptitestiin ilman liiallista työmäärää | 5.12.2026 |
 | FEC-D04 | Ensimmäinen oppitunti on `01-01-sanajarjestys` | Se on jo app-repossa ja toimii round-trip-vertailun perustana | 5.12.2026 |
+| FEC-D05 | Tekijä toimii hyväksyjänä nimikirjaimilla | MVP:ssä on yksi tekijä; erillinen hyväksyjärooli lisätään vasta, kun tiimi kasvaa | 6.12.2026 |
+| FEC-D06 | Koko oppitunti näytetään julkisena | Malli A ja CV-näkyvyys; maksullinen tai osittainen esikatselu vasta lopullisessa versiossa | 6.12.2026 |
+| FEC-D07 | Globaali aineistopankki vasta v1.1:ssä | Rakennetaan, kun vähintään kolme kurssia jakaa saman lähteen | 6.12.2026 |
+| FEC-D08 | Interaktiiviset lohkot (`exercise`, `quiz`) vasta v1.1:ssä | MVP:n skeema pidetään pienenä: `heading`, `paragraph`, `table`, `callout` | 6.12.2026 |
+| FEC-D09 | AI-työkaluna Claude Code / Anthropic no-training-takuulla | Tietoturva ja toistettavuus; malli ja datankäyttö lukitaan ennen HUB-031:tä | 6.12.2026 |
+| FEC-D10 | Malli C (itsepalvelu) vasta MVP:n julkaisun ja kolmen kurssin jälkeen | Vaatii tilit, tallennuksen, moderoinnin ja ajonaikaisen palvelun | 6.12.2026 |
 
-## Avoimet kysymykset
+## Kysymysten tila
 
-| ID | Kysymys | Vaikutus | Vastuu | Tila |
-| :--- | :--- | :--- | :--- | :--- |
-| FEC-Q01 | Toimiiko tekijä itse hyväksyjänä nimikirjaimilla? | Hyväksynnän valvonta ja `CODEOWNERS` | Mikko | avoin |
-| FEC-Q02 | Näytetäänkö koko oppitunti julkisesti vai vain osittainen esikatselu? | Julkisen sivuston laajuus | Mikko | avoin |
-| FEC-Q03 | Mitkä lähteet valitaan ja millä lisenssillä? | Julkaisuoikeus ja lähdeviitteet | Mikko | avoin |
-| FEC-Q04 | Milloin harjoitus- ja kysymyslohkot lisätään skeemaan? | Oppituntien rakenne | Mikko | avoin |
-| FEC-Q05 | Mikä AI-malli ja datankäyttöpolitiikka hyväksytään? | Tietoturva ja toistettavuus | Mikko | avoin |
+| ID | Kysymys | Ratkaisu | Tila |
+| :--- | :--- | :--- | :--- |
+| FEC-Q01 | Toimiiko tekijä itse hyväksyjänä nimikirjaimilla? | FEC-D05 | ratkaistu |
+| FEC-Q02 | Näytetäänkö koko oppitunti julkisesti vai vain osittainen esikatselu? | FEC-D06 | ratkaistu |
+| FEC-Q03 | Mitkä lähteet valitaan ja millä lisenssillä? | Ratkaistaan lähteiden koonnissa (FEC-002–FEC-004) | avoin |
+| FEC-Q04 | Milloin harjoitus- ja kysymyslohkot lisätään skeemaan? | FEC-D08 | ratkaistu |
+| FEC-Q05 | Mikä AI-malli ja datankäyttöpolitiikka hyväksytään? | FEC-D09 | ratkaistu |
+| FEC-Q06 | Milloin globaali aineistopankki rakennetaan? | FEC-D07 | ratkaistu |
+| FEC-Q07 | Milloin loppukäyttäjän itsepalvelu aloitetaan? | FEC-D10 | ratkaistu |
 
 ## Päätösten kirjaaminen
 

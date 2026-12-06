@@ -21,6 +21,9 @@ jobs:
       - name: Asenna riippuvuudet
         run: pip install -r requirements.txt
 
+      - name: Aja työkalujen testit
+        run: python -m unittest discover -s tyokalut/tests -v
+
       - name: Rakenna sivusto tiukassa tilassa
         run: mkdocs build --strict
 

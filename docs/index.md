@@ -9,9 +9,11 @@ Sivusto on julkinen **työnäyte (CV)**. Keskeneräiset sivut näytetään avoim
 | Kohde | Tila |
 | :--- | :--- |
 | Pilottikurssi | `fast-english-b1-c2` – suunnittelu käynnissä |
+| MVP-rajaus | lukittu 6.12.2026 |
 | Julkinen sivusto | käytössä |
 | CI | vihreä: docs-build ja vuototarkistus |
 | GitHub Pages | käytössä |
+| Työkalut | `scaffold_course.py` valmis ja testattu |
 | Lähdeputki | ei vielä toteutettu |
 | JSON-konversio ja vienti | ei vielä toteutettu |
 | Ensimmäinen julkaistu kurssi | ei vielä |

@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.1  
+**Versio:** 1.2  
 **Päiväys:** 6.12.2026  
 **Tila:** Toteutus käynnissä – runko ja sivusto valmiina  
 **Omistaja:** Mikko  
@@ -107,8 +107,8 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 
 | ID | Tehtävä | Prio | Riippuu | Tila | Päivitetty | Valmis kun |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| HUB-001 | Päätä avoimet kysymykset | P0 | – | todo | 5.12.2026 | Kuusi päätöstä kirjattu `docs/kurssit/fast-english-b1-c2/paatokset.md`-tiedostoon. |
-| HUB-002 | Lukitse MVP-rajaus | P0 | HUB-001 | todo | 5.12.2026 | MVP-taulukko hyväksytty; uudet ideat siirretty v1.1-backlogiin. |
+| HUB-001 | Päätä avoimet kysymykset | P0 | – | done | 6.12.2026 | Kuusi päätöstä kirjattu `docs/kurssit/fast-english-b1-c2/paatokset.md`-tiedostoon. |
+| HUB-002 | Lukitse MVP-rajaus | P0 | HUB-001 | done | 6.12.2026 | MVP-taulukko hyväksytty; uudet ideat siirretty v1.1-backlogiin. |
 | HUB-003 | Luo repo ja kansiorakenne | P0 | HUB-002 | done | 6.12.2026 | Kansiot olemassa ja `git status` siisti. |
 | HUB-004 | Luo `.gitignore` | P0 | HUB-003 | done | 6.12.2026 | Lähteet, snapshotit, salaisuudet ja build-arteefaktit ohitettu. |
 | HUB-005 | Kirjoita `README.md` | P1 | HUB-003 | done | 6.12.2026 | Uusi tekijä löytää rakenteen ja ensimmäiset komennot. |
@@ -142,7 +142,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 
 | ID | Tehtävä | Prio | Riippuu | Tila | Päivitetty | Valmis kun |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| HUB-030 | Toteuta `scaffold_course.py` | P0 | HUB-016 | todo | 5.12.2026 | Luo kurssin rungon idempotentisti. |
+| HUB-030 | Toteuta `scaffold_course.py` | P0 | HUB-016 | done | 6.12.2026 | Luo kurssin rungon idempotentisti. |
 | HUB-031 | Toteuta `extract_sources.py` | P0 | HUB-018 | todo | 5.12.2026 | PDF, TXT, MD ja DOCX → teksti, rekisteri, SHA-256 ja raportti. |
 | HUB-032 | Toteuta web-nouto ja snapshot | P1 | HUB-031 | todo | 5.12.2026 | URL, päiväys, snapshot, robots- ja virhetiedot. |
 | HUB-033 | Toteuta rekisterin luku ja kirjoitus | P0 | HUB-018 | todo | 5.12.2026 | Idempotentti, validoi kentät eikä ylikirjoita. |
@@ -245,7 +245,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-020** kurssin TODO, **HUB-026** build ja **HUB-031** lähdeputki.
+Seuraavaksi: **HUB-031** `extract_sources.py`, **HUB-033** rekisterin käsittely ja **HUB-037** pilottilähteet.
 
 ---
 
@@ -278,3 +278,4 @@ Seuraavaksi: **HUB-020** kurssin TODO, **HUB-026** build ja **HUB-031** lähdepu
 | :--- | :--- | :--- |
 | 1.0 | 5.12.2026 | Ensimmäinen toteutussuunnitelma, kansiorakenne ja tehtäväjärjestys. |
 | 1.1 | 6.12.2026 | Runko, sivusto, pilottikurssin sivut ja CI toteutettu. HUB-003–HUB-026 sekä HUB-063–HUB-065 valmiina. |
+| 1.2 | 6.12.2026 | MVP-päätökset kirjattu ja MVP lukittu. `scaffold_course.py` toteutettu testeineen. HUB-001, HUB-002 ja HUB-030 valmiina. |
