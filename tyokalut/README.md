@@ -7,7 +7,7 @@ Tämä kansio sisältää kurssituotannon kahdeksan kanonista työkalua. Työkal
 | Työkalu | Tehtävä | Tehtävä-ID | Tila |
 | :--- | :--- | :--- | :--- |
 | `scaffold_course.py` | Luo kurssin rungon idempotentisti | HUB-030 | valmis |
-| `extract_sources.py` | Purkaa PDF/TXT/MD/DOCX/web-lähteet ja täyttää rekisterin | HUB-031 | tulossa |
+| `extract_sources.py` | Purkaa PDF/TXT/MD/DOCX/web-lähteet ja täyttää rekisterin | HUB-031 | valmis (paikalliset formaatit) |
 | `build_course_json.py` | Muodostaa app-JSONin hyväksytyistä sivuista | HUB-051 | tulossa |
 | `validate_course.py` | Validoi JSONin skeemaa ja sisältösääntöjä vasten | HUB-048 | tulossa |
 | `export_course.py` | Vie hyväksytyn kurssin app-repoon | HUB-053 | tulossa |
@@ -42,11 +42,13 @@ py -3 -m unittest discover -s tyokalut/tests -v
 
 `scaffold_course.py`-työkalun testit kattavat rungon luonnin, idempotenssin, `--force`-ylikirjoituksen, virheellisen tunnuksen, tehtäväetuliitteen ja `--dry-run`-tilan.
 
+`extract_sources.py`-työkalun testit kattavat TXT-, MD-, PDF-, DOCX- ja HTML-lähteet, tukemattoman formaatin, puuttuvan tiedoston, idempotenssin, `--force`-tilan, `--dry-run`-tilan sekä ihmisen lisäämien metatietojen säilymisen ja vanhan version arkistoinnin. PDF-fixture rakennetaan testissä, joten testit eivät käytä verkkoa.
+
 ## Riippuvuudet
 
-- `pypdf` PDF-tekstin poistoon
-- `python-docx` DOCX-tiedostoihin
-- `requests` ja `beautifulsoup4` web-noutoon
-- `jsonschema` validointiin
+- `pypdf` PDF-tekstin poistoon (lisätty)
+- `python-docx` DOCX-tiedostoihin (lisätty)
+- `requests` ja `beautifulsoup4` web-noutoon (HUB-032)
+- `jsonschema` validointiin (HUB-048)
 
-Riippuvuudet lisätään `requirements.txt`-tiedostoon, kun työkalut toteutetaan.
+`pypdf` ja `python-docx` on lisätty `requirements.txt`-tiedostoon. Loput lisätään, kun niitä käyttävät työkalut toteutetaan.

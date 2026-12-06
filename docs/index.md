@@ -11,8 +11,8 @@ Tämä sivusto näyttää oppimisalustan **kurssien suunnittelun, tuotannon tila
 | Julkinen sivusto | käytössä |
 | CI | vihreä: docs-build ja vuototarkistus |
 | GitHub Pages | käytössä |
-| Työkalut | `scaffold_course.py` valmis ja testattu |
-| Lähdeputki | ei vielä toteutettu |
+| Työkalut | `scaffold_course.py` ja `extract_sources.py` valmiina ja testattuina |
+| Lähdeputki | paikalliset lähteet (PDF/TXT/MD/DOCX/HTML) tuettu; web-nouto seuraavaksi |
 | JSON-konversio ja vienti | ei vielä toteutettu |
 | Ensimmäinen julkaistu kurssi | ei vielä |
 

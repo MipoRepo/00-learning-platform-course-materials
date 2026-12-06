@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.2  
+**Versio:** 1.3  
 **Päiväys:** 6.12.2026  
 **Tila:** Toteutus käynnissä – runko ja sivusto valmiina  
 **Omistaja:** Mikko  
@@ -143,12 +143,12 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | ID | Tehtävä | Prio | Riippuu | Tila | Päivitetty | Valmis kun |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | HUB-030 | Toteuta `scaffold_course.py` | P0 | HUB-016 | done | 6.12.2026 | Luo kurssin rungon idempotentisti. |
-| HUB-031 | Toteuta `extract_sources.py` | P0 | HUB-018 | todo | 5.12.2026 | PDF, TXT, MD ja DOCX → teksti, rekisteri, SHA-256 ja raportti. |
+| HUB-031 | Toteuta `extract_sources.py` | P0 | HUB-018 | done | 6.12.2026 | PDF, TXT, MD ja DOCX → teksti, rekisteri, SHA-256 ja raportti. |
 | HUB-032 | Toteuta web-nouto ja snapshot | P1 | HUB-031 | todo | 5.12.2026 | URL, päiväys, snapshot, robots- ja virhetiedot. |
-| HUB-033 | Toteuta rekisterin luku ja kirjoitus | P0 | HUB-018 | todo | 5.12.2026 | Idempotentti, validoi kentät eikä ylikirjoita. |
-| HUB-034 | Toteuta poimintaraportti | P1 | HUB-031 | todo | 5.12.2026 | Sivut, tyhjät, virheet ja epävarmat kohdat. |
+| HUB-033 | Toteuta rekisterin luku ja kirjoitus | P0 | HUB-018 | done | 6.12.2026 | Idempotentti, validoi kentät eikä ylikirjoita. |
+| HUB-034 | Toteuta poimintaraportti | P1 | HUB-031 | done | 6.12.2026 | Sivut, tyhjät, virheet ja epävarmat kohdat. |
 | HUB-035 | Toteuta `koosta_sivut.py` | P1 | HUB-018, HUB-023 | todo | 5.12.2026 | Katalogi ja julkinen lähdeluettelo generoituvat. |
-| HUB-036 | Kirjoita testit ja fixturet | P1 | HUB-031 | todo | 5.12.2026 | PDF, DOCX, TXT ja web-testi; ei verkkoa CI:ssä. |
+| HUB-036 | Kirjoita testit ja fixturet | P1 | HUB-031 | doing | 6.12.2026 | PDF, DOCX, TXT ja web-testi; ei verkkoa CI:ssä. |
 | HUB-037 | Aja pilottilähteet | P0 | HUB-031, HUB-036 | todo | 5.12.2026 | Kaikki pilottilähteet rekisterissä ja purettu. |
 | HUB-038 | Tee ihmisen laadunvarmistus | P0 | HUB-037 | todo | 5.12.2026 | Epävarmat poiminnat merkitty ja tarkistettu. |
 
@@ -245,7 +245,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-031** `extract_sources.py`, **HUB-033** rekisterin käsittely ja **HUB-037** pilottilähteet.
+Seuraavaksi: **HUB-032** web-nouto ja snapshot, **HUB-036** web-testi ja **HUB-035** `koosta_sivut.py`.
 
 ---
 
@@ -279,3 +279,4 @@ Seuraavaksi: **HUB-031** `extract_sources.py`, **HUB-033** rekisterin käsittely
 | 1.0 | 5.12.2026 | Ensimmäinen toteutussuunnitelma, kansiorakenne ja tehtäväjärjestys. |
 | 1.1 | 6.12.2026 | Runko, sivusto, pilottikurssin sivut ja CI toteutettu. HUB-003–HUB-026 sekä HUB-063–HUB-065 valmiina. |
 | 1.2 | 6.12.2026 | MVP-päätökset kirjattu ja MVP lukittu. `scaffold_course.py` toteutettu testeineen. HUB-001, HUB-002 ja HUB-030 valmiina. |
+| 1.3 | 6.12.2026 | `extract_sources.py` toteutettu: PDF/TXT/MD/DOCX/HTML, SHA-256, rekisteri, versioarkisto ja poimintaraportti. 18 testiä vihreänä. HUB-031, HUB-033 ja HUB-034 valmiina; HUB-036 työn alla. |
