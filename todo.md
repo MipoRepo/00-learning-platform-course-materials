@@ -1,9 +1,9 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.0  
-**Päiväys:** 5.12.2026  
-**Tila:** Suunnittelu valmis, toteutus alkaa  
+**Versio:** 1.1  
+**Päiväys:** 6.12.2026  
+**Tila:** Toteutus käynnissä – runko ja sivusto valmiina  
 **Omistaja:** Mikko  
 **Päämäärä:** yksi kurssi alusta loppuun ja vienti app-repoon
 
@@ -109,34 +109,34 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | HUB-001 | Päätä avoimet kysymykset | P0 | – | todo | 5.12.2026 | Kuusi päätöstä kirjattu `docs/kurssit/fast-english-b1-c2/paatokset.md`-tiedostoon. |
 | HUB-002 | Lukitse MVP-rajaus | P0 | HUB-001 | todo | 5.12.2026 | MVP-taulukko hyväksytty; uudet ideat siirretty v1.1-backlogiin. |
-| HUB-003 | Luo repo ja kansiorakenne | P0 | HUB-002 | todo | 5.12.2026 | Kansiot olemassa ja `git status` siisti. |
-| HUB-004 | Luo `.gitignore` | P0 | HUB-003 | todo | 5.12.2026 | Lähteet, snapshotit, salaisuudet ja build-arteefaktit ohitettu. |
-| HUB-005 | Kirjoita `README.md` | P1 | HUB-003 | todo | 5.12.2026 | Uusi tekijä löytää rakenteen ja ensimmäiset komennot. |
-| HUB-006 | Kirjoita `CLAUDE.md` | P0 | HUB-003 | todo | 5.12.2026 | Rajaus, säännöt ja komennot kirjattu. |
-| HUB-007 | Luo `.claude/settings.json` | P1 | HUB-006 | todo | 5.12.2026 | Sallitut ja kielletyt toiminnot määritelty. |
+| HUB-003 | Luo repo ja kansiorakenne | P0 | HUB-002 | done | 6.12.2026 | Kansiot olemassa ja `git status` siisti. |
+| HUB-004 | Luo `.gitignore` | P0 | HUB-003 | done | 6.12.2026 | Lähteet, snapshotit, salaisuudet ja build-arteefaktit ohitettu. |
+| HUB-005 | Kirjoita `README.md` | P1 | HUB-003 | done | 6.12.2026 | Uusi tekijä löytää rakenteen ja ensimmäiset komennot. |
+| HUB-006 | Kirjoita `CLAUDE.md` | P0 | HUB-003 | done | 6.12.2026 | Rajaus, säännöt ja komennot kirjattu. |
+| HUB-007 | Luo `.claude/settings.json` | P1 | HUB-006 | done | 6.12.2026 | Sallitut ja kielletyt toiminnot määritelty. |
 | HUB-008 | Luo `.claude/commands/` | P1 | HUB-006 | todo | 5.12.2026 | Seitsemän komentoa on kutsuttavissa. |
 
 ### Vaihe 1 – Runko ja sivusto
 
 | ID | Tehtävä | Prio | Riippuu | Tila | Päivitetty | Valmis kun |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| HUB-010 | Luo `mkdocs.yml` | P0 | HUB-003 | todo | 5.12.2026 | Theme, nav, `not_in_nav`, search ja snippets toimivat. |
-| HUB-011 | Kirjoita `docs/index.md` | P0 | HUB-010 | todo | 5.12.2026 | Etusivu linkittää katalogiin ja ohjeisiin. |
-| HUB-012 | Kirjoita `docs/ohjeet/tyonkulku.md` | P1 | HUB-010 | todo | 5.12.2026 | Kymmenen vaiheen työnkulku kuvattu. |
-| HUB-013 | Kirjoita `docs/ohjeet/claude-code.md` | P1 | HUB-010 | todo | 5.12.2026 | Komennot, rajat ja Windows-ohjeet. |
-| HUB-014 | Kirjoita `docs/ohjeet/tietoturva.md` | P1 | HUB-010 | todo | 5.12.2026 | Prompt injection, lähteet ja salaisuudet. |
-| HUB-015 | Luo `docs/kurssit/index.md` | P1 | HUB-010 | todo | 5.12.2026 | Katalogisivu ja generatorin kontrakti. |
-| HUB-016 | Luo pilottikurssin kansiot | P0 | HUB-003 | todo | 5.12.2026 | `docs/`- ja `tuotanto/`-rungot olemassa. |
-| HUB-017 | Luo `tuotanto.json` | P0 | HUB-016 | todo | 5.12.2026 | Pakolliset kentät ja skeema dokumentoitu. |
-| HUB-018 | Luo `lahderekisteri.json` | P0 | HUB-016 | todo | 5.12.2026 | Tyhjä rekisteri ja kenttäkuvaus. |
-| HUB-019 | Kirjoita kurssin etusivu | P1 | HUB-016 | todo | 5.12.2026 | Tila, tavoite ja linkit. |
-| HUB-020 | Kirjoita kurssin `todo.md` | P0 | HUB-016 | todo | 5.12.2026 | Vaiheet, tehtävät, tilat ja seuraava tehtävä. |
-| HUB-021 | Kirjoita `suunnitelma.md` | P1 | HUB-016 | todo | 5.12.2026 | Tavoitteet, moduulit, oppitunnit ja arviointi. |
-| HUB-022 | Kirjoita `luonnos/index.md` | P1 | HUB-016 | todo | 5.12.2026 | Luonnoksen rakenne ja tilamerkintä. |
-| HUB-023 | Kirjoita `lahteet.md` | P1 | HUB-018 | todo | 5.12.2026 | Julkinen lähdeluettelo ja lisenssit. |
-| HUB-024 | Kirjoita `hyvaksynta.md` | P1 | HUB-016 | todo | 5.12.2026 | Tila, tekijä, päiväys ja commit. |
-| HUB-025 | Kirjoita `paatokset.md` | P1 | HUB-016 | todo | 5.12.2026 | Päätösloki ja avoimet kysymykset. |
-| HUB-026 | Aja `mkdocs build --strict` | P0 | HUB-010, HUB-011, HUB-016 | todo | 5.12.2026 | Build onnistuu ilman varoituksia. |
+| HUB-010 | Luo `mkdocs.yml` | P0 | HUB-003 | done | 6.12.2026 | Theme, nav, `not_in_nav`, search ja snippets toimivat. |
+| HUB-011 | Kirjoita `docs/index.md` | P0 | HUB-010 | done | 6.12.2026 | Etusivu linkittää katalogiin ja ohjeisiin. |
+| HUB-012 | Kirjoita `docs/ohjeet/tyonkulku.md` | P1 | HUB-010 | done | 6.12.2026 | Kymmenen vaiheen työnkulku kuvattu. |
+| HUB-013 | Kirjoita `docs/ohjeet/claude-code.md` | P1 | HUB-010 | done | 6.12.2026 | Komennot, rajat ja Windows-ohjeet. |
+| HUB-014 | Kirjoita `docs/ohjeet/tietoturva.md` | P1 | HUB-010 | done | 6.12.2026 | Prompt injection, lähteet ja salaisuudet. |
+| HUB-015 | Luo `docs/kurssit/index.md` | P1 | HUB-010 | done | 6.12.2026 | Katalogisivu ja generatorin kontrakti. |
+| HUB-016 | Luo pilottikurssin kansiot | P0 | HUB-003 | done | 6.12.2026 | `docs/`- ja `tuotanto/`-rungot olemassa. |
+| HUB-017 | Luo `tuotanto.json` | P0 | HUB-016 | done | 6.12.2026 | Pakolliset kentät ja skeema dokumentoitu. |
+| HUB-018 | Luo `lahderekisteri.json` | P0 | HUB-016 | done | 6.12.2026 | Tyhjä rekisteri ja kenttäkuvaus. |
+| HUB-019 | Kirjoita kurssin etusivu | P1 | HUB-016 | done | 6.12.2026 | Tila, tavoite ja linkit. |
+| HUB-020 | Kirjoita kurssin `todo.md` | P0 | HUB-016 | done | 6.12.2026 | Vaiheet, tehtävät, tilat ja seuraava tehtävä. |
+| HUB-021 | Kirjoita `suunnitelma.md` | P1 | HUB-016 | done | 6.12.2026 | Tavoitteet, moduulit, oppitunnit ja arviointi. |
+| HUB-022 | Kirjoita `luonnos/index.md` | P1 | HUB-016 | done | 6.12.2026 | Luonnoksen rakenne ja tilamerkintä. |
+| HUB-023 | Kirjoita `lahteet.md` | P1 | HUB-018 | done | 6.12.2026 | Julkinen lähdeluettelo ja lisenssit. |
+| HUB-024 | Kirjoita `hyvaksynta.md` | P1 | HUB-016 | done | 6.12.2026 | Tila, tekijä, päiväys ja commit. |
+| HUB-025 | Kirjoita `paatokset.md` | P1 | HUB-016 | done | 6.12.2026 | Päätösloki ja avoimet kysymykset. |
+| HUB-026 | Aja `mkdocs build --strict` | P0 | HUB-010, HUB-011, HUB-016 | done | 6.12.2026 | Build onnistuu ilman varoituksia. |
 
 ### Vaihe 2 – Lähdeputki
 
@@ -182,12 +182,12 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 
 | ID | Tehtävä | Prio | Riippuu | Tila | Päivitetty | Valmis kun |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| HUB-060 | Toteuta CI `validate.yml` | P0 | HUB-026, HUB-048 | todo | 5.12.2026 | Schema, docs, generated, validate ja leak -jobit. |
+| HUB-060 | Toteuta CI `validate.yml` | P0 | HUB-026, HUB-048 | doing | 6.12.2026 | Schema, docs, generated, validate ja leak -jobit. |
 | HUB-061 | Toteuta skeeman diff-check | P0 | HUB-050 | todo | 5.12.2026 | Ero kaataa buildin. |
 | HUB-062 | Toteuta generoitujen sivujen diff-check | P1 | HUB-035, HUB-045 | todo | 5.12.2026 | Ero kaataa buildin. |
-| HUB-063 | Toteuta vuototarkistus | P0 | HUB-004 | todo | 5.12.2026 | Lähteet, PDF/DOCX ja salaisuudet estetty. |
-| HUB-064 | Toteuta linkki- ja build-tarkistus | P1 | HUB-026 | todo | 5.12.2026 | `--strict` ja linkkicheck vihreä. |
-| HUB-065 | Ota GitHub Pages käyttöön | P1 | HUB-060 | todo | 5.12.2026 | Julkinen URL toimii. |
+| HUB-063 | Toteuta vuototarkistus | P0 | HUB-004 | done | 6.12.2026 | Lähteet, PDF/DOCX ja salaisuudet estetty. |
+| HUB-064 | Toteuta linkki- ja build-tarkistus | P1 | HUB-026 | done | 6.12.2026 | `--strict` ja linkkicheck vihreä. |
+| HUB-065 | Ota GitHub Pages käyttöön | P1 | HUB-060 | done | 6.12.2026 | Julkinen URL toimii. |
 | HUB-066 | Ota branch protection ja CODEOWNERS käyttöön | P1 | HUB-060 | todo | 5.12.2026 | Suojatut tiedostot ja pakollinen CI. |
 | HUB-067 | Tee savutesti | P0 | HUB-056, HUB-065 | todo | 5.12.2026 | Julkinen sivu ja app toimivat. |
 
@@ -277,3 +277,4 @@ Seuraavaksi: **HUB-020** kurssin TODO, **HUB-026** build ja **HUB-031** lähdepu
 | Versio | Päiväys | Muutos |
 | :--- | :--- | :--- |
 | 1.0 | 5.12.2026 | Ensimmäinen toteutussuunnitelma, kansiorakenne ja tehtäväjärjestys. |
+| 1.1 | 6.12.2026 | Runko, sivusto, pilottikurssin sivut ja CI toteutettu. HUB-003–HUB-026 sekä HUB-063–HUB-065 valmiina. |

@@ -1,5 +1,8 @@
 # Kurssituotannon hub
 
+[![validate](https://github.com/MipoRepo/00-learning-platform-course-materials/actions/workflows/validate.yml/badge.svg)](https://github.com/MipoRepo/00-learning-platform-course-materials/actions/workflows/validate.yml)
+[![pages](https://github.com/MipoRepo/00-learning-platform-course-materials/actions/workflows/pages.yml/badge.svg)](https://github.com/MipoRepo/00-learning-platform-course-materials/actions/workflows/pages.yml)
+
 Tämä repo on oppimisalustan **kurssien suunnittelu- ja tuotantoympäristö**. Se ei ole ajonaikainen palvelu eikä CMS. Valmiit kurssit viedään app-repoon (`learning-platform-app`), joka näyttää ne käyttäjälle.
 
 | Kohde | Linkki |

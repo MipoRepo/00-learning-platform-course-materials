@@ -10,6 +10,8 @@ Sivusto on julkinen **työnäyte (CV)**. Keskeneräiset sivut näytetään avoim
 | :--- | :--- |
 | Pilottikurssi | `fast-english-b1-c2` – suunnittelu käynnissä |
 | Julkinen sivusto | käytössä |
+| CI | vihreä: docs-build ja vuototarkistus |
+| GitHub Pages | käytössä |
 | Lähdeputki | ei vielä toteutettu |
 | JSON-konversio ja vienti | ei vielä toteutettu |
 | Ensimmäinen julkaistu kurssi | ei vielä |
