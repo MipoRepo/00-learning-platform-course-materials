@@ -114,7 +114,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-005 | Kirjoita `README.md` | P1 | HUB-003 | done | 6.12.2026 | Uusi tekijä löytää rakenteen ja ensimmäiset komennot. |
 | HUB-006 | Kirjoita `CLAUDE.md` | P0 | HUB-003 | done | 6.12.2026 | Rajaus, säännöt ja komennot kirjattu. |
 | HUB-007 | Luo `.claude/settings.json` | P1 | HUB-006 | done | 6.12.2026 | Sallitut ja kielletyt toiminnot määritelty. |
-| HUB-008 | Luo `.claude/commands/` | P1 | HUB-006 | todo | 5.12.2026 | Seitsemän komentoa on kutsuttavissa. |
+| HUB-008 | Luo `.claude/commands/` | P1 | HUB-006 | done | 6.12.2026 | Seitsemän komentoa on kutsuttavissa. |
 
 ### Vaihe 1 – Runko ja sivusto
 
