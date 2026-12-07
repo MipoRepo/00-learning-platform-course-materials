@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.7  
+**Versio:** 1.8  
 **Päiväys:** 6.12.2026  
 **Tila:** Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina  
 **Omistaja:** Mikko  
@@ -164,7 +164,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-045 | Toteuta `koosta_todo.py` | P1 | HUB-020 | done | 6.12.2026 | Dashboard generoituu ja CI tarkistaa. |
 | HUB-046 | Toteuta tarkistusprosessi | P0 | HUB-042 | todo | 5.12.2026 | `luonnos → tarkistettu` kirjautuu. |
 | HUB-047 | Toteuta hyväksynnän valvonta | P0 | HUB-024 | todo | 5.12.2026 | CODEOWNERS, ihmisen commit ja `approved_commit`. |
-| HUB-048 | Toteuta `validate_course.py` | P0 | HUB-041 | todo | 5.12.2026 | Tunnisteet, rakenne, lohkot ja lähteet validoitu. |
+| HUB-048 | Toteuta `validate_course.py` | P0 | HUB-041 | done | 6.12.2026 | Tunnisteet, rakenne, lohkot ja lähteet validoitu. |
 
 ### Vaihe 4 – JSON ja vienti
 
@@ -245,7 +245,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-048** `validate_course.py` ja **HUB-037** pilottilähteet heti, kun lähdetiedostot on toimitettu. HUB-040 ja HUB-042 etenevät lähteiden jälkeen.
+Seuraavaksi: **HUB-060** CI:n viimeistely ja **HUB-037** pilottilähteet heti, kun lähdetiedostot on toimitettu. HUB-050 odottaa app-repon skeemaa; HUB-040 ja HUB-042 etenevät lähteiden jälkeen.
 
 ---
 
@@ -284,3 +284,4 @@ Seuraavaksi: **HUB-048** `validate_course.py` ja **HUB-037** pilottilähteet het
 | 1.5 | 6.12.2026 | `koosta_sivut.py` toteutettu: kurssikatalogi ja julkiset lähdeluettelot generoituvat rekistereistä, `--check` estää vanhentuneet sivut ja CI tarkistaa ne. 47 testiä vihreänä. HUB-035 valmis. |
 | 1.6 | 6.12.2026 | `koosta_todo.py` toteutettu: dashboard kokoaa pää-TODO:n ja kurssien TODOt, laskee valmiusasteen, seuraavan tehtävän, estot ja tarkistusjonon. 60 testiä vihreänä. HUB-045 ja HUB-062 valmiina. Julkisen sivun paikalliset polut poistettu ja CI estää ne jatkossa. |
 | 1.7 | 6.12.2026 | Promptit 00–06 toteutettu: järjestelmä, lähteet, kurssirunko, oppitunti, käännös, validointi ja korjaus. Jokainen prompti on versioitu ja 13 rakennesopimustestiä tarkistaa front matterin, turvarajat ja README-synkronin. Käännösluonnokset kirjoitetaan `luonnos/en/`-kansioon. 73 testiä vihreänä. HUB-041 valmis. |
+| 1.8 | 6.12.2026 | `validate_course.py` toteutettu: front matter, tunnisteet, moduulit, lohkot, taulukot, calloutit, lähdeviitteet, kieliversioiden rakenne, tietoturvakuviot ja JSON-manifesti. Valinnainen JSON Schema -validointi ja `--strict`/`--require-approved`-tilat. 39 uutta testiä, yhteensä 112 vihreänä. HUB-048 valmis. |

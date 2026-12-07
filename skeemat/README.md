@@ -19,7 +19,7 @@ Tämä kansio sisältää **generoidut** JSON Schemat. Skeeman ainoa totuuden l�
 | `lesson-detail.schema.json` | Oppitunnin sisältö | `LessonDetail` |
 | `content-block.schema.json` | Sisältölohko | `ContentBlock` |
 
-Tiedostot luodaan, kun `sync_schema.py` on toteutettu (HUB-050).
+Tiedostot luodaan, kun `sync_schema.py` on toteutettu (HUB-050). Siihen asti `validate_course.py` tekee rakenteellisen tarkistuksen. Kun skeemat ovat olemassa, työkalu validoi `course.schema.json`- ja `lesson-detail.schema.json`-tiedostoja vasten automaattisesti.
 
 ## Versionti
 

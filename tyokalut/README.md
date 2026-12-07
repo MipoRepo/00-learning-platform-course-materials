@@ -9,7 +9,7 @@ Tämä kansio sisältää kurssituotannon kahdeksan kanonista työkalua. Työkal
 | `scaffold_course.py` | Luo kurssin rungon idempotentisti | HUB-030 | valmis |
 | `extract_sources.py` | Purkaa PDF/TXT/MD/DOCX/web-lähteet ja täyttää rekisterin | HUB-031 | valmis |
 | `build_course_json.py` | Muodostaa app-JSONin hyväksytyistä sivuista | HUB-051 | tulossa |
-| `validate_course.py` | Validoi JSONin skeemaa ja sisältösääntöjä vasten | HUB-048 | tulossa |
+| `validate_course.py` | Validoi luonnokset ja JSONin rakenteen | HUB-048 | valmis |
 | `export_course.py` | Vie hyväksytyn kurssin app-repoon | HUB-053 | tulossa |
 | `sync_schema.py` | Generoi JSON Schemat app-repon skeemasta | HUB-050 | tulossa |
 | `koosta_todo.py` | Generoi dashboardin ja TODO-yhteenvedon | HUB-045 | valmis |
@@ -52,11 +52,14 @@ Verkkonoudon testit käynnistävät paikallisen fixture-palvelimen localhost-oso
 
 `test_promptit.py` tarkistaa promptien rakennesopimuksen: seitsemän promptia, front matterin version ja päiväyksen, pakolliset osiot, turvarajat, kielletyt polut ja salaisuudet, promptikohtaiset vaatimukset sekä README:n ja tiedostojen synkronin. Testi ei kutsu tekoälyä; toiminnallinen testi ajetaan oikealla lähteellä ja kirjataan `ajot/`-lokkiin.
 
+`validate_course.py`-työkalun testit kattavat kelvolliset luonnokset ja JSONin, puuttuvan ja puutteellisen front matterin, tunnisteiden yksilöllisyyden, tuntemattoman moduulin ja lähteen, kielletyt lohkot, taulukon ja calloutin rakennevirheet, kieliversioiden vastaavuuden, polkujen kielisäännöt, tietoturvakuviot, `--strict`- ja `--require-approved`-tilat sekä JSON-manifestin, oppituntitiedostojen ja valinnaisen JSON Scheman validoinnin.
+
 ## Riippuvuudet
 
 - `pypdf` PDF-tekstin poistoon (lisätty)
 - `python-docx` DOCX-tiedostoihin (lisätty)
+- `PyYAML` front matterin lukemiseen (lisätty)
 - Verkkonouto käyttää Pythonin `urllib`-kirjastoa, joten erillistä HTTP-kirjastoa ei tarvita
-- `jsonschema` validointiin (HUB-048)
+- `jsonschema` JSON Schema -validointiin (lisätty)
 
-`pypdf` ja `python-docx` on lisätty `requirements.txt`-tiedostoon. `jsonschema` lisätään, kun validointityökalu toteutetaan.
+Kaikki riippuvuudet on lisätty `requirements.txt`-tiedostoon. `jsonschema`-validointi ajetaan vain, jos `skeemat/*.schema.json`-tiedostot ovat olemassa; muuten työkalu tekee rakenteellisen tarkistuksen.

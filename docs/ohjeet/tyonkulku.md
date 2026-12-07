@@ -41,7 +41,16 @@ Kirjoita yksi oppitunti kerrallaan. Käytä front matteria ja merkitse lähteet.
 
 ## Vaihe 4 – Tarkistus
 
-Tarkista vähintään:
+Aja koneellinen validointi ennen ihmisen tarkistusta:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+py -3 tyokalut/validate_course.py --course <kurssi-id> --drafts
+```
+
+Työkalu tarkistaa front matterin, tunnisteet, moduuliviittaukset, sallitut lohkot, taulukot, calloutit, lähdeviitteet, kieliversioiden rakenteen ja tietoturvakuviot. Varoitukset eivät kaada ajoa, mutta `--strict` käsittelee ne virheinä. `--require-approved` vaatii, että kurssi ja sivut ovat `hyväksytty`-tilassa.
+
+Tarkista tämän jälkeen ihmisenä:
 
 - pedagoginen eteneminen ja esitiedot
 - väitteiden totuudenmukaisuus ja lähdeviitteet
@@ -56,7 +65,7 @@ Hyväksyjä on ihminen. Hyväksyntä kirjataan `hyvaksynta.md`-sivulle ja `tuota
 ## Vaiheet 7–9 – JSON ja vienti
 
 1. `build_course_json.py` lukee vain `hyväksytty`-sivut.
-2. `validate_course.py` tarkistaa skeeman ja sisältösäännöt.
+2. `validate_course.py` tarkistaa JSON-manifestin, oppituntitiedostot, lohkot ja kieliversioiden rakenteen. Jos `skeemat/*.schema.json` on olemassa, työkalu validoi myös JSON Schemaa vasten.
 3. `export_course.py` kopioi `sisalto/`-kansion app-repoon ja avaa PR:n.
 4. App-repon CI validoi kurssin uudelleen.
 5. App merkitsee kurssin `julkaistu`-tilaan vasta onnistuneen deployn jälkeen.

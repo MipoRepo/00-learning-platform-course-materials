@@ -10,15 +10,15 @@ Tämä sivu kokoaa pää-TODO:n ja kurssien TODOt. Sivu generoidaan `todo.md`- j
 | Kohde | Arvo |
 | :--- | ---: |
 | Tehtäviä yhteensä | 79 |
-| Valmiit | 38 |
+| Valmiit | 39 |
 | Työn alla | 1 |
 | Tarkistuksessa | 0 |
 | Estetty | 0 |
-| Aloittamatta | 40 |
-| Valmiusaste | 48 % |
-| MVP-valmius | 53 % (38/72) |
+| Aloittamatta | 39 |
+| Valmiusaste | 49 % |
+| MVP-valmius | 54 % (39/72) |
 
-Pää-TODO: `todo.md` (versio 1.7, päiväys 6.12.2026). Projektin tila: Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina.
+Pää-TODO: `todo.md` (versio 1.8, päiväys 6.12.2026). Projektin tila: Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina.
 
 ## Pää-TODO:n vaiheet
 
@@ -27,7 +27,7 @@ Pää-TODO: `todo.md` (versio 1.7, päiväys 6.12.2026). Projektin tila: Toteutu
 | Vaihe 0 – Päätökset ja repo | 8 | 8 | 0 | 0 | 100 % |
 | Vaihe 1 – Runko ja sivusto | 17 | 17 | 0 | 0 | 100 % |
 | Vaihe 2 – Lähdeputki | 9 | 7 | 0 | 2 | 78 % |
-| Vaihe 3 – Sisältö ja hyväksyntä | 9 | 2 | 0 | 7 | 22 % |
+| Vaihe 3 – Sisältö ja hyväksyntä | 9 | 3 | 0 | 6 | 33 % |
 | Vaihe 4 – JSON ja vienti | 7 | 0 | 0 | 7 | 0 % |
 | Vaihe 5 – CI ja julkaisu | 8 | 4 | 1 | 3 | 50 % |
 | Vaihe 6 – v1.1 backlog | 7 | 0 | 0 | 7 | 0 % |
@@ -35,7 +35,7 @@ Pää-TODO: `todo.md` (versio 1.7, päiväys 6.12.2026). Projektin tila: Toteutu
 ## Seuraava tehtävä
 
 !!! tip "Aloita tästä"
-    **HUB-060** – Toteuta CI `validate.yml`. Vaihe: Vaihe 5 – CI ja julkaisu. Prioriteetti: P0. Tila: `doing`. Riippuu: HUB-026 (valmis), HUB-048 (aloittamatta).
+    **HUB-060** – Toteuta CI `validate.yml`. Vaihe: Vaihe 5 – CI ja julkaisu. Prioriteetti: P0. Tila: `doing`. Riippuu: HUB-026 (valmis), HUB-048 (valmis).
 
 ## Kurssit
 
