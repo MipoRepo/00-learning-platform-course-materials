@@ -54,5 +54,29 @@ jobs:
             exit 1
           fi
 
-  # Skeeman ja JSON-validoinnin työt lisätään,
-  # kun sync_schema.py ja validate_course.py on toteutettu.
+  schema:
+    name: Skeeman diff-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hae hub-repo
+        uses: actions/checkout@v4
+
+      - name: Hae app-repo
+        uses: actions/checkout@v4
+        with:
+          repository: MipoRepo/learning-platform-app
+          path: app
+          ref: main
+
+      - name: Asenna Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Asenna riippuvuudet
+        run: pip install -r requirements.txt
+
+      - name: Vertaa generoitua skeemaa commitoituun
+        run: python tyokalut/sync_schema.py --app-root app --check
+
+  # JSON-validoinnin työ lisätään HUB-060:ssä.
