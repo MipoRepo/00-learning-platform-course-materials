@@ -29,6 +29,7 @@ Tämä kansio sisältää kurssituotannon kahdeksan kanonista työkalua. Työkal
 ```powershell
 $env:PYTHONUTF8 = "1"
 py -3 tyokalut/validate_course.py --course fast-english-b1-c2 --drafts
+py -3 tyokalut/validate_course.py --course fast-english-b1-c2 --drafts --approval-history
 py -3 tyokalut/build_course_json.py --course fast-english-b1-c2
 py -3 tyokalut/build_course_json.py --course fast-english-b1-c2 --check
 py -3 tyokalut/export_course.py --course fast-english-b1-c2 --app-root ..\00-Learning-platform-app
@@ -48,6 +49,14 @@ py -3 tyokalut/sync_schema.py --check
 Lisäksi jokaisen luonnoksen front matterissa pitää olla `status: hyväksytty`, `sources` ja tuettu rakenne. Valinnainen `estimated_minutes` asettaa oppitunnin keston; ilman sitä käytetään 30 minuuttia. Kurssin `estimated_hours` lasketaan oppituntien yhteenlasketuista minuuteista.
 
 Työkalu kirjoittaa `sisalto/course.json`-manifestin, kielikohtaiset oppituntitiedostot ja `validointi/build.json`-koosteen. Se ei kirjoita mitään, jos kurssi, sivu tai rakenne ei ole hyväksytty. Sallitut lohkot ovat `heading`, `paragraph`, `table` ja `callout`; calloutin variantit ovat `note`, `warning` ja `tip`.
+
+## Hyväksynnän valvonta
+
+Kun kurssi väittää olevansa `hyväksytty`, `validate_course.py` tarkistaa, että `approved_by` ja `approved_commit` on täytetty, että commit on 7–40 merkin pieni hex-tiiviste ja että `hyvaksynta.md` mainitsee saman hyväksyjän ja commitin. Hyväksyjä ei saa näyttää automaatiolta.
+
+`--approval-history` tarkistaa lisäksi git-historiasta, että commit on olemassa, on nykyisen HEADin esivanhempi ja muuttaa `hyvaksynta.md`- tai `tuotanto.json`-tiedostoa. Commit hylätään, jos tekijän tai commitoijan nimi tai sähköposti viittaa automaatioon tai jos commitissa on tekoälyn `Co-authored-by`-rivi. Tarkistus vaatii koko git-historian (`fetch-depth: 0`).
+
+`.github/CODEOWNERS` vaatii repositorion omistajan review'n hyväksyntätiedostoille. Näin hyväksyntää ei voi ohittaa tavallisella pull requestilla.
 
 ## Viennin raportti
 
@@ -85,7 +94,7 @@ Verkkonoudon testit käynnistävät paikallisen fixture-palvelimen localhost-oso
 
 `test_promptit.py` tarkistaa promptien rakennesopimuksen: seitsemän promptia, front matterin version ja päiväyksen, pakolliset osiot, turvarajat, kielletyt polut ja salaisuudet, promptikohtaiset vaatimukset sekä README:n ja tiedostojen synkronin. Testi ei kutsu tekoälyä; toiminnallinen testi ajetaan oikealla lähteellä ja kirjataan `ajot/`-lokkiin.
 
-`validate_course.py`-työkalun testit kattavat kelvolliset luonnokset ja JSONin, puuttuvan ja puutteellisen front matterin, tunnisteiden yksilöllisyyden, tuntemattoman moduulin ja lähteen, kielletyt lohkot, taulukon ja calloutin rakennevirheet, kieliversioiden vastaavuuden, polkujen kielisäännöt, tietoturvakuviot, `--strict`- ja `--require-approved`-tilat sekä JSON-manifestin, oppituntitiedostojen ja valinnaisen JSON Scheman validoinnin.
+`validate_course.py`-työkalun testit kattavat kelvolliset luonnokset ja JSONin, puuttuvan ja puutteellisen front matterin, tunnisteiden yksilöllisyyden, tuntemattoman moduulin ja lähteen, kielletyt lohkot, taulukon ja calloutin rakennevirheet, kieliversioiden vastaavuuden, polkujen kielisäännöt, tietoturvakuviot, `--strict`- ja `--require-approved`-tilat, hyväksyntäsivun ja commit-tiivisteen, automaattisen hyväksyjän hylkäämisen, git-historiasta tarkistetun ihmisen commitin sekä JSON-manifestin, oppituntitiedostojen ja valinnaisen JSON Scheman validoinnin.
 
 `sync_schema.py`-työkalun testit kattavat viiden skeeman generoinnin, sisäkkäiset `$defs`-viittaukset, determinismin, `--check`- ja `--dry-run`-tilat, puuttuvan app-repon ja mallin, rikkinäisen skeemamoduulin, versionmuodon sekä generoitujen skeemojen käytettävyyden `jsonschema`-validoinnissa.
 

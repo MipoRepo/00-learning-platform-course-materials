@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -63,6 +64,16 @@ COURSE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 SOURCE_ITEM_RE = re.compile(r"^SRC-\d{4,}(#[A-Za-z0-9_.:-]+)?$")
 SOURCE_REF_RE = re.compile(r"\bSRC-(\d{4,})(?:#[A-Za-z0-9_.:-]+)?\b")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
+
+# Hyväksyntä on ihmisen päätös. Commit-tiivisteen pitää olla gitin
+# lyhyt tai täysi SHA, ja automaation nimet hylätään hyväksyjänä.
+APPROVAL_STATUSES = {"hyväksytty", "viety", "julkaistu"}
+COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$")
+AUTOMATION_RE = re.compile(
+    r"(?i)(?:\b(?:bot|claude|copilot|chatgpt|openai|anthropic|codex|gemini|automation)\b"
+    r"|github-actions)"
+)
+CO_AUTHOR_RE = re.compile(r"(?im)^\s*co-authored-by:\s*(.+)$")
 LIST_RE = re.compile(r"^([-*+]|\d+[.)])\s+")
 TABLE_SEPARATOR_RE = re.compile(r"^:?-{3,}:?$")
 ADMONITION_RE = re.compile(r"^!!!\s+([A-Za-z_-]+)(?:\s+(.*))?$")
@@ -212,6 +223,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         dest="require_approved",
         help="Vaadi, että kurssi ja sivut ovat hyväksytty-tilassa",
+    )
+    parser.add_argument(
+        "--approval-history",
+        action="store_true",
+        dest="approval_history",
+        help="Tarkista approved_commit git-historiasta ja ihmisen tekemänä",
     )
     parser.add_argument(
         "--root",
@@ -1568,8 +1585,210 @@ def validate_json(course: Course, report: Report) -> None:
                     break
 
 
-def check_course_approval(course: Course, report: Report) -> None:
-    """Vaadi, että kurssi on hyväksytty ja hyväksyntä on kirjattu."""
+def git_command(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    """Aja git-komento repossa ja palauta tulos."""
+    return subprocess.run(
+        ["git", "-C", str(repo), *args],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+
+
+def git_root(path: Path) -> Path | None:
+    """Etsi git-repon juuri annetusta kansiosta."""
+    result = git_command(path, "rev-parse", "--show-toplevel")
+    if result.returncode != 0:
+        return None
+    value = result.stdout.strip()
+    return Path(value) if value else None
+
+
+def check_approval_page(course: Course, report: Report) -> None:
+    """Varmista, että hyväksyntäsivu kirjaa saman hyväksyjän ja commitin."""
+    page = course.docs_dir / "hyvaksynta.md"
+    rel_page = relative(course.root, page)
+    if not page.is_file():
+        report.add(
+            "esto",
+            "hyväksyntä",
+            "Hyväksyntäsivu puuttuu: docs/kurssit/<id>/hyvaksynta.md.",
+            rel_page,
+        )
+        return
+
+    try:
+        text = page.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        report.add("esto", "hyväksyntä", f"Hyväksyntäsivua ei voitu lukea: {exc}", rel_page)
+        return
+
+    approved_by = non_empty_text(course.metadata.get("approved_by"))
+    approved_commit = non_empty_text(course.metadata.get("approved_commit"))
+    if approved_by is not None and approved_by not in text:
+        report.add(
+            "esto",
+            "hyväksyntä",
+            f"Hyväksyntäsivulla ei mainita hyväksyjää {approved_by!r}.",
+            rel_page,
+        )
+    if approved_commit is not None and approved_commit not in text:
+        report.add(
+            "esto",
+            "hyväksyntä",
+            f"Hyväksyntäsivulla ei mainita committia {approved_commit!r}.",
+            rel_page,
+        )
+
+
+def check_approval_history(course: Course, report: Report, commit: str) -> None:
+    """Tarkista, että hyväksyntäcommit on ihmisen tekemä ja historiassa."""
+    rel_path = relative(course.root, course.prod_dir / "tuotanto.json")
+    repo = git_root(course.root)
+    if repo is None:
+        report.add(
+            "esto",
+            "hyväksyntä",
+            "Git-historiaa ei voitu tarkistaa: repo puuttuu.",
+            rel_path,
+        )
+        return
+
+    resolved = git_command(repo, "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}")
+    if resolved.returncode != 0:
+        report.add(
+            "esto",
+            "hyväksyntä",
+            f"Hyväksyntäcommittia {commit!r} ei löydy git-historiasta.",
+            rel_path,
+        )
+        return
+    full_commit = resolved.stdout.strip()
+
+    ancestor = git_command(repo, "merge-base", "--is-ancestor", full_commit, "HEAD")
+    if ancestor.returncode != 0:
+        report.add(
+            "esto",
+            "hyväksyntä",
+            f"Hyväksyntäcommit {commit!r} ei ole nykyisen HEADin historiassa.",
+            rel_path,
+        )
+
+    details = git_command(
+        repo, "show", "-s", "--format=%an%x00%ae%x00%cn%x00%ce%x00%B", full_commit
+    )
+    if details.returncode != 0:
+        report.add(
+            "esto",
+            "hyväksyntä",
+            f"Hyväksyntäcommitin {commit!r} tietoja ei voitu lukea.",
+            rel_path,
+        )
+        return
+
+    parts = details.stdout.split("\x00", 4)
+    identities = parts[:4]
+    body = parts[4] if len(parts) == 5 else ""
+    for identity in identities:
+        if AUTOMATION_RE.search(identity):
+            report.add(
+                "esto",
+                "hyväksyntä",
+                f"Hyväksyntäcommit {commit!r} näyttää automaation tekemältä: {identity!r}.",
+                rel_path,
+            )
+            break
+
+    for match in CO_AUTHOR_RE.finditer(body):
+        if AUTOMATION_RE.search(match.group(1)):
+            report.add(
+                "esto",
+                "hyväksyntä",
+                f"Hyväksyntäcommitin {commit!r} tekijöissä on automaatio: {match.group(1).strip()!r}.",
+                rel_path,
+            )
+            break
+
+    changed = git_command(repo, "show", "--name-only", "--format=", full_commit)
+    if changed.returncode != 0:
+        report.add(
+            "esto",
+            "hyväksyntä",
+            f"Hyväksyntäcommitin {commit!r} tiedostolistaa ei voitu lukea.",
+            rel_path,
+        )
+        return
+
+    touched = {line.strip() for line in changed.stdout.splitlines() if line.strip()}
+    expected = {
+        relative(course.root, course.docs_dir / "hyvaksynta.md"),
+        relative(course.root, course.prod_dir / "tuotanto.json"),
+    }
+    if not touched & expected:
+        report.add(
+            "esto",
+            "hyväksyntä",
+            "Hyväksyntäcommit ei muuta hyvaksynta.md- eikä tuotanto.json-tiedostoa.",
+            rel_path,
+        )
+
+
+def check_approval_claims(
+    course: Course,
+    report: Report,
+    *,
+    history: bool = False,
+) -> None:
+    """Tarkista hyväksyntätiedot, jos kurssi väittää olevansa hyväksytty."""
+    metadata = course.metadata
+    rel_path = relative(course.root, course.prod_dir / "tuotanto.json")
+    status = metadata.get("status")
+    approved_by = non_empty_text(metadata.get("approved_by"))
+    approved_commit = non_empty_text(metadata.get("approved_commit"))
+
+    if status not in APPROVAL_STATUSES and approved_by is None and approved_commit is None:
+        return
+
+    if status not in APPROVAL_STATUSES:
+        report.add(
+            "varoitus",
+            "hyväksyntä",
+            "Kurssilla on hyväksyntätietoja, mutta tila ei ole hyväksytty tai sen jälkeen.",
+            rel_path,
+        )
+
+    if approved_by is None:
+        report.add("esto", "hyväksyntä", "Kenttä 'approved_by' puuttuu tai on tyhjä.", rel_path)
+    elif AUTOMATION_RE.search(approved_by):
+        report.add(
+            "esto",
+            "hyväksyntä",
+            f"Hyväksyjä {approved_by!r} näyttää automaatiolta; hyväksynnän tekee ihminen.",
+            rel_path,
+        )
+
+    if approved_commit is None:
+        report.add(
+            "esto", "hyväksyntä", "Kenttä 'approved_commit' puuttuu tai on tyhjä.", rel_path
+        )
+    elif not COMMIT_RE.match(approved_commit):
+        report.add(
+            "esto",
+            "hyväksyntä",
+            f"Kentän 'approved_commit' pitää olla 7–40 merkin pieni hex-tiiviste, ei {approved_commit!r}.",
+            rel_path,
+        )
+
+    check_approval_page(course, report)
+
+    if history and approved_commit is not None and COMMIT_RE.match(approved_commit):
+        check_approval_history(course, report, approved_commit)
+
+
+def check_course_status(course: Course, report: Report) -> None:
+    """Vaadi, että kurssin tila on hyväksytty."""
     rel_path = relative(course.root, course.prod_dir / "tuotanto.json")
     status = course.metadata.get("status")
     if status != "hyväksytty":
@@ -1579,10 +1798,12 @@ def check_course_approval(course: Course, report: Report) -> None:
             f"Kurssin tila on {status!r}, mutta --require-approved vaatii tilan 'hyväksytty'.",
             rel_path,
         )
-    for key in ("approved_by", "approved_commit"):
-        value = course.metadata.get(key)
-        if not isinstance(value, str) or not value.strip():
-            report.add("esto", "hyväksyntä", f"Kenttä {key!r} puuttuu tai on tyhjä.", rel_path)
+
+
+def check_course_approval(course: Course, report: Report, *, history: bool = False) -> None:
+    """Vaadi, että kurssi on hyväksytty ja hyväksyntä on kirjattu."""
+    check_course_status(course, report)
+    check_approval_claims(course, report, history=history)
 
 
 # --- RAPORTOINTI ---
@@ -1633,6 +1854,7 @@ def run(args: argparse.Namespace) -> tuple[Course, Report]:
     report = Report()
 
     validate_metadata(course, report)
+    check_approval_claims(course, report, history=args.approval_history)
 
     if args.drafts:
         registry = load_registry(course, report)
@@ -1658,12 +1880,12 @@ def run(args: argparse.Namespace) -> tuple[Course, Report]:
             )
         check_draft_parity(course, drafts, report)
         if args.require_approved:
-            check_course_approval(course, report)
+            check_course_status(course, report)
             check_draft_approval(drafts, report)
     else:
         validate_json(course, report)
         if args.require_approved:
-            check_course_approval(course, report)
+            check_course_status(course, report)
 
     return course, report
 

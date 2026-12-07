@@ -45,3 +45,29 @@ luonnos → tarkistettu → hyväksytty → viety → julkaistu
 - Kurssin tila on hitain yksittäinen tila: jos yksi oppitunti on `luonnos`, koko kurssi ei ole `hyväksytty`.
 - `hyvaksynta.md` ja `tuotanto.json` ovat `CODEOWNERS`-suojattuja.
 - `validate_course.py` vaatii `approved_commit`-kentän ennen vientiä.
+
+## Hyväksynnän kirjaaminen
+
+Hyväksyntä on ihmisen tekemä commit. Tekoäly voi valmistella muutoksen, mutta ei hyväksyä sitä.
+
+1. Tarkistaja merkitsee kurssin tilaan `tarkistettu` ja kirjaa tarkistuksen.
+2. Hyväksyjä tarkistaa sisällön, pedagogiikan, lähteet, lisenssit ja kielen.
+3. Hyväksyjä kirjaa samat tiedot kahteen paikkaan:
+   - `tuotanto.json`: `status: hyväksytty`, `approved_by` ja `approved_commit`.
+   - `hyvaksynta.md`: hyväksyjä, päiväys, tila ja sama commit.
+4. `approved_commit` on 7–40 merkin pieni hex-tiiviste, esimerkiksi `a1b2c3d`.
+5. Commit, johon `approved_commit` viittaa, muuttaa `hyvaksynta.md`- tai `tuotanto.json`-tiedostoa.
+6. Commit on ihmisen tekemä: tekijän ja commitoijan nimi tai sähköposti ei saa viitata automaatioon, eikä commitissa saa olla tekoälyn `Co-authored-by`-riviä.
+
+CI tarkistaa hyväksynnän git-historiasta:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+py -3 tyokalut/validate_course.py --course fast-english-b1-c2 --drafts --approval-history
+```
+
+Tarkistus vaatii, että repo on checkoutattu koko historialla (`fetch-depth: 0`). Jos `approved_commit` puuttuu historiasta, ei ole nykyisen HEADin esivanhempi tai näyttää automaation tekemältä, validointi epäonnistuu.
+
+## Hyväksynnän esto
+
+`CODEOWNERS` vaatii repositorion omistajan hyväksynnän muutoksille, jotka koskevat `hyvaksynta.md`- tai `tuotanto.json`-tiedostoa. Näin hyväksyntää ei voi ohittaa tavallisella pull requestilla ilman omistajan review'ta.

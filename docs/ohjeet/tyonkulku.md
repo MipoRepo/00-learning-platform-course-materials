@@ -62,6 +62,20 @@ Tarkista tämän jälkeen ihmisenä:
 
 Hyväksyjä on ihminen. Hyväksyntä kirjataan `hyvaksynta.md`-sivulle ja `tuotanto.json`-tiedostoon. Tekoäly ei voi hyväksyä.
 
+1. Hyväksyjä asettaa `tuotanto.json`-tiedostoon `status: hyväksytty`, `approved_by`-nimensä ja `approved_commit`-tiivisteen.
+2. Sama hyväksyjä, päiväys ja commit kirjataan `hyvaksynta.md`-sivulle.
+3. `approved_commit` on 7–40 merkin pieni hex-tiiviste. Commit muuttaa hyväksyntäsivua tai `tuotanto.json`-tiedostoa.
+4. Commit on ihmisen tekemä. Automaation nimi, sähköposti tai tekoälyn `Co-authored-by`-rivi estää hyväksynnän.
+5. `CODEOWNERS` vaatii omistajan review'n hyväksyntätiedostoihin.
+6. CI tarkistaa hyväksynnän git-historiasta:
+
+   ```powershell
+   $env:PYTHONUTF8 = "1"
+   py -3 tyokalut/validate_course.py --course <kurssi-id> --drafts --approval-history
+   ```
+
+   CI checkouttaa repon koko historialla (`fetch-depth: 0`), jotta commit löytyy.
+
 ## Vaiheet 7–9 – JSON ja vienti
 
 1. `build_course_json.py` lukee vain `hyväksytty`-sivut ja vaatii, että `tuotanto.json` sisältää käännetyt `titles`- ja `descriptions`-kartat sekä `modules`-listan. Työkalu kirjoittaa `sisalto/course.json`-manifestin, kielikohtaiset oppitunnit ja `validointi/build.json`-koosteen.

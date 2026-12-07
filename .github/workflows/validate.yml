@@ -112,6 +112,8 @@ jobs:
     steps:
       - name: Hae repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Asenna Python
         uses: actions/setup-python@v5
@@ -127,10 +129,10 @@ jobs:
           shopt -s nullglob
           for dir in tuotanto/kurssit/*/; do
             course="$(basename "$dir")"
-            echo "Validoidaan $course (luonnokset)"
-            python tyokalut/validate_course.py --course "$course" --drafts
+            echo "Validoidaan $course (luonnokset ja hyväksyntä)"
+            python tyokalut/validate_course.py --course "$course" --drafts --approval-history
             if [ -f "${dir}sisalto/course.json" ]; then
               echo "Validoidaan $course (JSON)"
-              python tyokalut/validate_course.py --course "$course" --require-approved
+              python tyokalut/validate_course.py --course "$course" --require-approved --approval-history
             fi
           done

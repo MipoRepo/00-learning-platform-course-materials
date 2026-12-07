@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.14  
+**Versio:** 1.15  
 **Päiväys:** 6.12.2026  
 **Tila:** Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina  
 **Omistaja:** Mikko  
@@ -163,7 +163,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-044 | Käännä fi/en | P1 | HUB-043 | todo | 5.12.2026 | Sama rakenne ja terminologia. |
 | HUB-045 | Toteuta `koosta_todo.py` | P1 | HUB-020 | done | 6.12.2026 | Dashboard generoituu ja CI tarkistaa. |
 | HUB-046 | Toteuta tarkistusprosessi | P0 | HUB-042 | todo | 5.12.2026 | `luonnos → tarkistettu` kirjautuu. |
-| HUB-047 | Toteuta hyväksynnän valvonta | P0 | HUB-024 | todo | 5.12.2026 | CODEOWNERS, ihmisen commit ja `approved_commit`. |
+| HUB-047 | Toteuta hyväksynnän valvonta | P0 | HUB-024 | done | 7.12.2026 | CODEOWNERS, ihmisen commit ja `approved_commit`. |
 | HUB-048 | Toteuta `validate_course.py` | P0 | HUB-041 | done | 6.12.2026 | Tunnisteet, rakenne, lohkot ja lähteet validoitu. |
 
 ### Vaihe 4 – JSON ja vienti
@@ -245,7 +245,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-047** hyväksynnän valvonta. **HUB-037** pilottilähteet etenevät heti, kun lähdetiedostot on toimitettu; HUB-040 ja HUB-042 seuraavat lähteiden jälkeen.
+Seuraavaksi: **HUB-066** branch protection- ja CODEOWNERS-asetukset GitHubissa. **HUB-037** pilottilähteet etenevät heti, kun lähdetiedostot on toimitettu; HUB-040 ja HUB-042 seuraavat lähteiden jälkeen.
 
 ---
 
@@ -291,3 +291,4 @@ Seuraavaksi: **HUB-047** hyväksynnän valvonta. **HUB-037** pilottilähteet ete
 | 1.12 | 6.12.2026 | `build_course_json.py` toteutettu: lukee vain hyväksytyt sivut, vaatii käännetyt kurssi- ja moduulimetatiedot, muuntaa sallitut lohkot app-skeeman mukaiseksi JSONiksi ja kirjoittaa deterministisen manifestin, oppitunnit ja `validointi/build.json`-koosteen. 30 testiä ja 4 golden-testiä, yhteensä 165 vihreänä. HUB-051 ja HUB-052 valmiina. |
 | 1.13 | 7.12.2026 | `export_course.py` toteutettu: tarkistaa hyväksynnän ja JSONin, peilaa `sisalto/`-kansion app-repoon, poistaa vanhentuneet JSONit ja kirjoittaa `vienti/export.json`-raportin. Tukee `--check`-, `--dry-run`-, `--branch`-, `--push`- ja `--pr`-tiloja. 26 uutta testiä, yhteensä 191 vihreänä. HUB-053 valmis. |
 | 1.14 | 7.12.2026 | Round-trip-testi toteutettu: app-JSON muunnetaan hubin Markdowniksi, rakennetaan uudelleen ja verrataan semanttisesti kieli kerrallaan. `tip`-callout sallittu validaattorissa ja builderissa. CI:ssä uusi `roundtrip`-job, joka checkouttaa app-repon. 193 testiä vihreänä. HUB-054 valmis. |
+| 1.15 | 7.12.2026 | Hyväksynnän valvonta toteutettu: `CODEOWNERS` suojaa hyväksyntätiedostot, validaattori tarkistaa `approved_by`- ja `approved_commit`-kentät, hyväksyntäsivun yhteneväisyyden sekä git-historiasta commitin olemassaolon, esivanhemmuuden, muuttuneet tiedostot ja ihmisen tekijyyden. CI tarkistaa historian `--approval-history`-lipulla. 8 uutta testiä, yhteensä 201 vihreänä. HUB-047 valmis. |

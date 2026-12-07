@@ -1,0 +1,6 @@
+# Kurssien hyväksyntä on ihmisen päätös.
+# Nämä tiedostot vaativat repositorion omistajan hyväksynnän, jotta
+# tekoäly tai satunnainen muutos ei voi merkitä kurssia hyväksytyksi.
+/docs/kurssit/*/hyvaksynta.md @MipoRepo
+/tuotanto/kurssit/*/tuotanto.json @MipoRepo
+/.github/CODEOWNERS @MipoRepo

@@ -17,6 +17,7 @@ Tämä sivusto näyttää oppimisalustan **kurssien suunnittelun, tuotannon tila
 | Dashboard | generaattori tuottaa TODO-yhteenvedon; CI tarkistaa |
 | Promptit | `00`–`06` versioitu ja testattu; toiminnallinen testi odottaa pilottilähteitä |
 | Validointi | luonnokset ja JSON validoidaan; kieliversioiden rakenne ja lähdeviitteet tarkistetaan |
+| Hyväksyntä | `CODEOWNERS`-suojaus ja ihmisen commit tarkistetaan git-historiasta |
 | Skeemat | JSON Schemat generoidaan app-repon Pydantic-malleista; CI vertaa commitoituihin |
 | JSON-konversio | hyväksytyistä sivuista; golden-testi vihreä |
 | Vienti | app-repon peilaus, branch/PR-ohjeet ja `vienti/export.json` valmiina |

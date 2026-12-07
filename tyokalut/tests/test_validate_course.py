@@ -146,6 +146,48 @@ class ValidateCourseTest(unittest.TestCase):
         )
         return self.write_file(self.docs / "suunnitelma.md", content)
 
+    def write_approval_page(
+        self,
+        *,
+        approved_by: str = "MP",
+        commit: str = "abc1234",
+        status: str = "hyväksytty",
+    ) -> Path:
+        """Kirjoita ihmisluettava hyväksyntäsivu."""
+        content = (
+            "# Hyväksynnän tila\n\n"
+            "| Kenttä | Arvo |\n"
+            "| :--- | :--- |\n"
+            f"| Kurssin tila | `{status}` |\n"
+            f"| Hyväksyjä | {approved_by} |\n"
+            f"| Hyväksytty commit | {commit} |\n"
+        )
+        return self.write_file(self.docs / "hyvaksynta.md", content)
+
+    def run_git(self, *args: str) -> subprocess.CompletedProcess[str]:
+        """Aja git-komento väliaikaisessa repossa."""
+        return subprocess.run(
+            ["git", "-C", str(self.root), *args],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
+
+    def init_git(self, name: str = "Testi Tekijä", email: str = "testi@example.invalid") -> None:
+        """Alusta väliaikainen git-repo ja aseta identiteetti."""
+        self.run_git("init", "-q")
+        self.run_git("config", "user.name", name)
+        self.run_git("config", "user.email", email)
+
+    def commit_all(self, message: str) -> str:
+        """Committoi kaikki muutokset ja palauta HEAD-tiiviste."""
+        self.run_git("add", "-A")
+        result = self.run_git("commit", "-q", "-m", message)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return self.run_git("rev-parse", "HEAD").stdout.strip()
+
     def default_front(self, lesson_id: str = LESSON, language: str = "fi") -> dict:
         """Palauta kelvollinen front matter."""
         return {
@@ -491,6 +533,7 @@ Summary.
             approved_by="MP",
             approved_commit="abc1234",
         )
+        self.write_approval_page()
         front = self.default_front()
         front["status"] = "hyväksytty"
         self.write_draft(front=front)
@@ -498,6 +541,129 @@ Summary.
         result = self.run_tool("--drafts", "--require-approved")
 
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_approved_course_without_approval_page_fails(self) -> None:
+        self.write_metadata(
+            status="hyväksytty",
+            approved_by="MP",
+            approved_commit="abc1234",
+        )
+        self.write_draft()
+
+        result = self.run_tool("--drafts")
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Hyväksyntäsivu puuttuu", result.stdout)
+
+    def test_approval_page_must_match_metadata(self) -> None:
+        self.write_metadata(
+            status="hyväksytty",
+            approved_by="MP",
+            approved_commit="abc1234",
+        )
+        self.write_approval_page(approved_by="Toinen Henkilö", commit="abc1234")
+
+        result = self.run_tool("--drafts")
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("ei mainita hyväksyjää", result.stdout)
+
+    def test_malformed_approved_commit_fails(self) -> None:
+        self.write_metadata(
+            status="hyväksytty",
+            approved_by="MP",
+            approved_commit="hyväksytty",
+        )
+        self.write_approval_page(commit="hyväksytty")
+
+        result = self.run_tool("--drafts")
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("hex-tiiviste", result.stdout)
+
+    def test_automation_cannot_be_approver(self) -> None:
+        self.write_metadata(
+            status="hyväksytty",
+            approved_by="Claude",
+            approved_commit="abc1234",
+        )
+        self.write_approval_page(approved_by="Claude")
+
+        result = self.run_tool("--drafts")
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("näyttää automaatiolta", result.stdout)
+
+    def prepare_history_course(self, name: str = "Testi Tekijä") -> None:
+        """Rakenna hyväksytty kurssi, jonka commit on oikeasti olemassa."""
+        self.init_git(name=name)
+        self.write_metadata(
+            status="hyväksytty",
+            approved_by="MP",
+            approved_commit="0000000",
+        )
+        self.write_approval_page(commit="0000000")
+        front = self.default_front()
+        front["status"] = "hyväksytty"
+        self.write_draft(front=front)
+        commit = self.commit_all("Tallenna hyväksyntä")
+        self.write_metadata(
+            status="hyväksytty",
+            approved_by="MP",
+            approved_commit=commit,
+        )
+        self.write_approval_page(commit=commit)
+        self.commit_all("Kirjaa hyväksyntäcommit")
+
+    def test_approval_history_passes_for_human_commit(self) -> None:
+        self.prepare_history_course()
+
+        result = self.run_tool("--drafts", "--approval-history")
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_approval_history_rejects_missing_commit(self) -> None:
+        self.init_git()
+        self.write_metadata(
+            status="hyväksytty",
+            approved_by="MP",
+            approved_commit="deadbeef",
+        )
+        self.write_approval_page(commit="deadbeef")
+        self.commit_all("Tallenna hyväksyntä")
+
+        result = self.run_tool("--drafts", "--approval-history")
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("ei löydy git-historiasta", result.stdout)
+
+    def test_approval_history_rejects_automation_commit(self) -> None:
+        self.prepare_history_course(name="Claude Bot")
+
+        result = self.run_tool("--drafts", "--approval-history")
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("automaation tekemältä", result.stdout)
+
+    def test_approval_history_rejects_commit_without_approval_files(self) -> None:
+        self.init_git()
+        self.write_file(self.root / "README.md", "# Repo\n")
+        self.run_git("add", "README.md")
+        committed = self.run_git("commit", "-q", "-m", "Alusta repo")
+        self.assertEqual(committed.returncode, 0, committed.stdout + committed.stderr)
+        unrelated = self.run_git("rev-parse", "HEAD").stdout.strip()
+        self.write_metadata(
+            status="hyväksytty",
+            approved_by="MP",
+            approved_commit=unrelated,
+        )
+        self.write_approval_page(commit=unrelated)
+        self.commit_all("Lisää kurssi")
+
+        result = self.run_tool("--drafts", "--approval-history")
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("ei muuta hyvaksynta.md", result.stdout)
 
     def test_strict_turns_warning_into_failure(self) -> None:
         body = (
