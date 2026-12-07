@@ -75,7 +75,7 @@ Käytä täsmälleen näitä H2-otsikoita tässä järjestyksessä:
 - **Harjoitus**: yksi soveltava tehtävä leipätekstinä. Älä käytä listaa.
 - **Yhteenveto**: 2–3 virkettä keskeisistä asioista.
 
-Voit lisätä enintään yhden `!!! note`- tai `!!! warning`-laatikon, jos se auttaa ymmärtämään yleisen virheen.
+Voit lisätä enintään yhden `!!! note`-, `!!! warning`- tai `!!! tip`-laatikon, jos se auttaa ymmärtämään yleisen virheen.
 
 ### Sisältö
 

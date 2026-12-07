@@ -66,7 +66,7 @@ VALIDATION_DIR = Path("validointi")
 SCHEMA_DIR = Path("skeemat")
 DEFAULT_ESTIMATED_MINUTES = 30
 APPROVED = "hyväksytty"
-ALLOWED_CALLOUTS = {"note", "warning"}
+ALLOWED_CALLOUTS = {"note", "warning", "tip"}
 
 LESSON_SLUG_RE = re.compile(
     r"^(?P<module>\d{2})-(?P<lesson>\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*$"
@@ -409,7 +409,7 @@ def parse_blocks(
                     report.add(
                         "virhe",
                         "callout",
-                        f"Callout-tyyppi {variant!r} ei ole sallittu; käytä tyyppiä note tai warning.",
+                        f"Callout-tyyppi {variant!r} ei ole sallittu; käytä tyyppiä note, warning tai tip.",
                         rel_path,
                         line_number,
                     )

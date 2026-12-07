@@ -34,7 +34,7 @@ Vain `status: hyväksytty` -sivu voidaan muuntaa app-JSONiksi. `build_course_jso
 | H2, H3 | `heading` |
 | Leipäteksti | `paragraph` |
 | Taulukko | `table` |
-| `!!! note`, `!!! warning` | `callout` |
+| `!!! note`, `!!! warning`, `!!! tip` | `callout` |
 
 Lista, koodi, kuva ja video hylätään MVP:ssä.
 

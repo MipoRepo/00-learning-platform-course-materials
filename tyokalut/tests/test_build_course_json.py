@@ -524,13 +524,28 @@ class BuildCourseJsonTest(unittest.TestCase):
         self.assertIn("Raaka HTML", result.stdout)
 
     def test_invalid_callout_type_is_rejected(self) -> None:
-        body = '## Tavoite\n\nTeksti. (SRC-0001#p1)\n\n!!! tip "Vinkki"\n\n    Teksti.\n'
+        body = '## Tavoite\n\nTeksti. (SRC-0001#p1)\n\n!!! danger "Vaara"\n\n    Teksti.\n'
         self.write_draft("fi", body=body)
 
         result = self.run_tool()
 
         self.assertEqual(result.returncode, 1)
         self.assertIn("Callout-tyyppi", result.stdout)
+
+    def test_tip_callout_is_preserved(self) -> None:
+        fi_body = '## Tavoite\n\nTeksti. (SRC-0001#p1)\n\n!!! tip "Vinkki"\n\n    Teksti.\n'
+        en_body = '## Objective\n\nText. (SRC-0001#p1)\n\n!!! tip "Tip"\n\n    Text.\n'
+        self.write_draft("fi", body=fi_body)
+        self.write_draft("en", body=en_body)
+
+        result = self.run_tool()
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        lesson = self.read_json(f"sisalto/fi/{MODULE}/{LESSON}.json")
+        callouts = [block for block in lesson["blocks"] if block["type"] == "callout"]
+        self.assertEqual(len(callouts), 1)
+        self.assertEqual(callouts[0]["variant"], "tip")
+        self.assertEqual(callouts[0]["title"], "Vinkki")
 
     def test_unknown_source_is_rejected(self) -> None:
         front = self.default_front()

@@ -413,7 +413,7 @@ class ValidateCourseTest(unittest.TestCase):
         self.assertIn("solua", result.stdout)
 
     def test_invalid_callout_fails(self) -> None:
-        body = '## Tavoite\n\nOppija osaa. (SRC-0001#p1)\n\n!!! tip "Vinkki"\n\n    Teksti.\n'
+        body = '## Tavoite\n\nOppija osaa. (SRC-0001#p1)\n\n!!! danger "Vaara"\n\n    Teksti.\n'
         self.write_draft(body=body)
 
         result = self.run_tool("--drafts")

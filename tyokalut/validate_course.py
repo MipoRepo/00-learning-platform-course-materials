@@ -47,7 +47,7 @@ CONTENT_DIR = Path("sisalto")
 SCHEMA_DIR = Path("skeemat")
 
 ALLOWED_BLOCKS = {"heading", "paragraph", "table", "callout"}
-ALLOWED_CALLOUTS = {"note", "warning"}
+ALLOWED_CALLOUTS = {"note", "warning", "tip"}
 DRAFT_STATUSES = {"luonnos", "tarkistettu", "hyväksytty"}
 COURSE_STATUSES = {"luonnos", "tarkistettu", "hyväksytty", "viety", "julkaistu"}
 
@@ -414,7 +414,7 @@ def scan_blocks(
                     report.add(
                         "virhe",
                         "callout",
-                        f"Callout-tyyppi {variant!r} ei ole sallittu; käytä tyyppiä note tai warning.",
+                        f"Callout-tyyppi {variant!r} ei ole sallittu; käytä tyyppiä note, warning tai tip.",
                         rel_path,
                         line_number,
                     )

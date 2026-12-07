@@ -47,7 +47,7 @@ py -3 tyokalut/sync_schema.py --check
 
 Lisäksi jokaisen luonnoksen front matterissa pitää olla `status: hyväksytty`, `sources` ja tuettu rakenne. Valinnainen `estimated_minutes` asettaa oppitunnin keston; ilman sitä käytetään 30 minuuttia. Kurssin `estimated_hours` lasketaan oppituntien yhteenlasketuista minuuteista.
 
-Työkalu kirjoittaa `sisalto/course.json`-manifestin, kielikohtaiset oppituntitiedostot ja `validointi/build.json`-koosteen. Se ei kirjoita mitään, jos kurssi, sivu tai rakenne ei ole hyväksytty.
+Työkalu kirjoittaa `sisalto/course.json`-manifestin, kielikohtaiset oppituntitiedostot ja `validointi/build.json`-koosteen. Se ei kirjoita mitään, jos kurssi, sivu tai rakenne ei ole hyväksytty. Sallitut lohkot ovat `heading`, `paragraph`, `table` ja `callout`; calloutin variantit ovat `note`, `warning` ja `tip`.
 
 ## Viennin raportti
 
@@ -92,6 +92,8 @@ Verkkonoudon testit käynnistävät paikallisen fixture-palvelimen localhost-oso
 `build_course_json.py`-työkalun testit kattavat hyväksytyn kurssin manifestin ja oppitunnit, lohkomuunnoksen, johdetut kentät, oletuskeston, determinismin, hyväksymättömän kurssin ja sivun, puuttuvan käännöksen, rakenne-eron, metadatapuutteet, skeemaversion, tuntemattoman moduulin ja lähteen, kielletyt lohkot sekä `--check`- ja `--dry-run`-tilat. Golden-testi vertaa tunnetun fixture-kurssin tulosteen committed odotusarvoon ja validoi sen oikeita skeemoja vasten.
 
 `export_course.py`-työkalun testit kattavat tiedostojen peilauksen tavu tarkkuudella, vientiraportin kentät, determinismin, toistuvan viennin, vanhentuneiden JSONien poiston, `--check`- ja `--dry-run`-tilat, hyväksymättömän kurssin, puuttuvan ja virheellisen lähde-JSONin, turvattoman kohdepolun, puuttuvan app-repon, branchin ja commitin sekä `--push`/`--pr`-parametrien validoinnin. Testit eivät käytä verkkoa eivätkä oikeaa `gh`-työkalua.
+
+`test_roundtrip.py` ottaa app-repon nykyisen `fast-english-b1-c2`-JSONin, muuntaa sen hubin Markdowniksi, rakentaa JSONin uudelleen ja vertaa tulosta semanttisesti kieli kerrallaan. Vertailu jättää pois johdetut kentät (`estimated_hours`, `files`-polut ja lohkojen `id`-tunnukset). Testi ohitetaan, jos app-repoa ei ole saatavilla; CI checkouttaa app-repon ja asettaa `LEARNING_PLATFORM_APP_ROOT`-muuttujan.
 
 ## Riippuvuudet
 

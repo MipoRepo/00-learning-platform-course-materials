@@ -61,7 +61,7 @@ Saat yleensä:
 ### Sisältö ja rakenne
 
 - Käytä vain näitä lohkotyyppejä: `heading`, `paragraph`, `table`, `callout`.
-- Markdownissa sallitut: H2, H3, leipäteksti, taulukko sekä `!!! note` ja `!!! warning`.
+- Markdownissa sallitut: H2, H3, leipäteksti, taulukko sekä `!!! note`, `!!! warning` ja `!!! tip`.
 - Älä käytä listoja, koodilohkoja, kuvia, videoita, HTML:ää tai upotuksia.
 - Älä kirjoita JSONia tai muokkaa `.json`-tiedostoja.
 - Älä kirjoita app-repon `content-modules/`-kansioon.

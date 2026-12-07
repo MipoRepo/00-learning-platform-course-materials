@@ -376,7 +376,7 @@ Front matter on authoring-metadataa. `build_course_json.py` poimii siitä tarvit
 | H2, H3 | `heading` |
 | Leipäteksti | `paragraph` |
 | Taulukko | `table` |
-| `!!! note`, `!!! warning` | `callout` |
+| `!!! note`, `!!! warning`, `!!! tip` | `callout` |
 | Lista, koodi, kuva, video | Hylätään MVP:ssä |
 
 ## Kirjoitusohje

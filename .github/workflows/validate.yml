@@ -79,6 +79,33 @@ jobs:
       - name: Vertaa generoitua skeemaa commitoituun
         run: python tyokalut/sync_schema.py --app-root app --check
 
+  roundtrip:
+    name: Round-trip app-JSON
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hae hub-repo
+        uses: actions/checkout@v4
+
+      - name: Hae app-repo
+        uses: actions/checkout@v4
+        with:
+          repository: MipoRepo/learning-platform-app
+          path: app
+          ref: main
+
+      - name: Asenna Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Asenna riippuvuudet
+        run: pip install -r requirements.txt
+
+      - name: Aja round-trip-testi
+        env:
+          LEARNING_PLATFORM_APP_ROOT: app
+        run: python -m unittest tyokalut.tests.test_roundtrip -v
+
   validate:
     name: Kurssien validointi
     runs-on: ubuntu-latest

@@ -38,7 +38,7 @@ Käännä **yksi oppitunti** suomesta englantiin. Säilytä rakenne, lohkojärje
 
 - Säilytä H2- ja H3-otsikoiden määrä ja järjestys.
 - Säilytä taulukoiden sarakkeet, rivien määrä ja järjestys.
-- Säilytä `!!! note`- ja `!!! warning` -laatikot samoissa kohdissa.
+- Säilytä `!!! note`-, `!!! warning`- ja `!!! tip` -laatikot samoissa kohdissa.
 - Säilytä kappalejako pääosin samana.
 - Älä lisää, poista tai siirrä sisältölohkoja.
 - Älä käytä listoja, koodia, kuvia tai videoita.
