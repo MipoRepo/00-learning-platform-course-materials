@@ -19,7 +19,15 @@ Tämä kansio sisältää **generoidut** JSON Schemat. Skeeman ainoa totuuden l�
 | `lesson-detail.schema.json` | Oppitunnin sisältö | `LessonDetail` |
 | `content-block.schema.json` | Sisältölohko | `ContentBlock` |
 
-Tiedostot luodaan, kun `sync_schema.py` on toteutettu (HUB-050). Siihen asti `validate_course.py` tekee rakenteellisen tarkistuksen. Kun skeemat ovat olemassa, työkalu validoi `course.schema.json`- ja `lesson-detail.schema.json`-tiedostoja vasten automaattisesti.
+Tiedostot generoi `sync_schema.py` app-repon `backend/schemas.py`-tiedostosta. `validate_course.py` validoi `course.schema.json`- ja `lesson-detail.schema.json`-tiedostoja vasten automaattisesti, kun ne ovat olemassa.
+
+```powershell
+$env:PYTHONUTF8 = "1"
+py -3 tyokalut/sync_schema.py --app-root ..\00-Learning-platform-app
+py -3 tyokalut/sync_schema.py --check
+```
+
+`requirements.txt` pinnaa Pydanticin samaan versioon kuin app-repo, jotta generoitu JSON on identtinen hubissa ja CI:ssä.
 
 ## Versionti
 

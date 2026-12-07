@@ -1,0 +1,130 @@
+{
+  "$defs": {
+    "LessonReference": {
+      "properties": {
+        "estimated_minutes": {
+          "title": "Estimated Minutes",
+          "type": "integer"
+        },
+        "files": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Files",
+          "type": "object"
+        },
+        "lesson_id": {
+          "title": "Lesson Id",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "titles": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Titles",
+          "type": "object"
+        }
+      },
+      "required": [
+        "lesson_id",
+        "order",
+        "titles",
+        "files",
+        "estimated_minutes"
+      ],
+      "title": "LessonReference",
+      "type": "object"
+    },
+    "ModuleInfo": {
+      "properties": {
+        "lessons": {
+          "items": {
+            "$ref": "#/$defs/LessonReference"
+          },
+          "title": "Lessons",
+          "type": "array"
+        },
+        "module_id": {
+          "title": "Module Id",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "titles": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Titles",
+          "type": "object"
+        }
+      },
+      "required": [
+        "module_id",
+        "order",
+        "titles",
+        "lessons"
+      ],
+      "title": "ModuleInfo",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "available_languages": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Available Languages",
+      "type": "array"
+    },
+    "course_id": {
+      "title": "Course Id",
+      "type": "string"
+    },
+    "default_language": {
+      "title": "Default Language",
+      "type": "string"
+    },
+    "descriptions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Descriptions",
+      "type": "object"
+    },
+    "estimated_hours": {
+      "title": "Estimated Hours",
+      "type": "integer"
+    },
+    "modules": {
+      "items": {
+        "$ref": "#/$defs/ModuleInfo"
+      },
+      "title": "Modules",
+      "type": "array"
+    },
+    "titles": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Titles",
+      "type": "object"
+    }
+  },
+  "required": [
+    "course_id",
+    "available_languages",
+    "default_language",
+    "titles",
+    "descriptions",
+    "estimated_hours",
+    "modules"
+  ],
+  "title": "CourseManifest",
+  "type": "object"
+}

@@ -11,12 +11,13 @@ Tämä sivusto näyttää oppimisalustan **kurssien suunnittelun, tuotannon tila
 | Julkinen sivusto | käytössä |
 | CI | vihreä: docs-build ja vuototarkistus |
 | GitHub Pages | käytössä |
-| Työkalut | `scaffold_course.py`, `extract_sources.py`, `koosta_sivut.py`, `koosta_todo.py` ja `validate_course.py` valmiina ja testattuina |
+| Työkalut | `scaffold_course.py`, `extract_sources.py`, `koosta_sivut.py`, `koosta_todo.py`, `validate_course.py` ja `sync_schema.py` valmiina ja testattuina |
 | Lähdeputki | paikalliset ja verkkolähteet tuettu (robots, snapshot, virherajaus) |
 | Katalogi | generaattori tuottaa kurssisivun ja julkiset lähdeluettelot; CI tarkistaa |
 | Dashboard | generaattori tuottaa TODO-yhteenvedon; CI tarkistaa |
 | Promptit | `00`–`06` versioitu ja testattu; toiminnallinen testi odottaa pilottilähteitä |
 | Validointi | luonnokset ja JSON validoidaan; kieliversioiden rakenne ja lähdeviitteet tarkistetaan |
+| Skeemat | JSON Schemat generoidaan app-repon Pydantic-malleista; CI vertaa commitoituihin |
 | JSON-konversio ja vienti | ei vielä toteutettu |
 | Ensimmäinen julkaistu kurssi | ei vielä |
 

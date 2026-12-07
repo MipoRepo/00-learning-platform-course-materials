@@ -1,0 +1,39 @@
+{
+  "properties": {
+    "estimated_minutes": {
+      "title": "Estimated Minutes",
+      "type": "integer"
+    },
+    "files": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Files",
+      "type": "object"
+    },
+    "lesson_id": {
+      "title": "Lesson Id",
+      "type": "string"
+    },
+    "order": {
+      "title": "Order",
+      "type": "integer"
+    },
+    "titles": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Titles",
+      "type": "object"
+    }
+  },
+  "required": [
+    "lesson_id",
+    "order",
+    "titles",
+    "files",
+    "estimated_minutes"
+  ],
+  "title": "LessonReference",
+  "type": "object"
+}
