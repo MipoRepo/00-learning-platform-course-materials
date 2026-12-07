@@ -73,7 +73,16 @@ Hyväksyjä on ihminen. Hyväksyntä kirjataan `hyvaksynta.md`-sivulle ja `tuota
    ```
 
 2. `validate_course.py` tarkistaa JSON-manifestin, oppituntitiedostot, lohkot ja kieliversioiden rakenteen. Jos `skeemat/*.schema.json` on olemassa, työkalu validoi myös JSON Schemaa vasten.
-3. `export_course.py` kopioi `sisalto/`-kansion app-repoon ja avaa PR:n.
+3. `export_course.py` tarkistaa hyväksynnän ja JSONin, peilaa `sisalto/`-kansion app-repon `content-modules/<kurssi-id>/`-kansioon ja kirjoittaa `vienti/export.json`-raportin. Työkalu poistaa kohdekansiosta vanhentuneet `.json`-tiedostot. `--branch` luo vientibranchin ja commitin; `--push` ja `--pr` hoitavat pushauksen ja pull requestin, tai työkalu tulostaa valmiit komennot.
+
+   ```powershell
+   $env:PYTHONUTF8 = "1"
+   py -3 tyokalut/export_course.py --course <kurssi-id> --app-root ..\00-Learning-platform-app
+   py -3 tyokalut/export_course.py --course <kurssi-id> --app-root ..\00-Learning-platform-app --check
+   ```
+
+   Raportti sisältää muun muassa kentät `course_id`, `version`, `schema_version`, `source_commit`, `exported_at`, `approved_by` ja `app_repo_commit`. Polut ovat repo-suhteisia.
+
 4. App-repon CI validoi kurssin uudelleen.
 5. App merkitsee kurssin `julkaistu`-tilaan vasta onnistuneen deployn jälkeen.
 

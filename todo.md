@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.12  
+**Versio:** 1.13  
 **Päiväys:** 6.12.2026  
 **Tila:** Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina  
 **Omistaja:** Mikko  
@@ -173,7 +173,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-050 | Toteuta `sync_schema.py` | P0 | app-repo | done | 6.12.2026 | Skeemat generoituvat ja CI vertaa. |
 | HUB-051 | Toteuta `build_course_json.py` | P0 | HUB-048, HUB-050 | done | 6.12.2026 | Vain hyväksytyt sivut; deterministinen JSON. |
 | HUB-052 | Kirjoita golden-testit | P0 | HUB-051 | done | 6.12.2026 | Tunnetut syötteet tuottavat saman JSONin. |
-| HUB-053 | Toteuta `export_course.py` | P0 | HUB-051 | todo | 5.12.2026 | Branch, PR tai ohjeet ja `export.json`. |
+| HUB-053 | Toteuta `export_course.py` | P0 | HUB-051 | done | 7.12.2026 | Branch, PR tai ohjeet ja `export.json`. |
 | HUB-054 | Aja round-trip-testi | P0 | HUB-051 | todo | 5.12.2026 | App-JSON → MD → JSON semanttinen ero 0. |
 | HUB-055 | Vie pilottikurssi app-repoon | P0 | HUB-053, HUB-054 | todo | 5.12.2026 | PR app-repoon ja vientiraportti. |
 | HUB-056 | Varmista app CI ja deploy | P0 | HUB-055 | todo | 5.12.2026 | App CI vihreä ja kurssi näkyy appissa. |
@@ -245,7 +245,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-053** `export_course.py` ja **HUB-054** round-trip-testi. **HUB-037** pilottilähteet etenevät heti, kun lähdetiedostot on toimitettu; HUB-040 ja HUB-042 seuraavat lähteiden jälkeen.
+Seuraavaksi: **HUB-054** round-trip-testi. **HUB-037** pilottilähteet etenevät heti, kun lähdetiedostot on toimitettu; HUB-040 ja HUB-042 seuraavat lähteiden jälkeen.
 
 ---
 
@@ -289,3 +289,4 @@ Seuraavaksi: **HUB-053** `export_course.py` ja **HUB-054** round-trip-testi. **H
 | 1.10 | 6.12.2026 | CI:n `schema`-job hakee app-repon ja ajaa `sync_schema.py --check`-tarkistuksen. Skeeman ero app-repon kanssa kaataa buildin. HUB-061 valmis. |
 | 1.11 | 6.12.2026 | CI:n `validate`-job validoi kaikki kurssit luonnoksina ja tarvittaessa JSONina `--require-approved`-tilassa. `validate.yml` kattaa nyt docs-, schema-, validate- ja leak-jobit. HUB-060 valmis. |
 | 1.12 | 6.12.2026 | `build_course_json.py` toteutettu: lukee vain hyväksytyt sivut, vaatii käännetyt kurssi- ja moduulimetatiedot, muuntaa sallitut lohkot app-skeeman mukaiseksi JSONiksi ja kirjoittaa deterministisen manifestin, oppitunnit ja `validointi/build.json`-koosteen. 30 testiä ja 4 golden-testiä, yhteensä 165 vihreänä. HUB-051 ja HUB-052 valmiina. |
+| 1.13 | 7.12.2026 | `export_course.py` toteutettu: tarkistaa hyväksynnän ja JSONin, peilaa `sisalto/`-kansion app-repoon, poistaa vanhentuneet JSONit ja kirjoittaa `vienti/export.json`-raportin. Tukee `--check`-, `--dry-run`-, `--branch`-, `--push`- ja `--pr`-tiloja. 26 uutta testiä, yhteensä 191 vihreänä. HUB-053 valmis. |

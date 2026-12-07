@@ -10,15 +10,15 @@ Tämä sivu kokoaa pää-TODO:n ja kurssien TODOt. Sivu generoidaan `todo.md`- j
 | Kohde | Arvo |
 | :--- | ---: |
 | Tehtäviä yhteensä | 79 |
-| Valmiit | 44 |
+| Valmiit | 45 |
 | Työn alla | 0 |
 | Tarkistuksessa | 0 |
 | Estetty | 0 |
-| Aloittamatta | 35 |
-| Valmiusaste | 56 % |
-| MVP-valmius | 61 % (44/72) |
+| Aloittamatta | 34 |
+| Valmiusaste | 57 % |
+| MVP-valmius | 62 % (45/72) |
 
-Pää-TODO: `todo.md` (versio 1.12, päiväys 6.12.2026). Projektin tila: Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina.
+Pää-TODO: `todo.md` (versio 1.13, päiväys 6.12.2026). Projektin tila: Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina.
 
 ## Pää-TODO:n vaiheet
 
@@ -28,7 +28,7 @@ Pää-TODO: `todo.md` (versio 1.12, päiväys 6.12.2026). Projektin tila: Toteut
 | Vaihe 1 – Runko ja sivusto | 17 | 17 | 0 | 0 | 100 % |
 | Vaihe 2 – Lähdeputki | 9 | 7 | 0 | 2 | 78 % |
 | Vaihe 3 – Sisältö ja hyväksyntä | 9 | 3 | 0 | 6 | 33 % |
-| Vaihe 4 – JSON ja vienti | 7 | 3 | 0 | 4 | 43 % |
+| Vaihe 4 – JSON ja vienti | 7 | 4 | 0 | 3 | 57 % |
 | Vaihe 5 – CI ja julkaisu | 8 | 6 | 0 | 2 | 75 % |
 | Vaihe 6 – v1.1 backlog | 7 | 0 | 0 | 7 | 0 % |
 

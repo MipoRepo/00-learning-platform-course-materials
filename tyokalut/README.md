@@ -10,7 +10,7 @@ Tämä kansio sisältää kurssituotannon kahdeksan kanonista työkalua. Työkal
 | `extract_sources.py` | Purkaa PDF/TXT/MD/DOCX/web-lähteet ja täyttää rekisterin | HUB-031 | valmis |
 | `build_course_json.py` | Muodostaa app-JSONin hyväksytyistä sivuista | HUB-051 | valmis |
 | `validate_course.py` | Validoi luonnokset ja JSONin rakenteen | HUB-048 | valmis |
-| `export_course.py` | Vie hyväksytyn kurssin app-repoon | HUB-053 | tulossa |
+| `export_course.py` | Vie hyväksytyn kurssin app-repoon | HUB-053 | valmis |
 | `sync_schema.py` | Generoi JSON Schemat app-repon skeemasta | HUB-050 | valmis |
 | `koosta_todo.py` | Generoi dashboardin ja TODO-yhteenvedon | HUB-045 | valmis |
 | `koosta_sivut.py` | Generoi katalogin ja julkiset lähdeluettelot | HUB-035 | valmis |
@@ -31,6 +31,8 @@ $env:PYTHONUTF8 = "1"
 py -3 tyokalut/validate_course.py --course fast-english-b1-c2 --drafts
 py -3 tyokalut/build_course_json.py --course fast-english-b1-c2
 py -3 tyokalut/build_course_json.py --course fast-english-b1-c2 --check
+py -3 tyokalut/export_course.py --course fast-english-b1-c2 --app-root ..\00-Learning-platform-app
+py -3 tyokalut/export_course.py --course fast-english-b1-c2 --app-root ..\00-Learning-platform-app --check
 py -3 tyokalut/sync_schema.py --app-root ..\00-Learning-platform-app
 py -3 tyokalut/sync_schema.py --check
 ```
@@ -46,6 +48,21 @@ py -3 tyokalut/sync_schema.py --check
 Lisäksi jokaisen luonnoksen front matterissa pitää olla `status: hyväksytty`, `sources` ja tuettu rakenne. Valinnainen `estimated_minutes` asettaa oppitunnin keston; ilman sitä käytetään 30 minuuttia. Kurssin `estimated_hours` lasketaan oppituntien yhteenlasketuista minuuteista.
 
 Työkalu kirjoittaa `sisalto/course.json`-manifestin, kielikohtaiset oppituntitiedostot ja `validointi/build.json`-koosteen. Se ei kirjoita mitään, jos kurssi, sivu tai rakenne ei ole hyväksytty.
+
+## Viennin raportti
+
+`export_course.py` vaatii hyväksytyn kurssin ja validin `sisalto/`-kansion. Se peilaa JSONit app-repon `content-modules/<kurssi>/`-kansioon, poistaa kohdekansiosta vanhentuneet `.json`-tiedostot ja kirjoittaa `vienti/export.json`-raportin. Muut kuin `.json`-tiedostot jätetään koskematta.
+
+Raportti sisältää kentät `course_id`, `version`, `schema_version`, `source_commit`, `exported_at`, `approved_by`, `app_repo_commit`, `app_content_path`, `languages`, `module_count`, `lesson_count` ja `files`. Polut ovat repo-suhteisia, eikä raporttiin kirjoiteta absoluuttisia polkuja.
+
+```powershell
+$env:PYTHONUTF8 = "1"
+py -3 tyokalut/export_course.py --course <kurssi> --app-root ..\00-Learning-platform-app --dry-run
+py -3 tyokalut/export_course.py --course <kurssi> --app-root ..\00-Learning-platform-app --branch vie/<kurssi>
+py -3 tyokalut/export_course.py --course <kurssi> --app-root ..\00-Learning-platform-app --check
+```
+
+`--branch` luo app-repoon vientibranchin ja committoi muutokset. `--push` pushaa branchin ja `--pr` avaa pull requestin `gh`-työkalulla; ilman `gh`-kirjautumista työkalu tulostaa valmiin komennon. `--check` epäonnistuu, jos app-repo tai vientiraportti on vanhentunut.
 
 ## Testit
 
@@ -73,6 +90,8 @@ Verkkonoudon testit käynnistävät paikallisen fixture-palvelimen localhost-oso
 `sync_schema.py`-työkalun testit kattavat viiden skeeman generoinnin, sisäkkäiset `$defs`-viittaukset, determinismin, `--check`- ja `--dry-run`-tilat, puuttuvan app-repon ja mallin, rikkinäisen skeemamoduulin, versionmuodon sekä generoitujen skeemojen käytettävyyden `jsonschema`-validoinnissa.
 
 `build_course_json.py`-työkalun testit kattavat hyväksytyn kurssin manifestin ja oppitunnit, lohkomuunnoksen, johdetut kentät, oletuskeston, determinismin, hyväksymättömän kurssin ja sivun, puuttuvan käännöksen, rakenne-eron, metadatapuutteet, skeemaversion, tuntemattoman moduulin ja lähteen, kielletyt lohkot sekä `--check`- ja `--dry-run`-tilat. Golden-testi vertaa tunnetun fixture-kurssin tulosteen committed odotusarvoon ja validoi sen oikeita skeemoja vasten.
+
+`export_course.py`-työkalun testit kattavat tiedostojen peilauksen tavu tarkkuudella, vientiraportin kentät, determinismin, toistuvan viennin, vanhentuneiden JSONien poiston, `--check`- ja `--dry-run`-tilat, hyväksymättömän kurssin, puuttuvan ja virheellisen lähde-JSONin, turvattoman kohdepolun, puuttuvan app-repon, branchin ja commitin sekä `--push`/`--pr`-parametrien validoinnin. Testit eivät käytä verkkoa eivätkä oikeaa `gh`-työkalua.
 
 ## Riippuvuudet
 
