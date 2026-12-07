@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.10  
+**Versio:** 1.11  
 **Päiväys:** 6.12.2026  
 **Tila:** Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina  
 **Omistaja:** Mikko  
@@ -182,7 +182,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 
 | ID | Tehtävä | Prio | Riippuu | Tila | Päivitetty | Valmis kun |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| HUB-060 | Toteuta CI `validate.yml` | P0 | HUB-026, HUB-048 | doing | 6.12.2026 | Schema, docs, generated, validate ja leak -jobit. |
+| HUB-060 | Toteuta CI `validate.yml` | P0 | HUB-026, HUB-048 | done | 6.12.2026 | Schema, docs, generated, validate ja leak -jobit. |
 | HUB-061 | Toteuta skeeman diff-check | P0 | HUB-050 | done | 6.12.2026 | Ero kaataa buildin. |
 | HUB-062 | Toteuta generoitujen sivujen diff-check | P1 | HUB-035, HUB-045 | done | 6.12.2026 | Ero kaataa buildin. |
 | HUB-063 | Toteuta vuototarkistus | P0 | HUB-004 | done | 6.12.2026 | Lähteet, PDF/DOCX ja salaisuudet estetty. |
@@ -245,7 +245,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-060** CI:n viimeistely. **HUB-037** pilottilähteet etenevät heti, kun lähdetiedostot on toimitettu; HUB-040 ja HUB-042 seuraavat lähteiden jälkeen.
+Seuraavaksi: **HUB-051** `build_course_json.py` ja **HUB-052** golden-testit. **HUB-037** pilottilähteet etenevät heti, kun lähdetiedostot on toimitettu; HUB-040 ja HUB-042 seuraavat lähteiden jälkeen.
 
 ---
 
@@ -287,3 +287,4 @@ Seuraavaksi: **HUB-060** CI:n viimeistely. **HUB-037** pilottilähteet etenevät
 | 1.8 | 6.12.2026 | `validate_course.py` toteutettu: front matter, tunnisteet, moduulit, lohkot, taulukot, calloutit, lähdeviitteet, kieliversioiden rakenne, tietoturvakuviot ja JSON-manifesti. Valinnainen JSON Schema -validointi ja `--strict`/`--require-approved`-tilat. 39 uutta testiä, yhteensä 112 vihreänä. HUB-048 valmis. |
 | 1.9 | 6.12.2026 | `sync_schema.py` toteutettu: generoi viisi JSON Schemaa app-repon Pydantic-malleista, tukee `--check`- ja `--dry-run`-tiloja sekä determinististä tulostusta. Pydantic pinntti 2.14.4. 19 uutta testiä, yhteensä 131 vihreänä. HUB-050 valmis. |
 | 1.10 | 6.12.2026 | CI:n `schema`-job hakee app-repon ja ajaa `sync_schema.py --check`-tarkistuksen. Skeeman ero app-repon kanssa kaataa buildin. HUB-061 valmis. |
+| 1.11 | 6.12.2026 | CI:n `validate`-job validoi kaikki kurssit luonnoksina ja tarvittaessa JSONina `--require-approved`-tilassa. `validate.yml` kattaa nyt docs-, schema-, validate- ja leak-jobit. HUB-060 valmis. |

@@ -9,7 +9,7 @@ Tämä sivusto näyttää oppimisalustan **kurssien suunnittelun, tuotannon tila
 | Pilottikurssi | `fast-english-b1-c2` – suunnittelu käynnissä |
 | MVP-rajaus | lukittu 6.12.2026 |
 | Julkinen sivusto | käytössä |
-| CI | vihreä: docs-build ja vuototarkistus |
+| CI | vihreä: docs-build, vuototarkistus, skeeman diff-check ja kurssien validointi |
 | GitHub Pages | käytössä |
 | Työkalut | `scaffold_course.py`, `extract_sources.py`, `koosta_sivut.py`, `koosta_todo.py`, `validate_course.py` ja `sync_schema.py` valmiina ja testattuina |
 | Lähdeputki | paikalliset ja verkkolähteet tuettu (robots, snapshot, virherajaus) |

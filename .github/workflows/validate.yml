@@ -79,4 +79,31 @@ jobs:
       - name: Vertaa generoitua skeemaa commitoituun
         run: python tyokalut/sync_schema.py --app-root app --check
 
-  # JSON-validoinnin työ lisätään HUB-060:ssä.
+  validate:
+    name: Kurssien validointi
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hae repo
+        uses: actions/checkout@v4
+
+      - name: Asenna Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Asenna riippuvuudet
+        run: pip install -r requirements.txt
+
+      - name: Validoi kurssit
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for dir in tuotanto/kurssit/*/; do
+            course="$(basename "$dir")"
+            echo "Validoidaan $course (luonnokset)"
+            python tyokalut/validate_course.py --course "$course" --drafts
+            if [ -f "${dir}sisalto/course.json" ]; then
+              echo "Validoidaan $course (JSON)"
+              python tyokalut/validate_course.py --course "$course" --require-approved
+            fi
+          done

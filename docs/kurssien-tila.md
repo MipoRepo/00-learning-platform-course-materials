@@ -10,15 +10,15 @@ Tämä sivu kokoaa pää-TODO:n ja kurssien TODOt. Sivu generoidaan `todo.md`- j
 | Kohde | Arvo |
 | :--- | ---: |
 | Tehtäviä yhteensä | 79 |
-| Valmiit | 41 |
-| Työn alla | 1 |
+| Valmiit | 42 |
+| Työn alla | 0 |
 | Tarkistuksessa | 0 |
 | Estetty | 0 |
 | Aloittamatta | 37 |
-| Valmiusaste | 52 % |
-| MVP-valmius | 57 % (41/72) |
+| Valmiusaste | 53 % |
+| MVP-valmius | 58 % (42/72) |
 
-Pää-TODO: `todo.md` (versio 1.10, päiväys 6.12.2026). Projektin tila: Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina.
+Pää-TODO: `todo.md` (versio 1.11, päiväys 6.12.2026). Projektin tila: Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina.
 
 ## Pää-TODO:n vaiheet
 
@@ -29,13 +29,13 @@ Pää-TODO: `todo.md` (versio 1.10, päiväys 6.12.2026). Projektin tila: Toteut
 | Vaihe 2 – Lähdeputki | 9 | 7 | 0 | 2 | 78 % |
 | Vaihe 3 – Sisältö ja hyväksyntä | 9 | 3 | 0 | 6 | 33 % |
 | Vaihe 4 – JSON ja vienti | 7 | 1 | 0 | 6 | 14 % |
-| Vaihe 5 – CI ja julkaisu | 8 | 5 | 1 | 2 | 62 % |
+| Vaihe 5 – CI ja julkaisu | 8 | 6 | 0 | 2 | 75 % |
 | Vaihe 6 – v1.1 backlog | 7 | 0 | 0 | 7 | 0 % |
 
 ## Seuraava tehtävä
 
 !!! tip "Aloita tästä"
-    **HUB-060** – Toteuta CI `validate.yml`. Vaihe: Vaihe 5 – CI ja julkaisu. Prioriteetti: P0. Tila: `doing`. Riippuu: HUB-026 (valmis), HUB-048 (valmis).
+    **HUB-037** – Aja pilottilähteet. Vaihe: Vaihe 2 – Lähdeputki. Prioriteetti: P0. Tila: `todo`. Riippuu: HUB-031 (valmis), HUB-036 (valmis).
 
 ## Kurssit
 
