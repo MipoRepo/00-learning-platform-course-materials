@@ -64,7 +64,14 @@ Hyväksyjä on ihminen. Hyväksyntä kirjataan `hyvaksynta.md`-sivulle ja `tuota
 
 ## Vaiheet 7–9 – JSON ja vienti
 
-1. `build_course_json.py` lukee vain `hyväksytty`-sivut.
+1. `build_course_json.py` lukee vain `hyväksytty`-sivut ja vaatii, että `tuotanto.json` sisältää käännetyt `titles`- ja `descriptions`-kartat sekä `modules`-listan. Työkalu kirjoittaa `sisalto/course.json`-manifestin, kielikohtaiset oppitunnit ja `validointi/build.json`-koosteen.
+
+   ```powershell
+   $env:PYTHONUTF8 = "1"
+   py -3 tyokalut/build_course_json.py --course <kurssi-id>
+   py -3 tyokalut/build_course_json.py --course <kurssi-id> --check
+   ```
+
 2. `validate_course.py` tarkistaa JSON-manifestin, oppituntitiedostot, lohkot ja kieliversioiden rakenteen. Jos `skeemat/*.schema.json` on olemassa, työkalu validoi myös JSON Schemaa vasten.
 3. `export_course.py` kopioi `sisalto/`-kansion app-repoon ja avaa PR:n.
 4. App-repon CI validoi kurssin uudelleen.

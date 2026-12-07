@@ -1,0 +1,35 @@
+{
+  "course_id": "golden-course",
+  "title": "Golden-kurssi",
+  "status": "hyväksytty",
+  "language": "fi",
+  "languages": ["fi", "en"],
+  "default_language": "fi",
+  "level": "B1",
+  "version": "1.0.0",
+  "schema_version": "0.1.0",
+  "owner": "Testi Henkilö",
+  "created": "2026-12-01",
+  "updated": "2026-12-06",
+  "approved_by": "MP",
+  "approved_commit": "abc1234",
+  "source_registry": "lahteet/lahderekisteri.json",
+  "titles": {
+    "fi": "Golden-kurssi",
+    "en": "Golden Course"
+  },
+  "descriptions": {
+    "fi": "Testikurssi golden-testiä varten.",
+    "en": "A test course for the golden test."
+  },
+  "modules": [
+    {
+      "module_id": "01-perusrakenteet",
+      "order": 1,
+      "titles": {
+        "fi": "Perusrakenteet",
+        "en": "Basic Structures"
+      }
+    }
+  ]
+}

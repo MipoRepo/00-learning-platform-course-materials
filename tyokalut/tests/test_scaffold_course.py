@@ -66,6 +66,9 @@ class ScaffoldCourseTest(unittest.TestCase):
             self.assertEqual(manifest["course_id"], "test-course")
             self.assertEqual(manifest["status"], "luonnos")
             self.assertEqual(manifest["languages"], ["fi", "en"])
+            self.assertEqual(manifest["titles"], {"fi": "Testikurssi"})
+            self.assertEqual(manifest["descriptions"], {})
+            self.assertEqual(manifest["modules"], [])
 
             registry = json.loads(
                 (root / "tuotanto/kurssit/test-course/lahteet/lahderekisteri.json").read_text(

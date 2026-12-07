@@ -14,6 +14,64 @@
   "approved_by": null,
   "approved_commit": null,
   "source_registry": "lahteet/lahderekisteri.json",
+  "titles": {
+    "fi": "Fast English (B1 → C2) – Tehokurssi",
+    "en": "Fast English (B1 → C2) – Intensive Course"
+  },
+  "descriptions": {
+    "fi": "Kattava ja tiivis englannin kielen teho-ohjelma keskitasolta (B1) natiivimaiselle C2-tasolle.",
+    "en": "A comprehensive, high-impact English program designed to take you from intermediate (B1) to near-native (C2) fluency."
+  },
+  "modules": [
+    {
+      "module_id": "01-perusrakenteet",
+      "order": 1,
+      "titles": {
+        "fi": "Lauseen perusrakenteet ja sanajärjestys",
+        "en": "Core Sentence Structures & Word Order"
+      }
+    },
+    {
+      "module_id": "02-aikamuodot",
+      "order": 2,
+      "titles": {
+        "fi": "Aikamuodot, aspekti ja epäsuora esitys",
+        "en": "Tenses, Aspect & Reported Speech"
+      }
+    },
+    {
+      "module_id": "03-sanasto",
+      "order": 3,
+      "titles": {
+        "fi": "Sanasto, kollokaatiot ja idiomit",
+        "en": "Vocabulary, Collocations & Idioms"
+      }
+    },
+    {
+      "module_id": "04-rekisterit",
+      "order": 4,
+      "titles": {
+        "fi": "Muodollinen ja epämuodollinen rekisteri",
+        "en": "Formal & Informal Register"
+      }
+    },
+    {
+      "module_id": "05-puhe",
+      "order": 5,
+      "titles": {
+        "fi": "Puhuminen, ääntäminen ja sujuvuus",
+        "en": "Speaking, Pronunciation & Fluency"
+      }
+    },
+    {
+      "module_id": "06-koe",
+      "order": 6,
+      "titles": {
+        "fi": "C1–C2-taitotaso ja koeharjoittelu",
+        "en": "C1–C2 Proficiency & Exam Practice"
+      }
+    }
+  ],
   "paths": {
     "public": "docs/kurssit/fast-english-b1-c2",
     "drafts": "docs/kurssit/fast-english-b1-c2/luonnos",

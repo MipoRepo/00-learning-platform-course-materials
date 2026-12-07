@@ -1,0 +1,46 @@
+{
+  "lesson_id": "01-01",
+  "language": "fi",
+  "title": "Sanajärjestys",
+  "estimated_minutes": 90,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "Tavoite",
+      "level": 2
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Oppija tunnistaa englannin perussanajärjestyksen. (SRC-0001#p1)"
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "text": "Esimerkit",
+      "level": 2
+    },
+    {
+      "id": "b4",
+      "type": "table",
+      "headers": [
+        "Lause",
+        "Rakenne"
+      ],
+      "rows": [
+        [
+          "She reads books.",
+          "S + V + O"
+        ]
+      ]
+    },
+    {
+      "id": "b5",
+      "type": "callout",
+      "text": "Englannissa sanajärjestys on yleensä subjekti, verbi ja objekti.",
+      "variant": "note",
+      "title": "Muista"
+    }
+  ]
+}

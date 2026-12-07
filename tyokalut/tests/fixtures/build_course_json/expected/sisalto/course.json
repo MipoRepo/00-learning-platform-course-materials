@@ -1,0 +1,42 @@
+{
+  "course_id": "golden-course",
+  "available_languages": [
+    "fi",
+    "en"
+  ],
+  "default_language": "fi",
+  "titles": {
+    "fi": "Golden-kurssi",
+    "en": "Golden Course"
+  },
+  "descriptions": {
+    "fi": "Testikurssi golden-testiä varten.",
+    "en": "A test course for the golden test."
+  },
+  "estimated_hours": 2,
+  "modules": [
+    {
+      "module_id": "01-perusrakenteet",
+      "order": 1,
+      "titles": {
+        "fi": "Perusrakenteet",
+        "en": "Basic Structures"
+      },
+      "lessons": [
+        {
+          "lesson_id": "01-01",
+          "order": 1,
+          "titles": {
+            "fi": "Sanajärjestys",
+            "en": "Word Order"
+          },
+          "files": {
+            "fi": "fi/01-perusrakenteet/01-01-sanajarjestys.json",
+            "en": "en/01-perusrakenteet/01-01-sanajarjestys.json"
+          },
+          "estimated_minutes": 90
+        }
+      ]
+    }
+  ]
+}

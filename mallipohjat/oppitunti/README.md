@@ -23,6 +23,9 @@ sources: [SRC-0001#p18]
 | `language` | kyllä | `fi` tai `en` |
 | `status` | kyllä | `luonnos`, `tarkistettu` tai `hyväksytty` |
 | `sources` | kyllä | Lähdeviitteet muodossa `SRC-0001#p18` |
+| `estimated_minutes` | ei | Oppitunnin kesto minuutteina; oletus 30 |
+
+Vain `status: hyväksytty` -sivu voidaan muuntaa app-JSONiksi. `build_course_json.py` lukee front matterista `title`-kentän, lohkot rungosta ja valinnaisen `estimated_minutes`-keston.
 
 ## Sallitut lohkot
 

@@ -1,0 +1,18 @@
+{
+  "course_id": "golden-course",
+  "schema_version": "0.1.0",
+  "updated": "2026-12-06",
+  "module_count": 1,
+  "lesson_count": 1,
+  "estimated_minutes": 90,
+  "estimated_hours": 2,
+  "languages": [
+    "fi",
+    "en"
+  ],
+  "files": [
+    "sisalto/course.json",
+    "sisalto/en/01-perusrakenteet/01-01-sanajarjestys.json",
+    "sisalto/fi/01-perusrakenteet/01-01-sanajarjestys.json"
+  ]
+}

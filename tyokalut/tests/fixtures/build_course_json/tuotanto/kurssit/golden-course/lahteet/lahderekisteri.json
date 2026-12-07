@@ -1,0 +1,15 @@
+{
+  "registry_version": "1.0",
+  "course_id": "golden-course",
+  "updated": "2026-12-06",
+  "sources": [
+    {
+      "source_id": "SRC-0001",
+      "type": "file",
+      "format": "txt",
+      "title": "Testilähde",
+      "license": "CC BY 4.0",
+      "public_citation": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "lesson_id": "01-01",
+  "language": "en",
+  "title": "Word Order",
+  "estimated_minutes": 90,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "Objective",
+      "level": 2
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "The learner recognises the basic English word order. (SRC-0001#p1)"
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "text": "Examples",
+      "level": 2
+    },
+    {
+      "id": "b4",
+      "type": "table",
+      "headers": [
+        "Sentence",
+        "Structure"
+      ],
+      "rows": [
+        [
+          "She reads books.",
+          "S + V + O"
+        ]
+      ]
+    },
+    {
+      "id": "b5",
+      "type": "callout",
+      "text": "In English, word order is usually subject, verb and object.",
+      "variant": "note",
+      "title": "Remember"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ Tämä kansio sisältää kurssituotannon kahdeksan kanonista työkalua. Työkal
 | :--- | :--- | :--- | :--- |
 | `scaffold_course.py` | Luo kurssin rungon idempotentisti | HUB-030 | valmis |
 | `extract_sources.py` | Purkaa PDF/TXT/MD/DOCX/web-lähteet ja täyttää rekisterin | HUB-031 | valmis |
-| `build_course_json.py` | Muodostaa app-JSONin hyväksytyistä sivuista | HUB-051 | tulossa |
+| `build_course_json.py` | Muodostaa app-JSONin hyväksytyistä sivuista | HUB-051 | valmis |
 | `validate_course.py` | Validoi luonnokset ja JSONin rakenteen | HUB-048 | valmis |
 | `export_course.py` | Vie hyväksytyn kurssin app-repoon | HUB-053 | tulossa |
 | `sync_schema.py` | Generoi JSON Schemat app-repon skeemasta | HUB-050 | valmis |
@@ -28,10 +28,24 @@ Tämä kansio sisältää kurssituotannon kahdeksan kanonista työkalua. Työkal
 
 ```powershell
 $env:PYTHONUTF8 = "1"
-py -3 tyokalut/validate_course.py --course fast-english-b1-c2
+py -3 tyokalut/validate_course.py --course fast-english-b1-c2 --drafts
+py -3 tyokalut/build_course_json.py --course fast-english-b1-c2
+py -3 tyokalut/build_course_json.py --course fast-english-b1-c2 --check
 py -3 tyokalut/sync_schema.py --app-root ..\00-Learning-platform-app
 py -3 tyokalut/sync_schema.py --check
 ```
+
+## JSON-rakentamisen metadata
+
+`build_course_json.py` vaatii, että `tuotanto.json` sisältää:
+
+- `status: hyväksytty`, `approved_by` ja `approved_commit`
+- `titles` ja `descriptions` jokaiselle kurssin kielelle
+- `modules`-listan, jossa jokaisella moduulilla on `module_id`, `order` ja `titles` jokaiselle kielelle
+
+Lisäksi jokaisen luonnoksen front matterissa pitää olla `status: hyväksytty`, `sources` ja tuettu rakenne. Valinnainen `estimated_minutes` asettaa oppitunnin keston; ilman sitä käytetään 30 minuuttia. Kurssin `estimated_hours` lasketaan oppituntien yhteenlasketuista minuuteista.
+
+Työkalu kirjoittaa `sisalto/course.json`-manifestin, kielikohtaiset oppituntitiedostot ja `validointi/build.json`-koosteen. Se ei kirjoita mitään, jos kurssi, sivu tai rakenne ei ole hyväksytty.
 
 ## Testit
 
@@ -57,6 +71,8 @@ Verkkonoudon testit käynnistävät paikallisen fixture-palvelimen localhost-oso
 `validate_course.py`-työkalun testit kattavat kelvolliset luonnokset ja JSONin, puuttuvan ja puutteellisen front matterin, tunnisteiden yksilöllisyyden, tuntemattoman moduulin ja lähteen, kielletyt lohkot, taulukon ja calloutin rakennevirheet, kieliversioiden vastaavuuden, polkujen kielisäännöt, tietoturvakuviot, `--strict`- ja `--require-approved`-tilat sekä JSON-manifestin, oppituntitiedostojen ja valinnaisen JSON Scheman validoinnin.
 
 `sync_schema.py`-työkalun testit kattavat viiden skeeman generoinnin, sisäkkäiset `$defs`-viittaukset, determinismin, `--check`- ja `--dry-run`-tilat, puuttuvan app-repon ja mallin, rikkinäisen skeemamoduulin, versionmuodon sekä generoitujen skeemojen käytettävyyden `jsonschema`-validoinnissa.
+
+`build_course_json.py`-työkalun testit kattavat hyväksytyn kurssin manifestin ja oppitunnit, lohkomuunnoksen, johdetut kentät, oletuskeston, determinismin, hyväksymättömän kurssin ja sivun, puuttuvan käännöksen, rakenne-eron, metadatapuutteet, skeemaversion, tuntemattoman moduulin ja lähteen, kielletyt lohkot sekä `--check`- ja `--dry-run`-tilat. Golden-testi vertaa tunnetun fixture-kurssin tulosteen committed odotusarvoon ja validoi sen oikeita skeemoja vasten.
 
 ## Riippuvuudet
 

@@ -476,6 +476,9 @@ def build_tuotanto_json(
         "approved_by": None,
         "approved_commit": None,
         "source_registry": "lahteet/lahderekisteri.json",
+        "titles": {default_language: title},
+        "descriptions": {},
+        "modules": [],
         "paths": {
             "public": f"docs/kurssit/{course_id}",
             "drafts": f"docs/kurssit/{course_id}/luonnos",
