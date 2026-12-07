@@ -71,3 +71,14 @@ Tarkistus vaatii, että repo on checkoutattu koko historialla (`fetch-depth: 0`)
 ## Hyväksynnän esto
 
 `CODEOWNERS` vaatii repositorion omistajan hyväksynnän muutoksille, jotka koskevat `hyvaksynta.md`- tai `tuotanto.json`-tiedostoa. Näin hyväksyntää ei voi ohittaa tavallisella pull requestilla ilman omistajan review'ta.
+
+`main`-branch on suojattu:
+
+- pull request ja vähintään yksi hyväksyvä review
+- code owner -review hyväksyntätiedostoille
+- pakolliset CI-tarkistukset: `Docs, rakenne ja vuodot`, `Skeeman diff-check`, `Round-trip app-JSON` ja `Kurssien validointi`
+- haarautuman pitää olla ajan tasalla ennen mergeä
+- force push ja branchin poisto on estetty
+- keskustelun ratkaiseminen vaaditaan ennen mergeä
+
+Repositorion omistaja voi hätätilanteessa ohittaa suojauksen admin-oikeuksilla. Normaalisti hyväksyntä tehdään kuitenkin aina review'n ja CI:n kautta.

@@ -75,6 +75,7 @@ Hyväksyjä on ihminen. Hyväksyntä kirjataan `hyvaksynta.md`-sivulle ja `tuota
    ```
 
    CI checkouttaa repon koko historialla (`fetch-depth: 0`), jotta commit löytyy.
+7. `main`-branch vaatii pull requestin, code owner -review'n ja neljä CI-tarkistusta. Force push ja branchin poisto on estetty.
 
 ## Vaiheet 7–9 – JSON ja vienti
 
