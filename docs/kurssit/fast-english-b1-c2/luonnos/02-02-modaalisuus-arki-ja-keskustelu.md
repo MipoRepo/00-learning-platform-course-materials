@@ -101,3 +101,6 @@ Kirjoita puhelun jälkeen 100 sanan sähköposti, jossa toistat ongelman, kerrot
 Modaaliverbit kertovat varmuudesta, velvollisuudesta ja kohteliaisuudesta. `Must` on vahva, `should` on neuvo ja `might` on varovainen arvio. Ehtolauseissa `if`-osassa käytetään preesensiä tai mennyttä muotoa, ei `will`-muotoa. Arjen asioinnissa kerro ongelma, oma yritys ja konkreettinen pyyntö. Keskustelussa tarkenna ennen kuin vastaat ja korjaa väärinymmärrys sisältöön keskittyen.
 
 Seuraavassa oppitunnissa harjoittelemme kuuntelua, lukemista ja kirjoittamista erikseen. Nämä taidot tukevat kaikkea edellä opittua: et voi käyttää modaaleja sujuvasti, jos et tunnista niitä kuullessasi.
+
+!!! tip "Kielioppikirja"
+    Kertaa modaaliverbit, kysymykset ja ehtolauseet [kielioppikirjan luvuista 8–9 ja 16](../kielioppi/index.md). Kirjassa on säännöt, esimerkit, tavalliset virheet ja harjoitukset vastausavaimineen.

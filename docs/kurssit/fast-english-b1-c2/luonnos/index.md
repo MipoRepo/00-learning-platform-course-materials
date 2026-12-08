@@ -12,6 +12,9 @@ Luonnokset kirjoitetaan tähän kansioon yksi tiedosto per oppitunti. Tiedostoni
 
 [Aloita ensimmäisestä oppitunnista](01-01-opiskelumenetelma.md){ .md-button .md-button--primary }
 
+!!! tip "B1:n kielioppikirja"
+    Kertaa rakenteet ennen B1-oppitunteja tai niiden jälkeen. [Avaa A1–B1-kielioppikirja](../kielioppi/index.md): pikakertaus, seitsemän lukupakettia, kertausharjoitukset ja vastausavain.
+
 ## Oppitunnit
 
 Klikkaa oppitunnin nimeä, niin pääset lukemaan koko oppitunnin. Jokainen sivu sisältää tavoitteen, selitykset, esimerkit, harjoituksen ja työelämän sovelluksen.

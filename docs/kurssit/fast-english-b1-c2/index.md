@@ -31,6 +31,7 @@ Englannin teho-ohjelma keskitasolta (B1) itsenäiseen C1-tasoon. Kurssi on hubin
 | [Suunnitelma](suunnitelma.md) | Tavoitteet, moduulit, oppitunnit ja arviointi |
 | [Kurssin TODO](todo.md) | Kurssin tehtävät, riippuvuudet ja tilat |
 | [Luonnokset](luonnos/index.md) | Markdown-esikatselu ennen JSON-konversiota |
+| [Kielioppi](kielioppi/index.md) | A1–B1-kertaus: säännöt, esimerkit, virheet ja harjoitukset |
 | [Lähteet](lahteet.md) | Julkinen lähdeluettelo |
 | [Hyväksyntä](hyvaksynta.md) | Hyväksynnän tila ja historia |
 | [Päätökset](paatokset.md) | Kurssin päätösloki ja avoimet kysymykset |
