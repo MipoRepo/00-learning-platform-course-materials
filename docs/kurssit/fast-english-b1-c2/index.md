@@ -1,9 +1,9 @@
 ---
-title: Fast English (B1 → C1)
+title: Fast English (B1 → C1) – Demokurssi
 status: luonnos
 ---
 
-# Fast English (B1 → C1) – tehokurssi
+# Fast English (B1 → C1) – Demokurssi
 
 !!! warning "Luonnos"
     Kurssi on keskeneräinen. Suunnitelma ja 16 suomenkielistä oppituntia on kirjoitettu, mutta sisältöä ei ole vielä tarkistettu eikä hyväksytty.
