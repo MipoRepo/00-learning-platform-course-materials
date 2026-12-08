@@ -10,15 +10,15 @@ Tämä sivu kokoaa pää-TODO:n ja kurssien TODOt. Sivu generoidaan `todo.md`- j
 | Kohde | Arvo |
 | :--- | ---: |
 | Tehtäviä yhteensä | 79 |
-| Valmiit | 48 |
+| Valmiit | 58 |
 | Työn alla | 0 |
-| Tarkistuksessa | 0 |
-| Estetty | 0 |
-| Aloittamatta | 31 |
-| Valmiusaste | 61 % |
-| MVP-valmius | 67 % (48/72) |
+| Tarkistuksessa | 2 |
+| Estetty | 2 |
+| Aloittamatta | 17 |
+| Valmiusaste | 73 % |
+| MVP-valmius | 81 % (58/72) |
 
-Pää-TODO: `todo.md` (versio 1.16, päiväys 6.12.2026). Projektin tila: Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina.
+Pää-TODO: `todo.md` (versio 1.17, päiväys 8.12.2026). Projektin tila: Toteutus käynnissä – pilottikurssin 16 oppituntia luonnosteltu.
 
 ## Pää-TODO:n vaiheet
 
@@ -26,8 +26,8 @@ Pää-TODO: `todo.md` (versio 1.16, päiväys 6.12.2026). Projektin tila: Toteut
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Vaihe 0 – Päätökset ja repo | 8 | 8 | 0 | 0 | 100 % |
 | Vaihe 1 – Runko ja sivusto | 17 | 17 | 0 | 0 | 100 % |
-| Vaihe 2 – Lähdeputki | 9 | 7 | 0 | 2 | 78 % |
-| Vaihe 3 – Sisältö ja hyväksyntä | 9 | 4 | 0 | 5 | 44 % |
+| Vaihe 2 – Lähdeputki | 9 | 8 | 0 | 0 | 89 % |
+| Vaihe 3 – Sisältö ja hyväksyntä | 9 | 7 | 0 | 1 | 78 % |
 | Vaihe 4 – JSON ja vienti | 7 | 5 | 0 | 2 | 71 % |
 | Vaihe 5 – CI ja julkaisu | 8 | 7 | 0 | 1 | 88 % |
 | Vaihe 6 – v1.1 backlog | 7 | 0 | 0 | 7 | 0 % |
@@ -35,26 +35,32 @@ Pää-TODO: `todo.md` (versio 1.16, päiväys 6.12.2026). Projektin tila: Toteut
 ## Seuraava tehtävä
 
 !!! tip "Aloita tästä"
-    **HUB-037** – Aja pilottilähteet. Vaihe: Vaihe 2 – Lähdeputki. Prioriteetti: P0. Tila: `todo`. Riippuu: HUB-031 (valmis), HUB-036 (valmis).
+    **HUB-046** – Toteuta tarkistusprosessi. Vaihe: Vaihe 3 – Sisältö ja hyväksyntä. Prioriteetti: P0. Tila: `todo`. Riippuu: HUB-042 (valmis).
 
 ## Kurssit
 
 | Kurssi | Tila | Tehtäviä | Valmiit | Valmius | Seuraava tehtävä |
 | :--- | :--- | ---: | ---: | ---: | :--- |
-| [Fast English (B1 → C2) – Tehokurssi](kurssit/fast-english-b1-c2/index.md) | `luonnos` | 14 | 0 | 0 % | [FEC-001](kurssit/fast-english-b1-c2/todo.md) – Vahvista tavoitteet ja kohderyhmä |
+| [Fast English (B1–C1) – Tehokurssi](kurssit/fast-english-b1-c2/index.md) | `luonnos` | 14 | 6 | 43 % | – |
 
 ## Estot
 
-Ei kirjattuja estoja.
+| Kohde | Tehtävä | Syy |
+| :--- | :--- | :--- |
+| Pää-TODO | HUB-044 | merkitty estetyksi |
+| Fast English (B1–C1) – Tehokurssi | FEC-008 | merkitty estetyksi |
 
 ## Tarkistusjono
 
-Ei tarkistusta odottavia tehtäviä.
+| Kohde | Tehtävä | Päivitetty |
+| :--- | :--- | :--- |
+| Pää-TODO | HUB-038 – Tee ihmisen laadunvarmistus | 8.12.2026 |
+| Fast English (B1–C1) – Tehokurssi | FEC-004 – Tarkista poiminnat ihmisenä | – |
 
 ## Tietolähteet
 
 - `todo.md` – pää-TODO
-- `docs/kurssit/fast-english-b1-c2/todo.md` – Fast English (B1 → C2) – Tehokurssi
+- `docs/kurssit/fast-english-b1-c2/todo.md` – Fast English (B1–C1) – Tehokurssi
 
 ## Päivittäminen
 

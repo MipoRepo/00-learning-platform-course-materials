@@ -1,26 +1,28 @@
 ---
-title: Fast English (B1 → C2)
+title: Fast English (B1 → C1)
 status: luonnos
 ---
 
-# Fast English (B1 → C2) – tehokurssi
+# Fast English (B1 → C1) – tehokurssi
 
 !!! warning "Luonnos"
-    Kurssi on keskeneräinen. Tavoitteet, moduulit ja oppitunnit ovat vasta suunnitteluluonnos, eikä sisältöä ole hyväksytty.
+    Kurssi on keskeneräinen. Suunnitelma ja 16 suomenkielistä oppituntia on kirjoitettu, mutta sisältöä ei ole vielä tarkistettu eikä hyväksytty.
 
-Englannin teho-ohjelma keskitasolta (B1) natiivimaiseen C2-tasoon. Kurssi on hubin **pilottikurssi**: sen avulla testataan koko tuotantoketju lähteistä app-repoon.
+Englannin teho-ohjelma keskitasolta (B1) itsenäiseen C1-tasoon. Kurssi on hubin **pilottikurssi**: sen avulla testataan koko tuotantoketju lähteistä app-repoon.
 
 ## Perustiedot
 
 | Kenttä | Arvo |
 | :--- | :--- |
 | Kurssitunnus | `fast-english-b1-c2` |
-| Taso | B1 → C2 (CEFR) |
-| Kielet | fi, en |
-| Tavoitekesto | noin 36 tuntia |
+| Taso | B1 → C1 (CEFR) |
+| Opetuskieli | suomi |
+| Oppiaine | englanti |
+| Kielet | fi |
+| Tavoitekesto | noin 14 tuntia |
 | Tila | `luonnos` |
 | Omistaja | Mikko Pohjola |
-| Päivitetty | 5.12.2026 |
+| Päivitetty | 8.12.2026 |
 
 ## Kurssin sivut
 
@@ -37,17 +39,19 @@ Englannin teho-ohjelma keskitasolta (B1) natiivimaiseen C2-tasoon. Kurssi on hub
 
 | Vaihe | Tila | Huomio |
 | :--- | :--- | :--- |
-| Suunnittelu | kesken | Moduulirakenne ja tavoitteet luonnosteltu |
-| Lähteet | ei aloitettu | Lähderekisteri on tyhjä |
-| Luonnokset | ei aloitettu | Ensimmäinen oppitunti puuttuu |
-| Tarkistus | ei aloitettu | – |
+| Suunnittelu | valmis | Viisi moduulia ja 16 oppituntia |
+| Lähteet | valmis | `SRC-0001` rekisteröity ja teksti purettu |
+| Luonnokset | valmis | 16 suomenkielistä oppituntia kirjoitettu |
+| Tarkistus | ei aloitettu | Ihmisen tarkistus puuttuu |
 | Hyväksyntä | ei aloitettu | – |
-| JSON ja vienti | ei aloitettu | Työkalut puuttuvat |
+| JSON ja vienti | ei aloitettu | Vaatii hyväksytyn sisällön |
 
 ## Seuraava askel
 
-1. Vahvista tavoitteet ja kohderyhmä (`FEC-001`).
-2. Kokoa lähteet ja täytä lähderekisteri (`FEC-002`–`FEC-004`).
-3. Kirjoita ensimmäinen oppitunti (`FEC-006`).
+1. Tarkista oppituntien kieli, pedagogiikka ja lähdeviitteet.
+2. Kirjaa palaute ja korjaa havaitut puutteet.
+3. Merkitse kurssi `tarkistettu`-tilaan ja sen jälkeen `hyväksytty`-tilaan.
+4. Rakenna JSON ja vie kurssi app-repoon vasta hyväksynnän jälkeen.
+5. Lisää englanninkieliset käännökset erillisenä vaiheena.
 
 Koko projektin eteneminen on [pää-TODOssa](../../todo.md).

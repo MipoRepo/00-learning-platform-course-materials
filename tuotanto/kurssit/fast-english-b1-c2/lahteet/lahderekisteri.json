@@ -1,6 +1,27 @@
 {
   "registry_version": "1.0",
   "course_id": "fast-english-b1-c2",
-  "updated": "2026-12-06",
-  "sources": []
+  "updated": "2026-12-07",
+  "sources": [
+    {
+      "source_id": "SRC-0001",
+      "type": "file",
+      "format": "pdf",
+      "title": "englannin kurssi B1 C1 yhdistetty",
+      "author": null,
+      "publisher": null,
+      "license": null,
+      "original_location": "lahteet/alkuperaiset/englannin_kurssi_B1-C1_yhdistetty.pdf",
+      "retrieved_at": "2026-12-07",
+      "published_at": null,
+      "original_sha256": "0ba8d8e1694990fd1863e9bf7cd41ac47cd0b352c7e088fe472b32b0443a33c1",
+      "snapshot_local": null,
+      "extracted_local": "lahteet/kasitellyt/SRC-0001.txt",
+      "extractor": "pypdf 6.19.0",
+      "extraction_status": "onnistui",
+      "quality_notes": "",
+      "review_status": "tarkistamatta",
+      "public_citation": false
+    }
+  ]
 }

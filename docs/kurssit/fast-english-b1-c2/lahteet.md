@@ -1,10 +1,10 @@
 ---
-title: "Fast English (B1 → C2) – Tehokurssi – lähteet"
+title: "Fast English (B1–C1) – Tehokurssi – lähteet"
 ---
 
 # Julkinen lähdeluettelo
 
-Kurssin **Fast English (B1 → C2) – Tehokurssi** julkinen lähdeluettelo. Sivu generoidaan rekisteristä `tuotanto/kurssit/fast-english-b1-c2/lahteet/lahderekisteri.json` työkalulla `koosta_sivut.py`.
+Kurssin **Fast English (B1–C1) – Tehokurssi** julkinen lähdeluettelo. Sivu generoidaan rekisteristä `tuotanto/kurssit/fast-english-b1-c2/lahteet/lahderekisteri.json` työkalulla `koosta_sivut.py`.
 
 !!! warning "Generoitu sivu"
     Älä muokkaa tätä sivua käsin. Muutokset tehdään lähderekisteriin, minkä jälkeen sivu generoidaan uudelleen.
@@ -16,10 +16,10 @@ Kurssin **Fast English (B1 → C2) – Tehokurssi** julkinen lähdeluettelo. Siv
 
 | Kohde | Arvo |
 | :--- | :--- |
-| Lähteitä | 0 |
+| Lähteitä | 1 |
 | Ihmisen tarkistamia | 0 |
 | Julkisesti viitattavia | 0 |
-| Rekisterin päiväys | 6.12.2026 |
+| Rekisterin päiväys | 7.12.2026 |
 
 ## Lähteet
 
