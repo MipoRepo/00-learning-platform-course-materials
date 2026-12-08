@@ -1,36 +1,65 @@
 ---
-title: "Kielioppi – A1–B1-tason kertaus"
+title: "Englannin kielioppi – A1–B1-tason selkeä kertaus"
 status: luonnos
 ---
 
-# Kielioppi – A1–B1-tason kertaus
+# Englannin kielioppi – A1–B1-tason selkeä kertaus
+
+**Erillinen kielioppikirja B1-opiskelijalle**
+
+*suomenkieliset selitykset • englanninkieliset esimerkit • harjoitukset*
 
 !!! warning "Luonnos"
     Tämä kielioppiosa on lisätty kurssille 8.12.2026. Sisältöä ei ole vielä tarkistettu eikä hyväksytty.
 
-Tämä kielioppikirja kertaa järjestelmällisesti englannin keskeiset rakenteet alkeista B1-tasolle. Jokaisessa luvussa on sääntö, muodostus, käyttö, esimerkkejä ja tavallisia virheitä.
-
 ## Tavoite
 
-Kerrata järjestelmällisesti englannin keskeiset rakenteet alkeista B1-tasolle. Materiaali täydentää B1–C1-kurssia: se ei korvaa kurssin puhe-, kuuntelu-, luku- ja kirjoitusharjoituksia. Opetuskieli on suomi ja esimerkit ovat englantia.
+Kerrata järjestelmällisesti englannin keskeiset rakenteet alkeista B1-tasolle. Jokaisessa luvussa on sääntö, muodostus, käyttö, esimerkkejä ja tavallisia virheitä. Materiaali täydentää B1–C1-kurssia; se ei korvaa kurssin puhe-, kuuntelu-, luku- ja kirjoitusharjoituksia.
 
 !!! tip "Opiskeluvinkki"
     Opiskele yksi luku kerrallaan. Lue sääntö, peitä esimerkit, muodosta omia lauseita ja tee harjoitukset ennen vastausavaimen tarkistamista.
 
-## Näin käytät kirjaa
+## Sisällys
 
-| Vaihe | Tee näin |
+| Luku | Aihe | Sivu |
+| :---: | :--- | :--- |
+| 1 | Lauseen perusrakenne ja sanajärjestys | [Lauseet, pronominit ja perusverbit](01-lauseet-ja-pronominit.md) |
+| 2 | Pronominit ja omistus | [Lauseet, pronominit ja perusverbit](01-lauseet-ja-pronominit.md) |
+| 3 | Verbit be, have ja do | [Lauseet, pronominit ja perusverbit](01-lauseet-ja-pronominit.md) |
+| 4 | Preesens: present simple ja present continuous | [Aikamuodot](02-aikamuodot.md) |
+| 5 | Menneisyys: past simple ja past continuous | [Aikamuodot](02-aikamuodot.md) |
+| 6 | Present perfect ja sen ero menneeseen aikaan | [Aikamuodot](02-aikamuodot.md) |
+| 7 | Tulevaisuuden ilmaiseminen | [Aikamuodot](02-aikamuodot.md) |
+| 8 | Kysymykset, kieltolauseet ja apuverbit | [Kysymykset ja modaaliverbit](03-kysymykset-ja-modaaliverbit.md) |
+| 9 | Modaaliverbit | [Kysymykset ja modaaliverbit](03-kysymykset-ja-modaaliverbit.md) |
+| 10 | Substantiivit, monikko ja laskettavuus | [Substantiivit, artikkelit ja määränilmaukset](04-substantiivit-artikkelit-ja-maarat.md) |
+| 11 | Artikkelit a/an, the ja artikkeliton muoto | [Substantiivit, artikkelit ja määränilmaukset](04-substantiivit-artikkelit-ja-maarat.md) |
+| 12 | Määränilmaukset | [Substantiivit, artikkelit ja määränilmaukset](04-substantiivit-artikkelit-ja-maarat.md) |
+| 13 | Adjektiivit, adverbit ja vertailu | [Adjektiivit, prepositiot ja infinitiivi](05-adjektiivit-prepositiot-ja-infinitiivi.md) |
+| 14 | Prepositiot: aika, paikka ja tavalliset verbiyhdistelmät | [Adjektiivit, prepositiot ja infinitiivi](05-adjektiivit-prepositiot-ja-infinitiivi.md) |
+| 15 | Infinitiivi ja -ing-muoto | [Adjektiivit, prepositiot ja infinitiivi](05-adjektiivit-prepositiot-ja-infinitiivi.md) |
+| 16 | Ehtolauseet | [Ehtolauseet, passiivi ja sivulauseet](06-ehtolauseet-passiivi-ja-sivulauseet.md) |
+| 17 | Passiivi | [Ehtolauseet, passiivi ja sivulauseet](06-ehtolauseet-passiivi-ja-sivulauseet.md) |
+| 18 | Sivulauseet, relatiivilauseet ja sidesanat | [Ehtolauseet, passiivi ja sivulauseet](06-ehtolauseet-passiivi-ja-sivulauseet.md) |
+| 19 | Sanajärjestys, epäsuorat kysymykset ja tekstin sidosteisuus | [Sidosteisuus ja tavallisimmat B1-virheet](07-sidosteisuus-ja-b1-virheet.md) |
+| 20 | Tavallisimmat B1-virheet | [Sidosteisuus ja tavallisimmat B1-virheet](07-sidosteisuus-ja-b1-virheet.md) |
+| 21 | Kertausharjoitukset | [Kertausharjoitukset](harjoitukset.md) |
+| 22 | Vastausavain | [Kertausharjoitukset](harjoitukset.md) |
+
+Kurssin alkuperäiseen B1-runkoon perustuvat painopisteet: aikamuodot ja verbirakenteet; sanajärjestys ja kysymykset; sivu- ja relatiivilauseet; artikkelit, laskettavuus ja prepositiot; modaaliverbit, ehtolauseet ja perustason passiivi. Tässä oppaassa nämä on avattu opetuskokonaisuuksiksi.
+
+## Kirjan rakenne
+
+| Osa | Sisältö |
 | :--- | :--- |
-| **1. Kertaa nopeasti** | Lue [pikakertaus](pikakertaus.md). Se kokoaa jokaisen luvun tärkeimmän taulukon ja muistisäännön. |
-| **2. Opiskele luku** | Avaa lukupaketti, lue säännöt ja esimerkit sekä käy läpi tavalliset virheet. |
-| **3. Harjoittele** | Tee luvun harjoitukset. Kokoavat harjoitukset ja vastausavain ovat sivulla [Kertausharjoitukset](harjoitukset.md). |
-| **4. Arvioi** | Merkitse itsearviointiin, mitkä asiat osaat itsenäisesti ja mitkä vaativat kertausta. |
+| [Pikakertaukset](pikakertaus.md) | Luvut 1–20 tiivistettyinä: taulukko, muistisääntö ja osaamisen tarkistuslista. |
+| [Lukupaketit](01-lauseet-ja-pronominit.md) | Luvut 1–20 täysimittaisina: sääntö, muodostus, käyttö, esimerkit ja tavalliset virheet. |
+| [Kertausharjoitukset](harjoitukset.md) | Harjoitukset A–G, vastausavain ja osaamisen itsearviointi. |
 
-## Sisältö
+Lukupaketit on jaettu seitsemään osaan:
 
 | Osa | Luvut | Sisältö |
 | :--- | :--- | :--- |
-| [Pikakertaus](pikakertaus.md) | 1–20 | Kaikkien lukujen tiivistelmät ja muistisäännöt. |
 | [1. Lauseet, pronominit ja perusverbit](01-lauseet-ja-pronominit.md) | 1–3 | Sanajärjestys, pronominit, omistus sekä verbit *be*, *have* ja *do*. |
 | [2. Aikamuodot](02-aikamuodot.md) | 4–7 | Preesens, menneisyys, present perfect ja tulevaisuus. |
 | [3. Kysymykset ja modaaliverbit](03-kysymykset-ja-modaaliverbit.md) | 8–9 | Kysymykset, kiellot, apuverbit ja modaaliverbit. |
@@ -38,19 +67,6 @@ Kerrata järjestelmällisesti englannin keskeiset rakenteet alkeista B1-tasolle.
 | [5. Adjektiivit, prepositiot ja infinitiivi](05-adjektiivit-prepositiot-ja-infinitiivi.md) | 13–15 | Vertailu, adverbit, prepositiot sekä *to*-infinitiivi ja *-ing*-muoto. |
 | [6. Ehtolauseet, passiivi ja sivulauseet](06-ehtolauseet-passiivi-ja-sivulauseet.md) | 16–18 | Ehtolauseet, passiivi, relatiivilauseet ja sidesanat. |
 | [7. Sidosteisuus ja tavallisimmat B1-virheet](07-sidosteisuus-ja-b1-virheet.md) | 19–20 | Epäsuorat kysymykset, tekstin sidosteisuus ja B1-virheiden tarkistuslista. |
-| [Kertausharjoitukset](harjoitukset.md) | 21–22 | Kokoavat harjoitukset, vastausavain ja itsearviointi. |
-
-## B1-kurssin painopisteet
-
-Kurssin B1-runko painottaa viittä kokonaisuutta. Tämä kirja avaa ne opetuskokonaisuuksiksi.
-
-| Painopiste | Missä kerrataan |
-| :--- | :--- |
-| Aikamuodot ja verbirakenteet | [Aikamuodot](02-aikamuodot.md) |
-| Sanajärjestys ja kysymykset | [Lauseet ja pronominit](01-lauseet-ja-pronominit.md), [Kysymykset ja modaaliverbit](03-kysymykset-ja-modaaliverbit.md) |
-| Sivu- ja relatiivilauseet | [Ehtolauseet, passiivi ja sivulauseet](06-ehtolauseet-passiivi-ja-sivulauseet.md), [Sidosteisuus](07-sidosteisuus-ja-b1-virheet.md) |
-| Artikkelit, laskettavuus ja prepositiot | [Substantiivit, artikkelit ja määränilmaukset](04-substantiivit-artikkelit-ja-maarat.md), [Adjektiivit ja prepositiot](05-adjektiivit-prepositiot-ja-infinitiivi.md) |
-| Modaaliverbit, ehtolauseet ja perustason passiivi | [Kysymykset ja modaaliverbit](03-kysymykset-ja-modaaliverbit.md), [Ehtolauseet, passiivi ja sivulauseet](06-ehtolauseet-passiivi-ja-sivulauseet.md) |
 
 ## Kirja ja kurssin B1-oppitunnit
 
