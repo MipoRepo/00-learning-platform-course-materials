@@ -1,6 +1,6 @@
 {
   "course_id": "fast-english-b1-c2",
-  "title": "Fast English (B1–C1) – Tehokurssi",
+  "title": "Fast English (B1–C1) – Demokurssi",
   "status": "luonnos",
   "language": "fi",
   "languages": ["fi"],
@@ -15,7 +15,7 @@
   "approved_commit": null,
   "source_registry": "lahteet/lahderekisteri.json",
   "titles": {
-    "fi": "Fast English (B1–C1) – Tehokurssi"
+    "fi": "Fast English (B1–C1) – Demokurssi"
   },
   "descriptions": {
     "fi": "Laaja englannin teho-ohjelma, joka vie keskitasolta (B1) itsenäiseen C1-tasoon. Painopiste on arjen viestinnässä, ohjelmistotyön englannissa ja vaativassa asiantuntijaviestinnässä."

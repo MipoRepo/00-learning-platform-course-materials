@@ -41,26 +41,26 @@ Pää-TODO: `todo.md` (versio 1.17, päiväys 8.12.2026). Projektin tila: Toteut
 
 | Kurssi | Tila | Tehtäviä | Valmiit | Valmius | Seuraava tehtävä |
 | :--- | :--- | ---: | ---: | ---: | :--- |
-| [Fast English (B1–C1) – Tehokurssi](kurssit/fast-english-b1-c2/index.md) | `luonnos` | 14 | 6 | 43 % | – |
+| [Fast English (B1–C1) – Demokurssi](kurssit/fast-english-b1-c2/index.md) | `luonnos` | 14 | 6 | 43 % | – |
 
 ## Estot
 
 | Kohde | Tehtävä | Syy |
 | :--- | :--- | :--- |
 | Pää-TODO | HUB-044 | merkitty estetyksi |
-| Fast English (B1–C1) – Tehokurssi | FEC-008 | merkitty estetyksi |
+| Fast English (B1–C1) – Demokurssi | FEC-008 | merkitty estetyksi |
 
 ## Tarkistusjono
 
 | Kohde | Tehtävä | Päivitetty |
 | :--- | :--- | :--- |
 | Pää-TODO | HUB-038 – Tee ihmisen laadunvarmistus | 8.12.2026 |
-| Fast English (B1–C1) – Tehokurssi | FEC-004 – Tarkista poiminnat ihmisenä | – |
+| Fast English (B1–C1) – Demokurssi | FEC-004 – Tarkista poiminnat ihmisenä | – |
 
 ## Tietolähteet
 
 - `todo.md` – pää-TODO
-- `docs/kurssit/fast-english-b1-c2/todo.md` – Fast English (B1–C1) – Tehokurssi
+- `docs/kurssit/fast-english-b1-c2/todo.md` – Fast English (B1–C1) – Demokurssi
 
 ## Päivittäminen
 
