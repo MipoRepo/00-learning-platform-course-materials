@@ -1,13 +1,15 @@
 ---
-title: "Kielioppi – kertausharjoitukset ja vastausavain"
+title: "Kielioppi 21–22: Kertausharjoitukset ja vastausavain"
 status: luonnos
 ---
 
 # Kertausharjoitukset ja vastausavain
 
-Tee tehtävät ilman muistiinpanoja ja kirjoita vastaukset erilliselle paperille. Tarkista vastaukset vasta lopuksi ja merkitse aiheet, joissa tarvitset lisäharjoitusta. Tehtävät kattavat kaikki 20 lukua.
+## 21. Kertausharjoitukset
 
-## A. Valitse oikea aikamuoto
+Tee tehtävät ilman muistiinpanoja. Kirjoita vastaukset erilliselle paperille. Tarkista vastausavaimesta ja merkitse aiheet, joissa tarvitset lisäharjoitusta.
+
+### A. Valitse oikea aikamuoto
 
 | Nro | Tehtävä |
 | :---: | :--- |
@@ -17,7 +19,7 @@ Tee tehtävät ilman muistiinpanoja ja kirjoita vastaukset erilliselle paperille
 | 4 | They (have lived / lived) here since 2021. |
 | 5 | Look at the sky! It (will rain / is going to rain). |
 
-## B. Muodosta kysymys tai kielto
+### B. Muodosta kysymys tai kielto
 
 | Nro | Tehtävä |
 | :---: | :--- |
@@ -26,7 +28,7 @@ Tee tehtävät ilman muistiinpanoja ja kirjoita vastaukset erilliselle paperille
 | 8 | She is ready. (kysymys) |
 | 9 | You have completed the form. (kysymys) |
 
-## C. Artikkelit ja määrät
+### C. Artikkelit ja määrät
 
 | Nro | Tehtävä |
 | :---: | :--- |
@@ -36,17 +38,17 @@ Tee tehtävät ilman muistiinpanoja ja kirjoita vastaukset erilliselle paperille
 | 13 | We have ______ time, so let's start. |
 | 14 | ______ software is updated regularly. (yleistävä artikkeli?) |
 
-## D. Modaalit ja ehtolauseet
+### D. Modaalit ja ehtolauseet
 
 | Nro | Tehtävä |
 | :---: | :--- |
-| 15 | You ______ share your password. (kielto tai sääntö) |
+| 15 | You ______ share your password. (kielto/sääntö) |
 | 16 | You ______ see a doctor. (neuvo) |
 | 17 | If it ______ (rain), we'll stay home. |
 | 18 | If I ______ (be) you, I'd wait. |
 | 19 | You ______ come tomorrow; the meeting is optional. (ei ole pakko) |
 
-## E. Prepositiot ja verbimuodot
+### E. Prepositiot ja verbimuodot
 
 | Nro | Tehtävä |
 | :---: | :--- |
@@ -56,16 +58,16 @@ Tee tehtävät ilman muistiinpanoja ja kirjoita vastaukset erilliselle paperille
 | 23 | We decided ______ (leave) early. |
 | 24 | She enjoys ______ (read) technical articles. |
 
-## F. Passiivi ja sivulauseet
+### F. Passiivi ja sivulauseet
 
 | Nro | Tehtävä |
 | :---: | :--- |
 | 25 | Muuta passiiviksi: *The team released the update.* |
-| 26 | Yhdistä *because*-sanalla: *We stayed home. It was snowing.* |
+| 26 | Yhdistä *because*: *We stayed home. It was snowing.* |
 | 27 | Korjaa: *Could you tell me where is the office?* |
 | 28 | Valitse: *The colleague (who/which) helped me was very kind.* |
 
-## G. Käännä englanniksi
+### G. Käännä englanniksi
 
 | Nro | Tehtävä |
 | :---: | :--- |
@@ -75,7 +77,7 @@ Tee tehtävät ilman muistiinpanoja ja kirjoita vastaukset erilliselle paperille
 | 32 | Raportti lähetettiin eilen. |
 | 33 | Voisitko kertoa, milloin kokous alkaa? |
 
-## Vastausavain
+## 22. Vastausavain
 
 | Nro | Vastaus |
 | :---: | :--- |
@@ -88,11 +90,11 @@ Tee tehtävät ilman muistiinpanoja ja kirjoita vastaukset erilliselle paperille
 | 7 | They didn't see the message. |
 | 8 | Is she ready? |
 | 9 | Have you completed the form? |
-| 10 | some (tai ei artikkelia ennen yleistä ei-laskettavaa) |
+| 10 | some (tai no article ennen yleistä ei-laskettavaa) |
 | 11 | a |
 | 12 | many |
-| 13 | little tai a little (merkityksen mukaan) |
-| 14 | Ei artikkelia: *Software is updated regularly.* |
+| 13 | little / a little (merkityksen mukaan) |
+| 14 | No article: *Software is updated regularly.* |
 | 15 | mustn't |
 | 16 | should |
 | 17 | rains |
@@ -113,7 +115,7 @@ Tee tehtävät ilman muistiinpanoja ja kirjoita vastaukset erilliselle paperille
 | 32 | The report was sent yesterday. |
 | 33 | Could you tell me when the meeting starts? |
 
-## Osaamisen itsearviointi
+### Osaamisen itsearviointi
 
 | Taito | Osaan itsenäisesti | Tarvitsen kertausta |
 | :--- | :---: | :---: |
@@ -122,6 +124,6 @@ Tee tehtävät ilman muistiinpanoja ja kirjoita vastaukset erilliselle paperille
 | Erotan past simple / present perfect | ☐ | ☐ |
 | Käytän artikkeleita ja määränilmauksia | ☐ | ☐ |
 | Käytän prepositioita tavallisissa ilmauksissa | ☐ | ☐ |
-| Käytän modaaliverbejä ja ehtolauseita | ☐ | ☐ |
+| Käytän modaaliverbeja ja ehtolauseita | ☐ | ☐ |
 | Muodostan passiivilauseita | ☐ | ☐ |
 | Yhdistän lauseita sivulauseilla ja sidesanoilla | ☐ | ☐ |

@@ -165,3 +165,62 @@
     box-shadow: none;
   }
 }
+
+/* Taulukot käyttävät Material-teeman värejä. Otsikkorivi saa
+   päävärin, raidat vaalean teemasävyn ja reunat siniseen taittuvan
+   korostusvärin. Värit tulevat teeman muuttujista, joten ne mukautuvat
+   sekä vaaleaan että tummaan tilaan. */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border: 1px solid color-mix(in srgb, var(--md-primary-fg-color) 30%, var(--md-default-bg-color));
+  border-radius: 0.5rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--md-primary-fg-color) 18%, transparent);
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  border: none;
+  border-bottom: 2px solid var(--md-accent-fg-color);
+  font-weight: 600;
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  border-top: 1px solid color-mix(in srgb, var(--md-primary-fg-color) 18%, var(--md-default-bg-color));
+}
+
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background-color: var(--md-default-bg-color);
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 6%, var(--md-default-bg-color));
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--md-default-bg-color);
+  background-color: color-mix(in srgb, var(--md-accent-fg-color) 14%, var(--md-default-bg-color));
+}
+
+/* Ensimmäinen sarake erottuu kevyesti ja saa korostusvärin reunan
+   rivin ollessa aktiivinen. */
+.md-typeset table:not([class]) td:first-child {
+  border-left: 3px solid transparent;
+}
+
+.md-typeset table:not([class]) tbody tr:hover td:first-child {
+  border-left-color: var(--md-accent-fg-color);
+}
+
+@media print {
+  .md-typeset table:not([class]) th {
+    background-color: var(--md-primary-fg-color) !important;
+    color: var(--md-primary-bg-color) !important;
+    print-color-adjust: exact;
+  }
+
+  .md-typeset table:not([class]) tbody tr:nth-child(even) {
+    background-color: transparent;
+  }
+}
