@@ -101,3 +101,6 @@ Lähetä muistio kuvitteelliselle kollegalle englanniksi. Tarkista ennen lähett
 Kuuntelussa ennakoi, kuuntele kokonaisuus ja tarkenna vasta toisella kerralla. Lukemisessa erota pääajatus, yksityiskohdat ja näkökulma. Kirjoittamisessa laita pyyntö näkyviin aikaisin ja käytä sidossanoja, jotka näyttävät ajatuksen kulun.
 
 Seuraavassa oppitunnissa sovellamme näitä taitoja työelämään: esittäydymme, kuvaamme oman työn, kerromme viivästyksestä ja teemme B1-tason osaamisnäytön.
+
+!!! tip "Kielioppikirja"
+    Kertaa sivulauseet, relatiivilauseet, epäsuorat kysymykset ja tekstin sidosteisuus [kielioppikirjan luvuista 18–19](../kielioppi/index.md). Kirjassa on säännöt, esimerkit, tavalliset virheet ja harjoitukset vastausavaimineen.

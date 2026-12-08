@@ -104,3 +104,6 @@ Pidä seuraavaksi 60 sekunnin tilannepäivitys rakenteella `completed`, `doing`,
 Työelämän viestintä on rakenteiden hallintaa. Esittely kertoo roolin, tiimin ja merkityksen. Viivästysviesti kertoo syyn, vaikutuksen ja uuden suunnitelman. Bugikuvaus etenee oireesta seuraavaan askeleeseen. B1-näytössä yhdistyvät kuuntelu, lukeminen, kirjoittaminen ja puhuminen.
 
 Seuraavassa moduulissa siirrymme B2-tasolle. Kertaamme ensin edistyneen kieliopin ja sanaston, jotta pystyt käsittelemään pidempiä tekstejä ja vaativampia keskusteluja.
+
+!!! tip "Kielioppikirja"
+    Kertaa passiivi, sivulauseet ja tavallisimmat B1-virheet [kielioppikirjan luvuista 17–20](../kielioppi/index.md). Kirjassa on säännöt, esimerkit, tavalliset virheet ja harjoitukset vastausavaimineen.

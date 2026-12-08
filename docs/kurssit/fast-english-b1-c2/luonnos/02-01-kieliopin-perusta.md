@@ -124,3 +124,6 @@ Kirjoita sen jälkeen sama päivitys sähköpostiksi. Tiivistä puhe noin 80 san
 Aikamuoto valitaan sen mukaan, mitä haluat sanoa ajasta ja tilanteesta. Perfect yhdistää menneen nykyhetkeen, continuous korostaa jatkuvuutta ja future-muodot erottavat päätöksen suunnitelmasta. Rakenna lause subjektista, verbistä ja objektista, ja liitä kappaleet sidossanoilla. Artikkelit ja prepositiot opitaan kokonaisina ilmauksina.
 
 Muista kolme asiaa: valitse aikamuoto merkityksen mukaan, kirjoita prepositio ja artikkeli aina sanan yhteyteen ja lue oma teksti ääneen ennen palautusta. Seuraavassa oppitunnissa siirrymme modaalisuuteen, ehdollisiin rakenteisiin ja arjen keskustelutilanteisiin.
+
+!!! tip "Kielioppikirja"
+    Kertaa tämän oppitunnin aikamuodot, lauserakenteet, artikkelit ja prepositiot [kielioppikirjan luvuista 1–14](../kielioppi/index.md). Kirjassa on säännöt, esimerkit, tavalliset virheet ja harjoitukset vastausavaimineen.
