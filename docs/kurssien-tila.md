@@ -9,16 +9,16 @@ Tämä sivu kokoaa pää-TODO:n ja kurssien TODOt. Sivu generoidaan `todo.md`- j
 
 | Kohde | Arvo |
 | :--- | ---: |
-| Tehtäviä yhteensä | 79 |
+| Tehtäviä yhteensä | 80 |
 | Valmiit | 58 |
 | Työn alla | 0 |
 | Tarkistuksessa | 2 |
 | Estetty | 2 |
-| Aloittamatta | 17 |
-| Valmiusaste | 73 % |
-| MVP-valmius | 81 % (58/72) |
+| Aloittamatta | 18 |
+| Valmiusaste | 72 % |
+| MVP-valmius | 79 % (58/73) |
 
-Pää-TODO: `todo.md` (versio 1.17, päiväys 8.12.2026). Projektin tila: Toteutus käynnissä – pilottikurssin 16 oppituntia luonnosteltu.
+Pää-TODO: `todo.md` (versio 1.18, päiväys 8.12.2026). Projektin tila: Toteutus käynnissä – pilottikurssin 16 oppituntia luonnosteltu.
 
 ## Pää-TODO:n vaiheet
 
@@ -41,7 +41,7 @@ Pää-TODO: `todo.md` (versio 1.17, päiväys 8.12.2026). Projektin tila: Toteut
 
 | Kurssi | Tila | Tehtäviä | Valmiit | Valmius | Seuraava tehtävä |
 | :--- | :--- | ---: | ---: | ---: | :--- |
-| [Fast English (B1–C1) – Demokurssi](kurssit/fast-english-b1-c2/index.md) | `luonnos` | 14 | 6 | 43 % | – |
+| [Fast English (B1–C1) – Demokurssi](kurssit/fast-english-b1-c2/index.md) | `luonnos` | 15 | 6 | 40 % | – |
 
 ## Estot
 
