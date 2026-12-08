@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.17  
+**Versio:** 1.18  
 **Päiväys:** 8.12.2026  
 **Tila:** Toteutus käynnissä – pilottikurssin 16 oppituntia luonnosteltu  
 **Omistaja:** Mikko  
@@ -245,7 +245,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-038** tarkistaa poiminnan ihmisenä; HUB-043 on valmis ja 16 suomenkielistä oppituntia odottavat tarkistusta. HUB-044 on estetty, kunnes englanninkieliset käännökset aloitetaan erillisenä vaiheena. HUB-055 ja HUB-056 odottavat hyväksyttyä pilottisisältöä. Kaikki muut avoimet tehtävät ovat näiden jälkeen tai v1.1-backlogissa.
+Seuraavaksi: **HUB-046** ottaa tarkistusprosessin käyttöön ja **HUB-038** tarkistaa poiminnan ihmisenä; HUB-043 on valmis ja 16 suomenkielistä oppituntia odottavat tarkistusta. HUB-044 on estetty, kunnes englanninkieliset käännökset aloitetaan erillisenä vaiheena. HUB-055 ja HUB-056 odottavat hyväksyttyä pilottisisältöä. Kurssin sisällön uudelleenjärjestely on kurssin tehtävä FEC-015 ja tehdään vasta MVP v1:n jälkeen. Kaikki muut avoimet tehtävät ovat näiden jälkeen tai v1.1-backlogissa.
 
 ---
 

@@ -32,11 +32,14 @@ Tämä on **kurssikohtainen TODO**. Projektin yleiset tehtävät ovat [pää-TOD
 | FEC-012 | JSON | Validoi JSON | FEC-011 | todo | `validate_course.py` on vihreä: tunnisteet, rakenne, lohkot ja lähteet. |
 | FEC-013 | Vienti | Vie kurssi app-repoon | FEC-012 | todo | `export_course.py` tuottaa branchin ja PR:n sekä `vienti/export.json`-raportin. |
 | FEC-014 | Julkaisu | Varmista julkaisu appissa | FEC-013 | todo | App-repon CI on vihreä, deploy onnistuu ja kurssi näkyy appissa. |
+| FEC-015 | Jälkityö | Järjestä demokurssin sisältö uudelleen | FEC-014 | todo | Moduuli- ja oppituntijärjestys, otsikointi ja linkitys tarkistettu; muutos kirjattu `paatokset.md`-sivulle. |
 
 ## Seuraava tehtävä
 
 !!! tip "Aloita tästä"
     **FEC-004** – Tarkista `SRC-0001`-poiminta ihmisenä. Sen jälkeen **FEC-009** voi alkaa, kunhan myös oppituntien kieli ja pedagogiikka on tarkistettu.
+
+Demokurssin sisältö pidetään toistaiseksi nykyisessä muodossaan (FEC-D11). Tehtävä **FEC-015** järjestää sisällön uudelleen vasta, kun MVP v1 on viety app-repoon.
 
 ## Estot
 

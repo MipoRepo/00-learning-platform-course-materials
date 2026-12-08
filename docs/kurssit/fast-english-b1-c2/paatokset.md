@@ -23,6 +23,8 @@ Tämä sivu kirjaa kurssikohtaiset päätökset. Projektin laajat linjaukset ova
 | FEC-D08 | Interaktiiviset lohkot (`exercise`, `quiz`) vasta v1.1:ssä | MVP:n skeema pidetään pienenä: `heading`, `paragraph`, `table`, `callout` | 6.12.2026 |
 | FEC-D09 | AI-työkaluna Claude Code / Anthropic no-training-takuulla | Tietoturva ja toistettavuus; malli ja datankäyttö lukitaan ennen HUB-031:tä | 6.12.2026 |
 | FEC-D10 | Malli C (itsepalvelu) vasta MVP:n julkaisun ja kolmen kurssin jälkeen | Vaatii tilit, tallennuksen, moderoinnin ja ajonaikaisen palvelun | 6.12.2026 |
+| FEC-D11 | Demokurssin sisältö säilyy nykyisessä muodossaan ja merkitään uudelleenjärjesteltäväksi | Demo tarvitaan nyt; sisällön rakenne, otsikointi ja järjestys tarkistetaan MVP v1:n jälkeen | 8.12.2026 |
+| FEC-D12 | Toteutunut kurssirakenne on 5 moduulia ja 16 oppituntia, kieli fi | Tarkentaa FEC-D02:n ja FEC-D03:n lukuja; en-käännös on erillinen myöhempi vaihe | 8.12.2026 |
 
 ## Kysymysten tila
 
@@ -35,6 +37,7 @@ Tämä sivu kirjaa kurssikohtaiset päätökset. Projektin laajat linjaukset ova
 | FEC-Q05 | Mikä AI-malli ja datankäyttöpolitiikka hyväksytään? | FEC-D09 | ratkaistu |
 | FEC-Q06 | Milloin globaali aineistopankki rakennetaan? | FEC-D07 | ratkaistu |
 | FEC-Q07 | Milloin loppukäyttäjän itsepalvelu aloitetaan? | FEC-D10 | ratkaistu |
+| FEC-Q08 | Milloin demokurssin sisältö järjestetään uudelleen? | FEC-D11 | ratkaistu |
 
 ## Päätösten kirjaaminen
 
