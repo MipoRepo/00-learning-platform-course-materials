@@ -1,0 +1,103 @@
+---
+id: 04-05-johtotason-viestinta-dokumentaatio-ja-naytto
+title: Johtotason viestintä, dokumentaatio ja C1-näyttö
+module: 04-c1-saavuttaminen
+language: fi
+status: luonnos
+sources: [SRC-0001#moduuli-39, SRC-0001#moduuli-40, SRC-0001#moduuli-41]
+estimated_minutes: 60
+---
+
+## Tavoite
+
+Tämän oppitunnin jälkeen osaat esittää strategian johtotasolle, vastata kriittisiin kysymyksiin ja selittää epävarmuudet vakuuttavasti ja rehellisesti. Osaat kirjoittaa teknisen päätösdokumentin ja incident-raportin, jossa faktat, vaikutukset, juurisyy ja jatkotoimet erottuvat selvästi. Lopuksi yhdistät nämä taidot C1-tason integroituun näyttöön. (SRC-0001#moduuli-39)
+
+Johtotason viestinnässä ei riitä, että tietää paljon. Pitää pystyä tiivistämään olennainen, myöntämään epävarmuus ja antamaan päätöksentekijälle selkeä valinta. Tekninen dokumentaatio on sama taito kirjallisessa muodossa.
+
+## Johtotason viestintä
+
+Johtoryhmä kysyy kolmea asiaa: mitä ehdotat, mitä se maksaa ja mitä tapahtuu, jos päätöstä ei tehdä. Vastaa näihin ensimmäisen minuutin aikana. Tekninen tausta tulee vasta sen jälkeen, ja vain siltä osin kuin se tukee päätöstä.
+
+| Kysymys | Hyvä vastaus | Vältä |
+| :--- | :--- | :--- |
+| Mitä ehdotat? | I recommend a phased migration starting in Q2. | Pitkää taustaa teknologiasta |
+| Mitä se maksaa? | Two additional engineers for one quarter. | Epämääräistä `some investment` |
+| Miksi nyt? | The current platform limits the peak-season launch. | `It would be nice to modernise` |
+| Mitä jos emme tee mitään? | Release risk stays high through the peak season. | `Nothing happens` |
+| Mikä on epävarmaa? | Vendor pricing is still under negotiation. | Tekaistua varmuutta |
+| Mitä päätöstä tarvitaan? | Approval for two temporary hires by 15 May. | Avointa keskustelua ilman pyyntöä |
+
+Epävarmuuden esittäminen on osa uskottavuutta. Käytä varmuustasoa kuvaavia ilmauksia: `We are confident that…`, `The evidence suggests…`, `We cannot yet rule out…` ja `We will know by…`. Näin kuulija tietää, mihin hän voi luottaa ja milloin tieto päivittyy.
+
+| Varmuustaso | Ilmaus | Käyttö |
+| :--- | :--- | :--- |
+| Korkea | We are confident that | Testattu ja mitattu |
+| Keskitaso | The evidence suggests | Useita havaintoja, ei täyttä varmuutta |
+| Matala | It is possible that | Varhainen arvio |
+| Tuntematon | We cannot yet rule out | Riski, jota ei ole suljettu |
+| Aikataulu | We will know by Friday | Sitoo seuraavan päivityksen |
+
+Kriittiseen kysymykseen vastataan kolmessa osassa: mitä tiedetään, mitä ei tiedetä ja miten asia selvitetään. `We don’t know the final cost yet. We have two vendor quotes and expect the third by Friday. I will bring the comparison to the next meeting` on rehellinen ja etenee. Pelkkä `I don’t know` pysäyttää keskustelun.
+
+## Tekninen dokumentaatio
+
+Päätösdokumentti tallentaa, miksi jokin valinta tehtiin. Ilman sitä sama keskustelu käydään uudelleen puolen vuoden päästä. Hyvä päätösdokumentti on lyhyt, mutta siinä on konteksti, vaihtoehdot, päätös, perustelut ja seuraukset.
+
+| Osa | Sisältö | Kysymys, johon vastaa |
+| :--- | :--- | :--- |
+| Konteksti | Tilanne ja rajoitteet | Miksi päätös tarvitaan? |
+| Vaihtoehdot | Realistiset vaihtoehdot | Mitä harkittiin? |
+| Päätös | Valittu ratkaisu | Mitä päätettiin? |
+| Perustelut | Kriteerit ja näyttö | Miksi juuri tämä? |
+| Seuraukset | Kustannus, riski ja jatko | Mitä tästä seuraa? |
+| Avoimet asiat | Epävarmuudet | Mitä ei vielä tiedetä? |
+
+Incident-raportti eroaa päätösdokumentista. Se ei arvioi vaihtoehtoja vaan selvittää tapahtuman. Järjestys on vaikutus, aikajana, juurisyy, korjaus ja ennaltaehkäisy. Syyllisen etsiminen ei kuulu raporttiin. Tavoite on estää toistuminen.
+
+| Osa | Sisältö | Esimerkki |
+| :--- | :--- | :--- |
+| Vaikutus | Ketkä kärsivät ja miten | Checkout was unavailable for 18 minutes. |
+| Aikajana | Mitä tapahtui ja milloin | 10:02 alert, 10:20 rollback complete. |
+| Juurisyy | Mikä aiheutti | An expired certificate blocked the payment callback. |
+| Korjaus | Mitä tehtiin heti | Certificate renewed and service restored. |
+| Ennaltaehkäisy | Mitä muutetaan | Certificate expiry monitoring and a rotation runbook. |
+| Jäännösriski | Mikä riski jää | Manual rotation still depends on one team. |
+
+Dokumentaation lukija ei ole sinä. Kirjoita lukijalle, joka tulee mukaan myöhemmin eikä tunne kontekstia. Määrittele lyhenteet ensimmäisellä käyttökerralla. Kerro, mitä oletuksia dokumentti tekee. Linkitä lähteet ja aiemmat päätökset.
+
+!!! warning "Yleinen virhe"
+    Älä kirjoita incident-raporttia passiivissa, jos se häivyttää vastuun. `Mistakes were made` ei kerro, mitä opittiin. `The deployment process allowed an expired certificate to reach production` kertoo prosessin puutteen, ei henkilöä.
+
+## C1-integroitu näyttö
+
+C1-näyttö yhdistää viisi osaa: vaativa keskustelu, esitys ja kysymykset, lähdesynteesi, johdon yhteenveto ja tekninen dokumentti. Näyttö arvioidaan itsenäisen, joustavan ja täsmällisen kielenkäytön perusteella. Virheet eivät ole este, jos viesti on selkeä ja tilanteeseen sopiva.
+
+| Osio | Tehtävä | Arviointikohde |
+| :--- | :--- | :--- |
+| Keskustelu | Vaativa aihe ja vastaväitteet | Sujuvuus, reagointi ja sävy |
+| Esitys | Strategia ja kriittiset kysymykset | Rakenne, varmuus ja rehellisyys |
+| Lähdesynteesi | Usean lähteen yhdistäminen | Vertailu, ristiriidat ja johtopäätös |
+| Johdon yhteenveto | Päätöksen tiivistäminen | Olennaisuus ja vaikutus |
+| Tekninen dokumentti | Päätös tai incident | Täsmällisyys, rakenne ja seuraukset |
+
+Näytön jälkeen tee itsearviointi kolmesta näkökulmasta. Ensimmäinen on rakenne: oliko viestillä selkeä alku, keskikohta ja loppu. Toinen on tarkkuus: oliko väitteillä näyttöä ja oliko epävarmuus merkitty. Kolmas on sävy: sopiko rekisteri kuulijalle.
+
+## Harjoitus
+
+Kirjoita 300–400 sanan päätösdokumentti kuvitteellisesta teknisestä valinnasta. Käytä rakennetta konteksti, vaihtoehdot, päätös, perustelut, seuraukset ja avoimet asiat. Merkitse vähintään kaksi oletusta ja yksi jäännösriski.
+
+Kirjoita sen jälkeen 250 sanan incident-raportti. Valitse tapahtuma, jossa palvelu oli hetken poissa käytöstä. Erottele vaikutus, aikajana, juurisyy, korjaus, ennaltaehkäisy ja jäännösriski. Älä nimeä syyllistä.
+
+Valmistele lopuksi 5 minuutin esitys johtoryhmälle. Tiivistä päätösdokumentti kolmeen diaan: mitä ehdotat, mitä se maksaa ja mitä päätöstä tarvitaan. Harjoittele vastaamaan kysymykseen, johon sinulla ei ole varmaa vastausta.
+
+## Työelämän sovellus
+
+Pidä 5 minuutin strategiaesitys ja vastaa kolmeen kriittiseen kysymykseen. Kysymykset voivat olla `What is the confidence level?`, `What is the contingency plan?` ja `What is the exposure if we delay?`. Vastaa rakenteella tieto, epävarmuus ja selvityssuunnitelma.
+
+Kirjoita esityksen jälkeen 150 sanan johdon yhteenveto. Aloita suosituksella, kerro kustannus ja riski sekä päätös, jota pyydät. Tämä on C1-näytön ydin: monimutkainen asia tiivistettynä niin, että päätöksentekijä voi toimia. (SRC-0001#moduuli-41)
+
+## Yhteenveto
+
+Johtotason viestintä vastaa kysymyksiin mitä, mitä maksaa ja mitä tapahtuu, jos päätöstä ei tehdä. Epävarmuus ilmaistaan varmuustasona ja selvityssuunnitelmana. Päätösdokumentti tallentaa kontekstin, vaihtoehdot, päätöksen ja seuraukset. Incident-raportti erottaa vaikutuksen, juurisyyn ja ennaltaehkäisyn. C1-näyttö yhdistää keskustelun, esityksen, synteesin, yhteenvedon ja dokumentin.
+
+Seuraavassa ja viimeisessä oppitunnissa keskitymme ääntämiseen ja puheharjoituksiin, jotka viimeistelevät suullisen esityksen.

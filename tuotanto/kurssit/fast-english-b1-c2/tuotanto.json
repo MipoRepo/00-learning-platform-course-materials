@@ -1,74 +1,59 @@
 {
   "course_id": "fast-english-b1-c2",
-  "title": "Fast English (B1 → C2) – Tehokurssi",
+  "title": "Fast English (B1–C1) – Tehokurssi",
   "status": "luonnos",
   "language": "fi",
-  "languages": ["fi", "en"],
+  "languages": ["fi"],
   "default_language": "fi",
-  "level": "B1-C2",
-  "version": "0.1.0",
+  "level": "B1-C1",
+  "version": "0.2.0",
   "schema_version": "0.1.0",
   "owner": "Mikko Pohjola",
   "created": "2026-12-05",
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "approved_by": null,
   "approved_commit": null,
   "source_registry": "lahteet/lahderekisteri.json",
   "titles": {
-    "fi": "Fast English (B1 → C2) – Tehokurssi",
-    "en": "Fast English (B1 → C2) – Intensive Course"
+    "fi": "Fast English (B1–C1) – Tehokurssi"
   },
   "descriptions": {
-    "fi": "Kattava ja tiivis englannin kielen teho-ohjelma keskitasolta (B1) natiivimaiselle C2-tasolle.",
-    "en": "A comprehensive, high-impact English program designed to take you from intermediate (B1) to near-native (C2) fluency."
+    "fi": "Laaja englannin teho-ohjelma, joka vie keskitasolta (B1) itsenäiseen C1-tasoon. Painopiste on arjen viestinnässä, ohjelmistotyön englannissa ja vaativassa asiantuntijaviestinnässä."
   },
   "modules": [
     {
-      "module_id": "01-perusrakenteet",
+      "module_id": "01-perusteet",
       "order": 1,
       "titles": {
-        "fi": "Lauseen perusrakenteet ja sanajärjestys",
-        "en": "Core Sentence Structures & Word Order"
+        "fi": "Kurssin periaatteet ja eteneminen"
       }
     },
     {
-      "module_id": "02-aikamuodot",
+      "module_id": "02-b1-vahvistaminen",
       "order": 2,
       "titles": {
-        "fi": "Aikamuodot, aspekti ja epäsuora esitys",
-        "en": "Tenses, Aspect & Reported Speech"
+        "fi": "B1-tason kertaus ja vahvistaminen"
       }
     },
     {
-      "module_id": "03-sanasto",
+      "module_id": "03-b2-rakentaminen",
       "order": 3,
       "titles": {
-        "fi": "Sanasto, kollokaatiot ja idiomit",
-        "en": "Vocabulary, Collocations & Idioms"
+        "fi": "B2-tason rakentaminen"
       }
     },
     {
-      "module_id": "04-rekisterit",
+      "module_id": "04-c1-saavuttaminen",
       "order": 4,
       "titles": {
-        "fi": "Muodollinen ja epämuodollinen rekisteri",
-        "en": "Formal & Informal Register"
+        "fi": "C1-tason saavuttaminen"
       }
     },
     {
-      "module_id": "05-puhe",
+      "module_id": "05-aantaminen-ja-puhe",
       "order": 5,
       "titles": {
-        "fi": "Puhuminen, ääntäminen ja sujuvuus",
-        "en": "Speaking, Pronunciation & Fluency"
-      }
-    },
-    {
-      "module_id": "06-koe",
-      "order": 6,
-      "titles": {
-        "fi": "C1–C2-taitotaso ja koeharjoittelu",
-        "en": "C1–C2 Proficiency & Exam Practice"
+        "fi": "Ääntäminen ja puheharjoitukset"
       }
     }
   ],
@@ -85,5 +70,5 @@
     "repo": "MipoRepo/learning-platform-app",
     "content_path": "content-modules/fast-english-b1-c2"
   },
-  "notes": "MVP:n pilottikurssi. Vain hyväksytty sisältö viedään app-repoon."
+  "notes": "MVP:n pilottikurssi. Kurssi laajentaa lahteen 41 moduulia viideksi osaksi ja 16 syvemmaksi oppitunniksi. Vain hyvaksytty sisalto viedaan app-repoon."
 }

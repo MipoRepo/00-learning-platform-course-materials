@@ -1,9 +1,9 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.16  
-**Päiväys:** 6.12.2026  
-**Tila:** Toteutus käynnissä – runko, sivusto ja lähdeputki valmiina  
+**Versio:** 1.17  
+**Päiväys:** 8.12.2026  
+**Tila:** Toteutus käynnissä – pilottikurssin 16 oppituntia luonnosteltu  
 **Omistaja:** Mikko  
 **Päämäärä:** yksi kurssi alusta loppuun ja vienti app-repoon
 
@@ -149,18 +149,18 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-034 | Toteuta poimintaraportti | P1 | HUB-031 | done | 6.12.2026 | Sivut, tyhjät, virheet ja epävarmat kohdat. |
 | HUB-035 | Toteuta `koosta_sivut.py` | P1 | HUB-018, HUB-023 | done | 6.12.2026 | Katalogi ja julkinen lähdeluettelo generoituvat. |
 | HUB-036 | Kirjoita testit ja fixturet | P1 | HUB-031 | done | 6.12.2026 | PDF, DOCX, TXT ja web-testi; ei verkkoa CI:ssä. |
-| HUB-037 | Aja pilottilähteet | P0 | HUB-031, HUB-036 | todo | 5.12.2026 | Kaikki pilottilähteet rekisterissä ja purettu. |
-| HUB-038 | Tee ihmisen laadunvarmistus | P0 | HUB-037 | todo | 5.12.2026 | Epävarmat poiminnat merkitty ja tarkistettu. |
+| HUB-037 | Aja pilottilähteet | P0 | HUB-031, HUB-036 | done | 8.12.2026 | Kaikki pilottilähteet rekisterissä ja purettu. |
+| HUB-038 | Tee ihmisen laadunvarmistus | P0 | HUB-037 | review | 8.12.2026 | Epävarmat poiminnat merkitty ja tarkistettu. |
 
 ### Vaihe 3 – Sisältö ja hyväksyntä
 
 | ID | Tehtävä | Prio | Riippuu | Tila | Päivitetty | Valmis kun |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| HUB-040 | Laadi kurssin suunnitelma | P0 | HUB-037 | todo | 5.12.2026 | Tavoitteet, moduulit, oppitunnit ja arviointi. |
+| HUB-040 | Laadi kurssin suunnitelma | P0 | HUB-037 | done | 8.12.2026 | Tavoitteet, moduulit, oppitunnit ja arviointi. |
 | HUB-041 | Kirjoita promptit 00–06 | P1 | HUB-006 | done | 6.12.2026 | Jokainen prompti versioitu ja testattu. |
-| HUB-042 | Kirjoita ensimmäinen oppitunti | P0 | HUB-040, HUB-041 | todo | 5.12.2026 | Markdown, front matter ja lähdeviitteet. |
-| HUB-043 | Kirjoita kaikki oppitunnit | P0 | HUB-042 | todo | 5.12.2026 | Kurssin kaikki oppitunnit luonnoksina. |
-| HUB-044 | Käännä fi/en | P1 | HUB-043 | todo | 5.12.2026 | Sama rakenne ja terminologia. |
+| HUB-042 | Kirjoita ensimmäinen oppitunti | P0 | HUB-040, HUB-041 | done | 8.12.2026 | Markdown, front matter ja lähdeviitteet. |
+| HUB-043 | Kirjoita kaikki oppitunnit | P0 | HUB-042 | done | 8.12.2026 | Kurssin kaikki oppitunnit luonnoksina. |
+| HUB-044 | Käännä fi/en | P1 | HUB-043 | blocked | 8.12.2026 | Sama rakenne ja terminologia. |
 | HUB-045 | Toteuta `koosta_todo.py` | P1 | HUB-020 | done | 6.12.2026 | Dashboard generoituu ja CI tarkistaa. |
 | HUB-046 | Toteuta tarkistusprosessi | P0 | HUB-042 | todo | 5.12.2026 | `luonnos → tarkistettu` kirjautuu. |
 | HUB-047 | Toteuta hyväksynnän valvonta | P0 | HUB-024 | done | 7.12.2026 | CODEOWNERS, ihmisen commit ja `approved_commit`. |
@@ -245,7 +245,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-037** pilottilähteet etenevät heti, kun lähdetiedostot on toimitettu; HUB-038, HUB-040 ja HUB-042 seuraavat lähteiden jälkeen. HUB-055 ja HUB-056 odottavat hyväksyttyä pilottisisältöä. Kaikki muut avoimet tehtävät ovat näiden jälkeen tai v1.1-backlogissa.
+Seuraavaksi: **HUB-038** tarkistaa poiminnan ihmisenä; HUB-043 on valmis ja 16 suomenkielistä oppituntia odottavat tarkistusta. HUB-044 on estetty, kunnes englanninkieliset käännökset aloitetaan erillisenä vaiheena. HUB-055 ja HUB-056 odottavat hyväksyttyä pilottisisältöä. Kaikki muut avoimet tehtävät ovat näiden jälkeen tai v1.1-backlogissa.
 
 ---
 
@@ -293,3 +293,4 @@ Seuraavaksi: **HUB-037** pilottilähteet etenevät heti, kun lähdetiedostot on 
 | 1.14 | 7.12.2026 | Round-trip-testi toteutettu: app-JSON muunnetaan hubin Markdowniksi, rakennetaan uudelleen ja verrataan semanttisesti kieli kerrallaan. `tip`-callout sallittu validaattorissa ja builderissa. CI:ssä uusi `roundtrip`-job, joka checkouttaa app-repon. 193 testiä vihreänä. HUB-054 valmis. |
 | 1.15 | 7.12.2026 | Hyväksynnän valvonta toteutettu: `CODEOWNERS` suojaa hyväksyntätiedostot, validaattori tarkistaa `approved_by`- ja `approved_commit`-kentät, hyväksyntäsivun yhteneväisyyden sekä git-historiasta commitin olemassaolon, esivanhemmuuden, muuttuneet tiedostot ja ihmisen tekijyyden. CI tarkistaa historian `--approval-history`-lipulla. 8 uutta testiä, yhteensä 201 vihreänä. HUB-047 valmis. |
 | 1.16 | 7.12.2026 | Branch protection otettu käyttöön `main`-branchilla: pakollinen pull request ja code owner -review, neljä pakollista CI-tarkistusta, ajan tasalla oleva haarautuma, ei force pushia eikä branchin poistoa. CODEOWNERS-tiedosto validoituu ilman virheitä. HUB-066 valmis. |
+| 1.17 | 8.12.2026 | Pilottikurssi kirjoitettu suomeksi: `SRC-0001` purettu ja rekisteröity, suunnitelma laajennettu viideksi moduuliksi ja 16 oppitunniksi, kaikki oppitunnit kirjoitettu `luonnos/`-kansioon. Kurssi on toistaiseksi suomenkielinen; englanninkieliset käännökset siirretty erilliseen vaiheeseen. HUB-037, HUB-040, HUB-042 ja HUB-043 valmiina; HUB-038 ja HUB-044 odottavat. |

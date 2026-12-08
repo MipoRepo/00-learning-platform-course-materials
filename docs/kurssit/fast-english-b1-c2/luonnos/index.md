@@ -8,26 +8,28 @@ status: luonnos
 !!! warning "Luonnos"
     Tämä on Markdown-esikatselu ennen JSON-konversiota. Sisältöä ei ole tarkistettu eikä hyväksytty.
 
-Luonnokset kirjoitetaan tähän kansioon yksi tiedosto per oppitunti. Tiedostonimi on sama kuin app-repon oppituntitunnus, esimerkiksi `01-01-sanajarjestys.md`. Suomenkielinen perusversio on tässä kansiossa ja englanninkielinen käännös alikansiossa `en/` samalla tiedostonimellä.
+Luonnokset kirjoitetaan tähän kansioon yksi tiedosto per oppitunti. Tiedostonimi on sama kuin oppituntitunnus, esimerkiksi `02-01-kieliopin-perusta.md`. Kurssi on toistaiseksi suomenkielinen: opetuskieli on suomi ja englanti on oppiaine sekä esimerkkikieli. Englanninkieliset käännökset lisätään myöhemmin erillisenä vaiheena.
 
 ## Oppitunnit
 
 | Oppitunti | Tiedosto | Tila |
 | :--- | :--- | :--- |
-| 1.1 Sanajärjestys (SVOMPT) | `01-01-sanajarjestys.md` | ei aloitettu |
-| 1.2 Kysymyslauseet | `01-02-kysymyslauseet.md` | ei aloitettu |
-| 2.1 Preesens ja progressiivi | `02-01-preesens.md` | ei aloitettu |
-| 2.2 Menneet aikamuodot | `02-02-menneet.md` | ei aloitettu |
-| 2.3 Epäsuora esitys | `02-03-epasuora.md` | ei aloitettu |
-| 3.1 Kollokaatiot | `03-01-kollokaatiot.md` | ei aloitettu |
-| 3.2 Idiomit | `03-02-idiomit.md` | ei aloitettu |
-| 3.3 Sananmuodostus | `03-03-sananmuodostus.md` | ei aloitettu |
-| 4.1 Muodollinen rekisteri | `04-01-muodollinen.md` | ei aloitettu |
-| 4.2 Epämuodollinen rekisteri | `04-02-epamuodollinen.md` | ei aloitettu |
-| 5.1 Ääntäminen ja rytmi | `05-01-aantaminen.md` | ei aloitettu |
-| 5.2 Sujuva puhe | `05-02-sujuvuus.md` | ei aloitettu |
-| 6.1 C1–C2-taitotaso | `06-01-taitotaso.md` | ei aloitettu |
-| 6.2 Koeharjoittelu | `06-02-koe.md` | ei aloitettu |
+| 1.1 Miten kurssi etenee ja miten opit tehokkaasti | `01-01-opiskelumenetelma.md` | luonnos |
+| 2.1 B1:n kielioppi – aikamuodot, lauserakenne ja artikkelit | `02-01-kieliopin-perusta.md` | luonnos |
+| 2.2 Modaalisuus, arjen asiointi ja keskustelun ylläpito | `02-02-modaalisuus-arki-ja-keskustelu.md` | luonnos |
+| 2.3 Kuuntelu, lukeminen ja ymmärrettävä kirjoittaminen | `02-03-kuuntelu-lukeminen-kirjoittaminen.md` | luonnos |
+| 2.4 Työelämäviestintä, ohjelmistosanasto ja B1-näyttö | `02-04-tyoelama-ohjelmisto-ja-naytto.md` | luonnos |
+| 3.1 Edistynyt kielioppi ja sanasto – tarkkuutta B2-tasolle | `03-01-edistynyt-kielioppi-ja-sanasto.md` | luonnos |
+| 3.2 Yhteiskunta, vaativa kuuntelu ja lähteiden arviointi | `03-02-yhteiskunta-kuuntelu-ja-lahteet.md` | luonnos |
+| 3.3 Ammatillinen kirjoittaminen, argumentointi ja kokoukset | `03-03-kirjoittaminen-argumentointi-ja-kokoukset.md` | luonnos |
+| 3.4 Palaute, projektin tila ja ketterät prosessit | `03-04-palaute-projektit-ja-prosessit.md` | luonnos |
+| 3.5 Tekninen keskustelu, tuote, asiakas ja B2-näyttö | `03-05-tekninen-tuote-asiakas-ja-naytto.md` | luonnos |
+| 4.1 Täsmällinen kieli ja edistynyt kielioppi | `04-01-tasmallinen-kieli-ja-kielioppi.md` | luonnos |
+| 4.2 Vaativa kuuntelu, lähdesynteesi ja vakuuttava argumentointi | `04-02-vaativa-kuuntelu-lahteet-ja-argumentointi.md` | luonnos |
+| 4.3 C1-kirjoittaminen, muutosviestintä ja neuvottelu | `04-03-kirjoittaminen-johtaminen-ja-neuvottelu.md` | luonnos |
+| 4.4 Tekninen strategia, arkkitehtuuri ja tuotejohtaminen | `04-04-tekninen-strategia-ja-tuotejohtaminen.md` | luonnos |
+| 4.5 Johtotason viestintä, dokumentaatio ja C1-näyttö | `04-05-johtotason-viestinta-dokumentaatio-ja-naytto.md` | luonnos |
+| 5.1 Ääntäminen, puherytmi ja 15 puheharjoitusta | `05-01-aantaminen-ja-puheharjoitukset.md` | luonnos |
 
 ## Luonnoksen rakenne
 
@@ -35,12 +37,13 @@ Jokainen luonnos alkaa front matterilla:
 
 ```yaml
 ---
-id: 01-01-sanajarjestys
-title: Sanajärjestys
-module: 01-perusrakenteet
+id: 02-01-kieliopin-perusta
+title: B1:n kielioppi – aikamuodot, lauserakenne ja artikkelit
+module: 02-b1-vahvistaminen
 language: fi
 status: luonnos
-sources: [SRC-0001#p18]
+sources: [SRC-0001#moduuli-2]
+estimated_minutes: 50
 ---
 ```
 
@@ -62,4 +65,4 @@ Front matter on authoring-metadataa. `build_course_json.py` poimii siitä tarvit
 2. Käytä lyhyitä kappaleita ja konkreettisia esimerkkejä.
 3. Merkitse jokainen väite lähteeseen tai AI-tiedoksi.
 4. Älä käytä listoja tai kuvia, koska ne hylätään konversiossa.
-5. Tarkista, että tiedostonimi vastaa app-repon tunnusta.
+5. Tarkista, että tiedostonimi vastaa oppituntitunnusta.

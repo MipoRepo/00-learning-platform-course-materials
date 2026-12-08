@@ -9,7 +9,7 @@ Tämä sivu on kurssikatalogi. Se listaa kaikki hubissa tuotettavat kurssit, nii
 
 | Kurssi | Taso | Kielet | Julkiset lähteet | Tila | Päivitetty |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| [Fast English (B1 → C2) – Tehokurssi](fast-english-b1-c2/index.md) | B1-C2 | fi, en | [0 kpl](fast-english-b1-c2/lahteet.md) | `luonnos` | 6.12.2026 |
+| [Fast English (B1–C1) – Tehokurssi](fast-english-b1-c2/index.md) | B1-C1 | fi | [0 kpl](fast-english-b1-c2/lahteet.md) | `luonnos` | 8.12.2026 |
 
 ## Tilat
 
