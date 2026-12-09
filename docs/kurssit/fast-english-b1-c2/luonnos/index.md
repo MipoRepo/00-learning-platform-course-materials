@@ -7,7 +7,7 @@ status: luonnos
 
 Tämä kurssi vie oppijan keskitasolta (B1) itsenäiseen C2-tasoon. Painopiste on käytännöllisessä yleiskielessä ja ohjelmistotyön englannissa: rakenteet, sanasto, ääntäminen, rekisterit ja sujuva tuottaminen.
 
-Kurssi on jaettu 7 moduuliin ja 37 oppituntiin. Jokainen oppitunti sisältää tavoitteen, selitykset, esimerkit, harjoituksen ja työelämän sovelluksen.
+Kurssi on jaettu 8 moduuliin ja 41 oppituntiin. Jokainen oppitunti sisältää tavoitteen, selitykset, esimerkit, harjoituksen ja työelämän sovelluksen.
 
 !!! tip "B1:n kielioppikirja"
     Kertaa rakenteet ennen B1-oppitunteja tai niiden jälkeen. [Avaa A1–B1-kielioppikirja](../kielioppi/index.md): pikakertaus, seitsemän lukupakettia, kertausharjoitukset ja vastausavain.

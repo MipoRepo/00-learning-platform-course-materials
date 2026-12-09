@@ -39,7 +39,7 @@ Englanninkieliset käännökset voidaan lisätä myöhemmin erillisenä käänn�
 | `05-c2-jatko` | 8 | C2-jatko: rekisterin hallinta, vaativa synteesi, vaikuttaminen ja erikoisalan viestintä + C2-lukeminen, -kuuntelu, -puhuminen, -kielioppi ja -sanasto |
 | `06-aantaminen-ja-puhe` | 3 | Ääntäminen suomalaiselle, tekoälypuhekumppani, puheharjoittelu ja esitystekniikka |
 | `07-cefr-ja-resurssit` | 1 | CEFR-tasot, viralliset kokeet ja opiskeluresurssit |
-| **Yhteensä** | **37** | |
+| **Yhteensä** | **41** | |
 
 Moduulitunnukset ja oppituntitunnukset ovat nollapadattuja. App-repon oppituntitunnus muodostuu kahdesta ensimmäisestä numerosta, esimerkiksi `02-01-kieliopin-perusta` → `02-01`. Moduuli 0 on valmistava moduuli, joka etenee ennen varsinaista kielioppiopiskelua. Moduuli 5 on C2-tason jatkomoduuli, joka on pakollinen osana kurssitunnuksen `b1-c2` lupausta.
 
