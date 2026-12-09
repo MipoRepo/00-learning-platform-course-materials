@@ -1,9 +1,9 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.18  
-**Päiväys:** 8.12.2026  
-**Tila:** Toteutus käynnissä – pilottikurssin 16 oppituntia luonnosteltu  
+**Versio:** 1.19  
+**Päiväys:** 9.12.2026  
+**Tila:** Toteutus käynnissä – pilottikurssi hyväksytty, viety app-repoon ja mergattu; deploy GitHubista Azureen seuraavana
 **Omistaja:** Mikko  
 **Päämäärä:** yksi kurssi alusta loppuun ja vienti app-repoon
 
@@ -150,7 +150,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-035 | Toteuta `koosta_sivut.py` | P1 | HUB-018, HUB-023 | done | 6.12.2026 | Katalogi ja julkinen lähdeluettelo generoituvat. |
 | HUB-036 | Kirjoita testit ja fixturet | P1 | HUB-031 | done | 6.12.2026 | PDF, DOCX, TXT ja web-testi; ei verkkoa CI:ssä. |
 | HUB-037 | Aja pilottilähteet | P0 | HUB-031, HUB-036 | done | 8.12.2026 | Kaikki pilottilähteet rekisterissä ja purettu. |
-| HUB-038 | Tee ihmisen laadunvarmistus | P0 | HUB-037 | review | 8.12.2026 | Epävarmat poiminnat merkitty ja tarkistettu. |
+| HUB-038 | Tee ihmisen laadunvarmistus | P0 | HUB-037 | done | 9.12.2026 | Epävarmat poiminnat merkitty ja tarkistettu. |
 
 ### Vaihe 3 – Sisältö ja hyväksyntä
 
@@ -162,7 +162,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-043 | Kirjoita kaikki oppitunnit | P0 | HUB-042 | done | 8.12.2026 | Kurssin kaikki oppitunnit luonnoksina. |
 | HUB-044 | Käännä fi/en | P1 | HUB-043 | blocked | 8.12.2026 | Sama rakenne ja terminologia. |
 | HUB-045 | Toteuta `koosta_todo.py` | P1 | HUB-020 | done | 6.12.2026 | Dashboard generoituu ja CI tarkistaa. |
-| HUB-046 | Toteuta tarkistusprosessi | P0 | HUB-042 | todo | 5.12.2026 | `luonnos → tarkistettu` kirjautuu. |
+| HUB-046 | Toteuta tarkistusprosessi | P0 | HUB-042 | done | 9.12.2026 | `luonnos → tarkistettu` kirjautuu. |
 | HUB-047 | Toteuta hyväksynnän valvonta | P0 | HUB-024 | done | 7.12.2026 | CODEOWNERS, ihmisen commit ja `approved_commit`. |
 | HUB-048 | Toteuta `validate_course.py` | P0 | HUB-041 | done | 6.12.2026 | Tunnisteet, rakenne, lohkot ja lähteet validoitu. |
 
@@ -175,8 +175,8 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-052 | Kirjoita golden-testit | P0 | HUB-051 | done | 6.12.2026 | Tunnetut syötteet tuottavat saman JSONin. |
 | HUB-053 | Toteuta `export_course.py` | P0 | HUB-051 | done | 7.12.2026 | Branch, PR tai ohjeet ja `export.json`. |
 | HUB-054 | Aja round-trip-testi | P0 | HUB-051 | done | 7.12.2026 | App-JSON → MD → JSON semanttinen ero 0. |
-| HUB-055 | Vie pilottikurssi app-repoon | P0 | HUB-053, HUB-054 | todo | 5.12.2026 | PR app-repoon ja vientiraportti. |
-| HUB-056 | Varmista app CI ja deploy | P0 | HUB-055 | todo | 5.12.2026 | App CI vihreä ja kurssi näkyy appissa. |
+| HUB-055 | Vie pilottikurssi app-repoon | P0 | HUB-053, HUB-054 | done | 9.12.2026 | PR app-repoon ja vientiraportti. |
+| HUB-056 | Varmista app CI ja deploy GitHubista Azureen | P0 | HUB-055 | todo | 9.12.2026 | App CI vihreä ja kurssi näkyy appissa Azure-palvelimella. |
 
 ### Vaihe 5 – CI ja julkaisu
 
@@ -189,7 +189,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-064 | Toteuta linkki- ja build-tarkistus | P1 | HUB-026 | done | 6.12.2026 | `--strict` ja linkkicheck vihreä. |
 | HUB-065 | Ota GitHub Pages käyttöön | P1 | HUB-060 | done | 6.12.2026 | Julkinen URL toimii. |
 | HUB-066 | Ota branch protection ja CODEOWNERS käyttöön | P1 | HUB-060 | done | 7.12.2026 | Suojatut tiedostot ja pakollinen CI. |
-| HUB-067 | Tee savutesti | P0 | HUB-056, HUB-065 | todo | 5.12.2026 | Julkinen sivu ja app toimivat. |
+| HUB-067 | Tee savutesti | P0 | HUB-056, HUB-065 | todo | 9.12.2026 | Julkinen sivu ja app toimivat. |
 
 ### Vaihe 6 – v1.1 backlog
 
@@ -209,14 +209,14 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 
 ### MVP
 
-- [ ] Yksi kurssi tuotetaan alusta loppuun.
-- [ ] Round-trip-testi olemassa olevalla kurssilla onnistuu.
-- [ ] `mkdocs build --strict` onnistuu.
-- [ ] Julkinen build ei sisällä yksityisiä lähteitä.
-- [ ] `validate_course.py` estää ei-hyväksytyn viennin.
-- [ ] `export_course.py` tuottaa PR:n tai selkeät vientiohjeet.
+- [x] Yksi kurssi tuotetaan alusta loppuun.
+- [x] Round-trip-testi olemassa olevalla kurssilla onnistuu.
+- [x] `mkdocs build --strict` onnistuu.
+- [x] Julkinen build ei sisällä yksityisiä lähteitä.
+- [x] `validate_course.py` estää ei-hyväksytyn viennin.
+- [x] `export_course.py` tuottaa PR:n tai selkeät vientiohjeet.
 - [ ] App-repon CI validoi kurssin ja deploy onnistuu.
-- [ ] TODO, dashboard ja katalogi ovat generoituja ja CI tarkistaa ne.
+- [x] TODO, dashboard ja katalogi ovat generoituja ja CI tarkistaa ne.
 
 ### Vaihekohtaiset portit
 
@@ -245,7 +245,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 9. **HUB-017** Luo `tuotanto.json`.
 10. **HUB-018** Luo `lahderekisteri.json`.
 
-Seuraavaksi: **HUB-046** ottaa tarkistusprosessin käyttöön ja **HUB-038** tarkistaa poiminnan ihmisenä; HUB-043 on valmis ja 16 suomenkielistä oppituntia odottavat tarkistusta. HUB-044 on estetty, kunnes englanninkieliset käännökset aloitetaan erillisenä vaiheena. HUB-055 ja HUB-056 odottavat hyväksyttyä pilottisisältöä. Kurssin sisällön uudelleenjärjestely on kurssin tehtävä FEC-015 ja tehdään vasta MVP v1:n jälkeen. Kaikki muut avoimet tehtävät ovat näiden jälkeen tai v1.1-backlogissa.
+Seuraavaksi: **HUB-056** – deploy GitHubista Azureen (app-palvelin) sekä **HUB-067**-savutesti julkaistua ympäristöä vasten. Pilottikurssi on hyväksytty, rakennettu JSONiksi, viety app-repoon ja mergattu `main`:iin; app-repon CI on vihreä. HUB-044 (fi/en-käännökset) on estetty, kunnes englanninkieliset käännökset aloitetaan erillisenä vaiheena. Kurssin sisällön uudelleenjärjestely on kurssin tehtävä FEC-015 ja tehdään vasta MVP v1:n deployn jälkeen. Kaikki muut avoimet tehtävät ovat näiden jälkeen tai v1.1-backlogissa.
 
 ---
 

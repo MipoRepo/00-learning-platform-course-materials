@@ -10,15 +10,15 @@ Tämä sivu kokoaa pää-TODO:n ja kurssien TODOt. Sivu generoidaan `todo.md`- j
 | Kohde | Arvo |
 | :--- | ---: |
 | Tehtäviä yhteensä | 80 |
-| Valmiit | 57 |
-| Työn alla | 1 |
-| Tarkistuksessa | 2 |
+| Valmiit | 67 |
+| Työn alla | 0 |
+| Tarkistuksessa | 0 |
 | Estetty | 2 |
-| Aloittamatta | 18 |
-| Valmiusaste | 71 % |
-| MVP-valmius | 78 % (57/73) |
+| Aloittamatta | 11 |
+| Valmiusaste | 84 % |
+| MVP-valmius | 92 % (67/73) |
 
-Pää-TODO: `todo.md` (versio 1.18, päiväys 8.12.2026). Projektin tila: Toteutus käynnissä – pilottikurssin 16 oppituntia luonnosteltu.
+Pää-TODO: `todo.md` (versio 1.19, päiväys 9.12.2026). Projektin tila: Toteutus käynnissä – pilottikurssi hyväksytty, viety app-repoon ja mergattu; deploy GitHubista Azureen seuraavana.
 
 ## Pää-TODO:n vaiheet
 
@@ -26,22 +26,22 @@ Pää-TODO: `todo.md` (versio 1.18, päiväys 8.12.2026). Projektin tila: Toteut
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Vaihe 0 – Päätökset ja repo | 8 | 8 | 0 | 0 | 100 % |
 | Vaihe 1 – Runko ja sivusto | 17 | 17 | 0 | 0 | 100 % |
-| Vaihe 2 – Lähdeputki | 9 | 8 | 0 | 0 | 89 % |
-| Vaihe 3 – Sisältö ja hyväksyntä | 9 | 7 | 0 | 1 | 78 % |
-| Vaihe 4 – JSON ja vienti | 7 | 5 | 0 | 2 | 71 % |
+| Vaihe 2 – Lähdeputki | 9 | 9 | 0 | 0 | 100 % |
+| Vaihe 3 – Sisältö ja hyväksyntä | 9 | 8 | 0 | 0 | 89 % |
+| Vaihe 4 – JSON ja vienti | 7 | 6 | 0 | 1 | 86 % |
 | Vaihe 5 – CI ja julkaisu | 8 | 7 | 0 | 1 | 88 % |
 | Vaihe 6 – v1.1 backlog | 7 | 0 | 0 | 7 | 0 % |
 
 ## Seuraava tehtävä
 
 !!! tip "Aloita tästä"
-    **HUB-046** – Toteuta tarkistusprosessi. Vaihe: Vaihe 3 – Sisältö ja hyväksyntä. Prioriteetti: P0. Tila: `todo`. Riippuu: HUB-042 (valmis).
+    **HUB-056** – Varmista app CI ja deploy GitHubista Azureen. Vaihe: Vaihe 4 – JSON ja vienti. Prioriteetti: P0. Tila: `todo`. Riippuu: HUB-055 (valmis).
 
 ## Kurssit
 
 | Kurssi | Tila | Tehtäviä | Valmiit | Valmius | Seuraava tehtävä |
 | :--- | :--- | ---: | ---: | ---: | :--- |
-| [Fast English (B1–C1) – Demokurssi](kurssit/fast-english-b1-c2/index.md) | `hyväksytty` | 15 | 5 | 33 % | [FEC-007](kurssit/fast-english-b1-c2/todo.md) – Kirjoita loput oppitunnit |
+| [Fast English (B1–C1) – Demokurssi](kurssit/fast-english-b1-c2/index.md) | `hyväksytty` | 15 | 12 | 80 % | [FEC-014](kurssit/fast-english-b1-c2/todo.md) – Varmista julkaisu appissa |
 
 ## Estot
 
@@ -52,10 +52,7 @@ Pää-TODO: `todo.md` (versio 1.18, päiväys 8.12.2026). Projektin tila: Toteut
 
 ## Tarkistusjono
 
-| Kohde | Tehtävä | Päivitetty |
-| :--- | :--- | :--- |
-| Pää-TODO | HUB-038 – Tee ihmisen laadunvarmistus | 8.12.2026 |
-| Fast English (B1–C1) – Demokurssi | FEC-004 – Tarkista poiminnat ihmisenä | – |
+Ei tarkistusta odottavia tehtäviä.
 
 ## Tietolähteet
 
