@@ -15,6 +15,7 @@ Tämä repo on **kurssien suunnittelu- ja tuotantovaihetta** varten.
 
 - Moduulit 0–7 (yhteensä 8 moduulia)
 - 41 oppituntia (Fast English -demokurssi)
+- Tuettavat kurssikielet: suomi, englanti, ruotsi, saksa, ranska, espanja, italia, japani, kiina ja korea sekä muut luonnolliset kielet (lähde: `language-curriculum-architect`-skill). Sovellusten käyttöliittymäkielet ovat erikseen sovelluskohtaisia (esim. FI/EN).
 
 ## Kansiorakenne
 
