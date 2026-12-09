@@ -23,56 +23,56 @@
   "modules": [
     {
       "module_id": "00-perusteet",
-      "order": 0,
+      "order": 1,
       "titles": {
         "fi": "Kurssin periaatteet ja eteneminen"
       }
     },
     {
       "module_id": "01-a1-b1-kielioppi",
-      "order": 1,
+      "order": 2,
       "titles": {
         "fi": "A1–B1-kielioppi"
       }
     },
     {
       "module_id": "02-b1-vahvistaminen",
-      "order": 2,
+      "order": 3,
       "titles": {
         "fi": "B1-tason kertaus ja vahvistaminen"
       }
     },
     {
       "module_id": "03-b2-rakentaminen",
-      "order": 3,
+      "order": 4,
       "titles": {
         "fi": "B2-tason rakentaminen"
       }
     },
     {
       "module_id": "04-c1-saavuttaminen",
-      "order": 4,
+      "order": 5,
       "titles": {
         "fi": "C1-tason saavuttaminen"
       }
     },
     {
       "module_id": "05-c2-jatko",
-      "order": 5,
+      "order": 6,
       "titles": {
         "fi": "C2-jatko"
       }
     },
     {
       "module_id": "06-aantaminen-ja-puhe",
-      "order": 6,
+      "order": 7,
       "titles": {
         "fi": "Ääntäminen ja puheharjoitukset"
       }
     },
     {
       "module_id": "07-cefr-ja-resurssit",
-      "order": 7,
+      "order": 8,
       "titles": {
         "fi": "CEFR ja opiskeluresurssit"
       }
