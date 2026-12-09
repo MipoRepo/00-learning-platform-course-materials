@@ -1,11 +1,10 @@
 ---
-id: 01-01-opiskelumenetelma
-title: Miten kurssi etenee ja miten opit tehokkaasti
-module: 01-perusteet
+id: 00-01-kurssin-periaatteet
+title: Kurssin periaatteet ja opiskelustrategia
+module: 00-perusteet
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#osa-1]
-estimated_minutes: 35
 ---
 
 ## Tavoite
@@ -51,16 +50,16 @@ Pyydä palautetta aina neljästä näkökulmasta: kielioppi, sanaston tarkkuus, 
 
 ## Viikkosykli ja ajankäyttö
 
-Kolme 30–45 minuutin jaksoa viikossa riittää hyvään edistymiseen, jos jaksot ovat säännöllisiä ja keskittyneitä. Lyhyt päivittäinen harjoitus on usein tehokkaampi kuin yksi pitkä sunnuntaisessio. Aivot tarvitsevat toistoa ja unta, jotta sanasto ja rakenteet siirtyvät passiivisesta muistista aktiiviseen käyttöön.
+Säännöllinen opiskelu viikossa riittää hyvään edistymiseen, jos jaksot ovat keskittyneitä. Lyhyt päivittäinen harjoitus on usein tehokkaampi kuin yksi pitkä sunnuntaisessio. Aivot tarvitsevat toistoa ja unta, jotta sanasto ja rakenteet siirtyvät passiivisesta muistista aktiiviseen käyttöön.
 
-| Jakso | Kesto | Sisältö | Näyttö |
-| :--- | :--- | :--- | :--- |
-| Lukeminen | 15 min | Yksi oppitunti ja esimerkkitaulukko | Oma tiivistelmä kolmella lauseella |
-| Harjoitus | 20 min | Kirjoitus- tai kuuntelutehtävä | Tallenne, teksti tai muistiinpano |
-| Sovellus | 10 min | Työelämän tilanne englanniksi | Yksi käytetty ilmaus oikeassa viestissä |
-| Kertaus | 10 min | Virhe- ja sanastopäiväkirja | Kolme korjattua ilmausta |
+| Jakso | Sisältö | Näyttö |
+| :--- | :--- | :--- |
+| Lukeminen | Yksi oppitunti ja esimerkkitaulukko | Oma tiivistelmä kolmella lauseella |
+| Harjoitus | Kirjoitus- tai kuuntelutehtävä | Tallenne, teksti tai muistiinpano |
+| Sovellus | Työelämän tilanne englanniksi | Yksi käytetty ilmaus oikeassa viestissä |
+| Kertaus | Virhe- ja sanastopäiväkirja | Kolme korjattua ilmausta |
 
-Sunnuntai kannattaa varata kertaukseen. Käy läpi viikon virheet ja valitse yksi asia, jota harjoittelet seuraavalla viikolla. Älä yritä korjata kaikkea kerralla. Yksi korjattu tapa käyttää kieltä on arvokkaampi kuin kymmenen tunnistettua virhettä.
+Sunnuntai on hyvä varata kertaukseen. Käy läpi viikon virheet ja valitse yksi asia, jota harjoittelet seuraavissa oppitunneissa. Yksi korjattu tapa käyttää kieltä on arvokkaampi kuin kymmenen tunnistettua virhettä.
 
 Kurssin edistyminen mitataan näytöillä, ei kalenterilla. Jokaisen moduulin lopussa on tehtävä, joka yhdistää useita taitoja. Kun pystyt tekemään sen ilman mallivastausta, voit siirtyä eteenpäin. Jos et pysty, palaa kyseisen moduulin oppitunteihin ja tee harjoitus uudelleen eri aiheesta.
 
@@ -79,15 +78,15 @@ Pidä kahta yksinkertaista kirjaa. Virhepäiväkirjaan kirjoitat oman ilmaisun, 
 
 ## Harjoitus
 
-Kirjoita 150–200 sanan suunnitelma omasta opiskelustasi. Kerro, mitkä ovat vahvuutesi ja heikkoutesi kuuntelussa, lukemisessa, puhumisessa ja kirjoittamisessa. Valitse yksi heikkous, jota harjoittelet seuraavan kahden viikon ajan, ja määrittele konkreettinen näyttö: esimerkiksi kolme äänitettyä puheharjoitusta tai kaksi työelämän sähköpostia.
+Kirjoita 150–200 sanan suunnitelma omasta opiskelustasi. Kerro, mitkä ovat vahvuutesi ja heikkoutesi kuuntelussa, lukemisessa, puhumisessa ja kirjoittamisessa. Valitse yksi heikkous, jota harjoittelet kolmena opiskelujaksona jatkolla, ja määrittele konkreettinen näyttö: esimerkiksi kolme äänitettyä puheharjoitusta tai kaksi työelämän sähköpostia.
 
 Kirjoita lopuksi kolme virhettä, joita teet usein. Älä korjaa niitä vielä; palaat niihin kurssin aikana. Tavoite on tunnistaa toistuvat kuviot, ei saavuttaa täydellisyyttä ensimmäisellä yrityksellä.
 
 ## Työelämän sovellus
 
-Pidä seuraavan työpäivän päätteeksi 60 sekunnin tilannepäivitys englanniksi. Kerro kolme asiaa: mitä teit tänään, mitä teet seuraavaksi ja mikä estää etenemistä. Äänitä se halutessasi ja kuuntele kerran. Arvioi, ymmärsitkö itse kaiken ja oliko puheesi riittävän selkeää kollegalle.
+Pidä työpäivän päätteeksi lyhyt tilannepäivitys englanniksi (noin kolme lausetta). Kerro kolme asiaa: mitä teit tänään, mitä teet seuraavaksi ja mikä estää etenemistä. Äänitä se halutessasi ja kuuntele kerran. Arvioi, ymmärsitkö itse kaiken ja oliko puheesi riittävän selkeää kollegalle.
 
-Tämä harjoitus rakentaa samaa rakennetta, jota käytät myöhemmin B1- ja B2-näytöissä: completed, doing, blocked. Toista harjoitus kolmena päivänä ja vertaa, muuttuuko puheesi sujuvammaksi.
+Tämä harjoitus rakentaa samaa rakennetta, jota käytät myöhemmin B1- ja B2-näytöissä: completed, doing, blocked. Toista harjoitus kolmeen opiskelujaksoeseen ja vertaa, muuttuuko puheesi sujuvammaksi.
 
 ## Yhteenveto
 

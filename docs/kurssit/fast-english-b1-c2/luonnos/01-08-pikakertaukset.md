@@ -1,9 +1,13 @@
 ---
+id: 01-08-pikakertaukset
 title: "Kielioppi – pikakertaukset luvuista 1–20"
-status: luonnos
+module: 01-a1-b1-kielioppi
+language: fi
+status: hyväksytty
+sources: [SRC-0001#osa-1, SRC-0001#osa-4]
 ---
 
-# Pikakertaukset: luvut 1–20
+(Lähde: SRC-0001#osa-1)
 
 Jokainen luku on pikayhteenveto: lue se ensin ja palaa siihen kertauksen lopuksi. Täydet säännöt, esimerkit, virheet ja harjoitukset ovat lukupaketeissa.
 

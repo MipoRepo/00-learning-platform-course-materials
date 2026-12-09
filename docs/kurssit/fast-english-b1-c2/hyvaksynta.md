@@ -10,11 +10,11 @@ Tämä sivu kirjaa kurssin hyväksynnän. Hyväksyntä on aina **ihmisen** tekem
 
 | Kenttä | Arvo |
 | :--- | :--- |
-| Kurssin tila | `luonnos` |
-| Hyväksyjä | – |
-| Hyväksytty | – |
+| Kurssin tila | `hyväksytty` |
+| Hyväksyjä | Mikko Pohjola |
+| Hyväksytty | 9.12.2026 |
 | Hyväksytty commit | – |
-| Seuraava portti | `tarkistettu` |
+| Seuraava portti | JSON-rakennus ja vienti |
 
 ## Tilat
 
@@ -35,6 +35,8 @@ luonnos → tarkistettu → hyväksytty → viety → julkaistu
 | Päiväys | Tila | Tekijä | Huomio | Commit |
 | :--- | :--- | :--- | :--- | :--- |
 | 5.12.2026 | `luonnos` | Mikko | Kurssin runko luotu | – |
+| 9.12.2026 | `tarkistettu` | Mikko Pohjola | Pedagoginen tarkistus, lähteet ja lisenssit tarkistettu | – |
+| 9.12.2026 | `hyväksytty` | Mikko Pohjola | Kurssi hyväksytty, valmis JSON-rakennukseen ja vientiin | – |
 
 ## Säännöt
 

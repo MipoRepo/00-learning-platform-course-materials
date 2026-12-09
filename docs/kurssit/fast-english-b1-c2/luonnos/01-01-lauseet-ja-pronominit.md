@@ -1,9 +1,13 @@
 ---
+id: 01-01-lauseet-ja-pronominit
 title: "Kielioppi 1: Lauseet, pronominit ja perusverbit"
-status: luonnos
+module: 01-a1-b1-kielioppi
+language: fi
+status: hyväksytty
+sources: [SRC-0001#moduuli-1, SRC-0001#moduuli-2]
 ---
 
-# Lauseet, pronominit ja perusverbit
+(Lähde: SRC-0001#moduuli-1)
 
 Tämä osa sisältää luvut 1–3 täysimittaisina. Luvut etenevät alkuperäisen oppaan järjestyksessä: ensin sääntö ja muodostus, sitten esimerkit, tavalliset virheet ja harjoitukset.
 

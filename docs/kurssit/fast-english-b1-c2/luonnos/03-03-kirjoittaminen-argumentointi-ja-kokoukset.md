@@ -3,9 +3,8 @@ id: 03-03-kirjoittaminen-argumentointi-ja-kokoukset
 title: Ammatillinen kirjoittaminen, argumentointi ja kokoukset
 module: 03-b2-rakentaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-18, SRC-0001#moduuli-19, SRC-0001#moduuli-20]
-estimated_minutes: 55
 ---
 
 ## Tavoite
@@ -85,12 +84,20 @@ Kirjoita lopuksi 120 sanan päätösmuistio kuvitteellisesta kokouksesta. Merkit
 
 ## Työelämän sovellus
 
-Vedä 10 minuutin sprint planning -keskustelu englanniksi. Aloita tavoitteella, pyydä jokaiselta yksi tehtävä ja kysy jokaisen kohdalla, onko riippuvuuksia. Käytä ilmauksia `What is the goal?`, `What is blocking you?` ja `Who owns this?`.
+Vedä lyhden sprint planning -keskustelu englanniksi (noin 300 sanaa). Aloita tavoitteella, pyydä jokaiselta yksi tehtävä ja kysy jokaisen kohdalla, onko riippuvuuksia. Käytä ilmauksia `What is the goal?`, `What is blocking you?` ja `Who owns this?`.
 
 Kirjoita keskustelun jälkeen muistio, jossa on sprintin tavoite, tehtävät, vastuut ja riskit. Lähetä se kuvitteelliselle tiimille. Vertaa muistiota keskusteluun: löytyvätkö kaikki sovitut asiat ja puuttuuko jokin. Tämä harjoitus valmentaa B2-näytön kokousosuutta. (SRC-0001#moduuli-20)
 
+## Arviointikriteerit
+
+| Kohde | Kriteeri | Sidottu oppitunnin tavoitteisiin |
+| :--- | :--- | :--- |
+| Rakenne | Valitse rakenne tekstityypin mukaan | Ehdotus, raportti, päätösmuistio |
+| Argumentti | Väite, näyttö, myönnytys | Vastaväitteen käsittely |
+| Kieli | Selkeys, täsmällisyys, rekisteri | Lukijan ymmärtäminen |
+
 ## Yhteenveto
 
-Ammatillinen teksti palvelee lukijan päätöstä. Valitse rakenne tekstityypin mukaan ja pidä termit johdonmukaisina. Argumentti tarvitsee väitteen, näytön, myönnytyksen ja johtopäätöksen. Kokouksessa varmista yhteisymmärrys kysymällä ja toistamalla päätös.
+Ammatillinen teksti palvelee lukijan päätöstä. Valitse rakenne tekstityypin mukaan ja pidä termejä johdonmukaisina. Argumentti tarvitsee väitteen, näytön, myönnytyksen ja johtopäätöksen. Kokouksessa varmista yhteisymmärrys kysymällä ja toistamalla päätös.
 
 Seuraavassa oppitunnissa käsittelemme palautetta, vaikeita tilanteita, projektin tilaa ja ketteriä prosesseja.

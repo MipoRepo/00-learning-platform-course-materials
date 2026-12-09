@@ -1,21 +1,21 @@
 ---
-title: Fast English (B1 → C1) – Demokurssi
+title: Fast English (B1 → C2) – Demokurssi
 status: luonnos
 ---
 
-# Fast English (B1 → C1) – Demokurssi
+# Fast English (B1 → C2) – Demokurssi
 
 !!! warning "Luonnos"
-    Kurssi on keskeneräinen. Suunnitelma ja 16 suomenkielistä oppituntia on kirjoitettu, mutta sisältöä ei ole vielä tarkistettu eikä hyväksytty.
+    Kurssi on keskeneräinen. Suunnitelma ja 31 suomenkielistä oppituntia on kirjoitettu, mutta sisältöä ei ole vielä tarkistettu eikä hyväksytty.
 
-Englannin teho-ohjelma keskitasolta (B1) itsenäiseen C1-tasoon. Kurssi on hubin **pilottikurssi**: sen avulla testataan koko tuotantoketju lähteistä app-repoon.
+Englannin teho-ohjelma keskitasolta (B1) itsenäiseen C2-tasoon. Kurssi on hubin **pilottikurssi**: sen avulla testataan koko tuotantoketju lähteistä app-repoon.
 
 ## Perustiedot
 
 | Kenttä | Arvo |
 | :--- | :--- |
 | Kurssitunnus | `fast-english-b1-c2` |
-| Taso | B1 → C1 (CEFR) |
+| Taso | B1 → C2 (CEFR) |
 | Opetuskieli | suomi |
 | Oppiaine | englanti |
 | Kielet | fi |
@@ -40,9 +40,9 @@ Englannin teho-ohjelma keskitasolta (B1) itsenäiseen C1-tasoon. Kurssi on hubin
 
 | Vaihe | Tila | Huomio |
 | :--- | :--- | :--- |
-| Suunnittelu | valmis | Viisi moduulia ja 16 oppituntia |
+| Suunnittelu | valmis | 7 moduulia (0–6) ja 31 oppituntia |
 | Lähteet | valmis | `SRC-0001` rekisteröity ja teksti purettu |
-| Luonnokset | valmis | 16 suomenkielistä oppituntia kirjoitettu |
+| Luonnokset | valmis | 31 suomenkielistä oppituntia kirjoitettu |
 | Tarkistus | ei aloitettu | Ihmisen tarkistus puuttuu |
 | Hyväksyntä | ei aloitettu | – |
 | JSON ja vienti | ei aloitettu | Vaatii hyväksytyn sisällön |

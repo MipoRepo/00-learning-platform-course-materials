@@ -1,29 +1,78 @@
 ---
-title: Fast English – luonnokset
+title: Fast English (B1 → C2) – Demokurssi
 status: luonnos
 ---
 
-# Luonnokset
+# Fast English (B1 → C2) – Demokurssi
 
-!!! warning "Luonnos"
-    Tämä on Markdown-esikatselu ennen JSON-konversiota. Sisältöä ei ole tarkistettu eikä hyväksytty.
+Tämä kurssi vie oppijan keskitasolta (B1) itsenäiseen C2-tasoon. Painopiste on käytännöllisessä yleiskielessä ja ohjelmistotyön englannissa: rakenteet, sanasto, ääntäminen, rekisterit ja sujuva tuottaminen.
 
-Luonnokset kirjoitetaan tähän kansioon yksi tiedosto per oppitunti. Tiedostonimi on sama kuin oppituntitunnus, esimerkiksi `02-01-kieliopin-perusta.md`. Kurssi on toistaiseksi suomenkielinen: opetuskieli on suomi ja englanti on oppiaine sekä esimerkkikieli. Englanninkieliset käännökset lisätään myöhemmin erillisenä vaiheena.
-
-[Aloita ensimmäisestä oppitunnista](01-01-opiskelumenetelma.md){ .md-button .md-button--primary }
+Kurssi on jaettu 7 moduuliin ja 37 oppituntiin. Jokainen oppitunti sisältää tavoitteen, selitykset, esimerkit, harjoituksen ja työelämän sovelluksen.
 
 !!! tip "B1:n kielioppikirja"
     Kertaa rakenteet ennen B1-oppitunteja tai niiden jälkeen. [Avaa A1–B1-kielioppikirja](../kielioppi/index.md): pikakertaus, seitsemän lukupakettia, kertausharjoitukset ja vastausavain.
 
+<div class="grid cards" markdown>
+
+-   :material-school: **Moduuli 0**
+    ---
+
+    Kurssin periaatteet ja opiskelustrategia
+
+-   :material-book-open-variant: **Moduuli 1**
+    ---
+
+    A1–B1-kielioppi: perusrakenteet 10 oppitunnissa
+
+-   :material-comment-text: **Moduuli 2**
+    ---
+
+    B1-vahvistaminen: työelämä ja arki
+
+-   :material-code-tags: **Moduuli 3**
+    ---
+
+    B2-rakentaminen: ICT- ja yleiskielinen B2
+
+-   :material-briefcase: **Moduuli 4**
+    ---
+
+    C1-saavuttaminen: täsmällinen ja vakuuttava
+
+-   :material-microphone: **Moduuli 5**
+    ---
+
+    C2-jatko ja moduuli 6 ääntäminen
+
+</div>
+
+??? note "Miten opiskelu etenee"
+    Aloita moduulista 0 ja etene järjestyksessä moduulien 1–7 kautta. Jokainen moduuli rakentuu edellisen varaan: ensin perusrakenteet ja sanasto, sitten soveltaminen työelämässä, sen jälkeen B2- ja C1-tason tarkkuus ja lopuksi C2-jatko sekä ääntämisen ja puheen syventäminen.
+
 ## Oppitunnit
 
-Klikkaa oppitunnin nimeä, niin pääset lukemaan koko oppitunnin. Jokainen sivu sisältää tavoitteen, selitykset, esimerkit, harjoituksen ja työelämän sovelluksen.
+Klikkaa oppitunnin nimeä, niin pääset lukemaan koko oppitunnin.
 
-### Moduuli 1 – Kurssin periaatteet
+### Moduuli 0 – Kurssin periaatteet
 
 | Oppitunti | Tiedosto | Tila |
 | :--- | :--- | :--- |
-| [1.1 Miten kurssi etenee ja miten opit tehokkaasti](01-01-opiskelumenetelma.md) | `01-01-opiskelumenetelma.md` | luonnos |
+| [0.1 Kurssin periaatteet ja opiskelustrategia](00-01-kurssin-periaatteet.md) | `00-01-kurssin-periaatteet.md` | luonnos |
+
+### Moduuli 1 – A1–B1-kielioppi
+
+| Oppitunti | Tiedosto | Tila |
+| :--- | :--- | :--- |
+| [1.1 Lauseet, pronominit ja perusverbit](01-01-lauseet-ja-pronominit.md) | `01-01-lauseet-ja-pronominit.md` | luonnos |
+| [1.2 Aikamuodot](01-02-aikamuodot.md) | `01-02-aikamuodot.md` | luonnos |
+| [1.3 Kysymykset ja modaaliverbit](01-03-kysymykset-ja-modaaliverbit.md) | `01-03-kysymykset-ja-modaaliverbit.md` | luonnos |
+| [1.4 Substantiivit, artikkelit ja määränilmaukset](01-04-substantiivit-artikkelit-ja-maarat.md) | `01-04-substantiivit-artikkelit-ja-maarat.md` | luonnos |
+| [1.5 Adjektiivit, prepositiot ja infinitiivi](01-05-adjektiivit-prepositiot-ja-infinitiivi.md) | `01-05-adjektiivit-prepositiot-ja-infinitiivi.md` | luonnos |
+| [1.6 Ehtolauseet, passiivi ja sivulauseet](01-06-ehtolauseet-passiivi-ja-sivulauseet.md) | `01-06-ehtolauseet-passiivi-ja-sivulauseet.md` | luonnos |
+| [1.7 Sidosteisuus ja tavallisimmat B1-virheet](01-07-sidosteisuus-ja-b1-virheet.md) | `01-07-sidosteisuus-ja-b1-virheet.md` | luonnos |
+| [1.8 Pikakertaukset luvuista 1–20](01-08-pikakertaukset.md) | `01-08-pikakertaukset.md` | luonnos |
+| [1.9 Kertausharjoitukset ja vastausavain](01-09-kertausharjoitukset.md) | `01-09-kertausharjoitukset.md` | luonnos |
+| [1.10 Epäsäännölliset verbit – yhteinen taulukko](01-10-epasaannolliset-verbit.md) | `01-10-epasaannolliset-verbit.md` | luonnos |
 
 ### Moduuli 2 – B1-tason kertaus ja vahvistaminen
 
@@ -43,6 +92,8 @@ Klikkaa oppitunnin nimeä, niin pääset lukemaan koko oppitunnin. Jokainen sivu
 | [3.3 Ammatillinen kirjoittaminen, argumentointi ja kokoukset](03-03-kirjoittaminen-argumentointi-ja-kokoukset.md) | `03-03-kirjoittaminen-argumentointi-ja-kokoukset.md` | luonnos |
 | [3.4 Palaute, projektin tila ja ketterät prosessit](03-04-palaute-projektit-ja-prosessit.md) | `03-04-palaute-projektit-ja-prosessit.md` | luonnos |
 | [3.5 Tekninen keskustelu, tuote, asiakas ja B2-näyttö](03-05-tekninen-tuote-asiakas-ja-naytto.md) | `03-05-tekninen-tuote-asiakas-ja-naytto.md` | luonnos |
+| [3.6 B2 ICT-harjoitukset](03-06-b2-ict-harjoitukset.md) | `03-06-b2-ict-harjoitukset.md` | luonnos |
+| [3.7 B2 Arkielämä harjoitukset](03-07-b2-arkielama-harjoitukset.md) | `03-07-b2-arkielama-harjoitukset.md` | luonnos |
 
 ### Moduuli 4 – C1-tason saavuttaminen
 
@@ -53,45 +104,32 @@ Klikkaa oppitunnin nimeä, niin pääset lukemaan koko oppitunnin. Jokainen sivu
 | [4.3 C1-kirjoittaminen, muutosviestintä ja neuvottelu](04-03-kirjoittaminen-johtaminen-ja-neuvottelu.md) | `04-03-kirjoittaminen-johtaminen-ja-neuvottelu.md` | luonnos |
 | [4.4 Tekninen strategia, arkkitehtuuri ja tuotejohtaminen](04-04-tekninen-strategia-ja-tuotejohtaminen.md) | `04-04-tekninen-strategia-ja-tuotejohtaminen.md` | luonnos |
 | [4.5 Johtotason viestintä, dokumentaatio ja C1-näyttö](04-05-johtotason-viestinta-dokumentaatio-ja-naytto.md) | `04-05-johtotason-viestinta-dokumentaatio-ja-naytto.md` | luonnos |
+| [4.6 C1 ICT-harjoitukset](04-06-c1-ict-harjoitukset.md) | `04-06-c1-ict-harjoitukset.md` | luonnos |
+| [4.7 C1 Arkielämä harjoitukset](04-07-c1-arkielama-harjoitukset.md) | `04-07-c1-arkielama-harjoitukset.md` | luonnos |
 
-### Moduuli 5 – Ääntäminen ja puheharjoitukset
+### Moduuli 5 – C2-jatko
 
 | Oppitunti | Tiedosto | Tila |
 | :--- | :--- | :--- |
-| [5.1 Ääntäminen, puherytmi ja 15 puheharjoitusta](05-01-aantaminen-ja-puheharjoitukset.md) | `05-01-aantaminen-ja-puheharjoitukset.md` | luonnos |
+| [5.1 C2-rekisterin hallinta ja synteesi](05-01-c2-rekisteri-ja-synthesis.md) | `05-01-c2-rekisteri-ja-synthesis.md` | luonnos |
+| [5.2 Vaikuttava viestintä ja erikoisala](05-02-c2-vaikuttaminen-ja-erikoisala.md) | `05-02-c2-vaikuttaminen-ja-erikoisala.md` | luonnos |
+| [5.3 C2-näyttö ja tyylinhallinta](05-03-c2-naytto.md) | `05-03-c2-naytto.md` | luonnos |
+| [5.4 C2-lukeminen ja analyysi](05-04-c2-lukeminen.md) | `05-04-c2-lukeminen.md` | luonnos |
+| [5.5 C2-kuuntelu ja ymmärtäminen](05-05-c2-kuuntelu.md) | `05-05-c2-kuuntelu.md` | luonnos |
+| [5.6 C2-puhuminen ja esittely](05-06-c2-puhuminen.md) | `05-06-c2-puhuminen.md` | luonnos |
+| [5.7 C2-kielioppi – inversio, ellipsis ja clefts](05-07-c2-kielioppi.md) | `05-07-c2-kielioppi.md` | luonnos |
+| [5.8 C2-sanasto, idiomit ja rekisterit](05-08-c2-sanasto.md) | `05-08-c2-sanasto.md` | luonnos |
 
-## Luonnoksen rakenne
+### Moduuli 6 – Ääntäminen ja puheharjoitukset
 
-Jokainen luonnos alkaa front matterilla:
+| Oppitunti | Tiedosto | Tila |
+| :--- | :--- | :--- |
+| [6.1 Ääntäminen, puherytmi ja 15 puheharjoitusta](06-01-aantaminen-ja-puheharjoitukset.md) | `06-01-aantaminen-ja-puheharjoitukset.md` | luonnos |
+| [6.2 Tekoälypuhekumppani – keskustele englanniksi](06-02-tekoaly-keskustelu.md) | `06-02-tekoaly-keskustelu.md` | luonnos |
+| [6.3 Puheharjoittelu ja esitystekniikka](06-03-puheharjoitukset-ja-esitys.md) | `06-03-puheharjoitukset-ja-esitys.md` | luonnos |
 
-```yaml
----
-id: 02-01-kieliopin-perusta
-title: B1:n kielioppi – aikamuodot, lauserakenne ja artikkelit
-module: 02-b1-vahvistaminen
-language: fi
-status: luonnos
-sources: [SRC-0001#moduuli-2]
-estimated_minutes: 50
----
-```
+### Moduuli 7 – CEFR-tasot, viralliset kokeet ja opiskeluresurssit
 
-Front matter on authoring-metadataa. `build_course_json.py` poimii siitä tarvittavat kentät.
-
-## Tuetut lohkot
-
-| Markdown | JSON-lohko |
-| :--- | :--- |
-| H2, H3 | `heading` |
-| Leipäteksti | `paragraph` |
-| Taulukko | `table` |
-| `!!! note`, `!!! warning`, `!!! tip` | `callout` |
-| Lista, koodi, kuva, video | Hylätään MVP:ssä |
-
-## Kirjoitusohje
-
-1. Kirjoita yksi oppitunti kerrallaan.
-2. Käytä lyhyitä kappaleita ja konkreettisia esimerkkejä.
-3. Merkitse jokainen väite lähteeseen tai AI-tiedoksi.
-4. Älä käytä listoja tai kuvia, koska ne hylätään konversiossa.
-5. Tarkista, että tiedostonimi vastaa oppituntitunnusta.
+| Oppitunti | Tiedosto | Tila |
+| :--- | :--- | :--- |
+| [7.1 CEFR-tasot, viralliset kokeet ja opiskeluresurssit](07-01-cefr-ja-opiskeluresurssit.md) | `07-01-cefr-ja-opiskeluresurssit.md` | luonnos |

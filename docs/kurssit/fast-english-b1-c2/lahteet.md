@@ -16,10 +16,10 @@ Kurssin **Fast English (B1–C1) – Demokurssi** julkinen lähdeluettelo. Sivu 
 
 | Kohde | Arvo |
 | :--- | :--- |
-| Lähteitä | 1 |
+| Lähteitä | 16 |
 | Ihmisen tarkistamia | 0 |
 | Julkisesti viitattavia | 0 |
-| Rekisterin päiväys | 7.12.2026 |
+| Rekisterin päiväys | 9.12.2026 |
 
 ## Lähteet
 

@@ -3,9 +3,8 @@ id: 03-05-tekninen-tuote-asiakas-ja-naytto
 title: Tekninen keskustelu, tuote, asiakas ja B2-näyttö
 module: 03-b2-rakentaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-24, SRC-0001#moduuli-25, SRC-0001#moduuli-26, SRC-0001#moduuli-27, SRC-0001#moduuli-28]
-estimated_minutes: 60
 ---
 
 ## Tavoite
@@ -104,7 +103,7 @@ Näytön jälkeen arvioi itseäsi kolmella kysymyksellä: pystyinkö perustelema
 
 Kirjoita 200 sanan tekninen perustelu yhdelle arkkitehtuurivalinnalle. Kerro ongelma, vaihtoehdot, valinta, hyödyt, haitat ja mittari, jolla onnistumista seurataan. Käytä vähintään kuutta oppitunnin käsitettä.
 
-Valmistele sen jälkeen 4 minuutin demo yhdelle ominaisuudelle. Kirjoita viiden vaiheen runko: ongelma, ratkaisu, näyttö, rajoite ja ydinsanoma. Harjoittele se ääneen ilman dioja. Pyri siihen, että kuulija ymmärtää ydinsanoman ensimmäisen minuutin aikana.
+Valmistele sen jälkeen lyhden demon yhdelle ominaisuudelle (noin 300 sanaa). Kirjoita viiden vaiheen runko: ongelma, ratkaisu, näyttö, rajoite ja ydinsanoma. Harjoittele se ääneen ilman dioja. Pyri siihen, että kuulija ymmärtää ydinsanoman ensimmäisen osan aikana.
 
 Kirjoita lopuksi asiakassähköposti, jossa ratkaisu ei täytä kaikkia toiveita. Kerro, mikä on mahdollista nyt, mikä siirtyy ja mitä se vaatii. Käytä vähintään kahta kohteliasta rajausta.
 
@@ -113,6 +112,14 @@ Kirjoita lopuksi asiakassähköposti, jossa ratkaisu ei täytä kaikkia toiveita
 Simuloi asiakastapaaminen, jossa asiakas haluaa ominaisuuden, joka ei ole vielä toteutettavissa. Selvitä ensin tarve, sitten rajaus ja lopuksi vaihtoehto. Älä lupaa aikataulua, jota et voi pitää. Käytä ilmauksia `That is feasible`, `That would require` ja `A workaround would be`.
 
 Kirjoita tapaamisen jälkeen 150 sanan yhteenveto asiakkaalle. Toista sovitut asiat, avoimet kysymykset ja seuraava askel. Tämä on B2-näytön asiakasviestinnän ydin: selkeys, rehellisyys ja konkreettinen jatko. (SRC-0001#moduuli-28)
+
+## Arviointikriteerit
+
+| Kohde | Kriteeri | Sidottu oppitunnin tavoitteisiin |
+| :--- | :--- | :--- |
+| Rakenne | Ongelma → ratkaisu → vaikutus | Teknisen valinnan perustelu |
+| Sanasto | Käsitteet kuten latency, throughput, trade-off | Teknisen keskustelun kieli |
+| Viestintä | Asiakaslähtöinen, rehellinen rakenne | Odotusten hallinta |
 
 ## Yhteenveto
 

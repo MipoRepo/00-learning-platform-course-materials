@@ -25,6 +25,7 @@ Tämä sivu kirjaa kurssikohtaiset päätökset. Projektin laajat linjaukset ova
 | FEC-D10 | Malli C (itsepalvelu) vasta MVP:n julkaisun ja kolmen kurssin jälkeen | Vaatii tilit, tallennuksen, moderoinnin ja ajonaikaisen palvelun | 6.12.2026 |
 | FEC-D11 | Demokurssin sisältö säilyy nykyisessä muodossaan ja merkitään uudelleenjärjesteltäväksi | Demo tarvitaan nyt; sisällön rakenne, otsikointi ja järjestys tarkistetaan MVP v1:n jälkeen | 8.12.2026 |
 | FEC-D12 | Toteutunut kurssirakenne on 5 moduulia ja 16 oppituntia, kieli fi | Tarkentaa FEC-D02:n ja FEC-D03:n lukuja; en-käännös on erillinen myöhempi vaihe | 8.12.2026 |
+| FEC-D13 | Uusi moduulirakenne Moduulit 0–6, yhtenäinen oppituntirakenne, sanasto- ja ääntäminen-osiot, kurssiluonnos-valikko | Suunnitelma FEC-D015 noudatettu; moduulien ja oppituntien uudelleenjärjestely, front matter -täydennys, tasosiirtymät ja navigointi; kurssi on valmis app-repoon viemistä varten | 8.12.2026 |
 
 ## Kysymysten tila
 

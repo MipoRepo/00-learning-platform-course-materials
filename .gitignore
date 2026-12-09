@@ -8,6 +8,8 @@ englannin_kurssi_B1-C1_yhdistetty.pdf
 tuotanto/**/lahteet/alkuperaiset/*
 tuotanto/**/lahteet/kasitellyt/*
 tuotanto/**/lahteet/snapshots/*
+tuotanto/**/lahteet/lahderekisteri.json
+tuotanto/**/lahteet/urlit.txt
 !tuotanto/**/lahteet/alkuperaiset/.gitkeep
 !tuotanto/**/lahteet/kasitellyt/.gitkeep
 !tuotanto/**/lahteet/snapshots/.gitkeep

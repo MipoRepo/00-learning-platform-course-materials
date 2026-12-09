@@ -1,9 +1,13 @@
 ---
+id: 01-07-sidosteisuus-ja-b1-virheet
 title: "Kielioppi 7: Sidosteisuus ja tavallisimmat B1-virheet"
-status: luonnos
+module: 01-a1-b1-kielioppi
+language: fi
+status: hyväksytty
+sources: [SRC-0001#moduuli-11, SRC-0001#moduuli-12]
 ---
 
-# Sidosteisuus ja tavallisimmat B1-virheet
+(Lähde: SRC-0001#moduuli-11)
 
 Tämä osa sisältää luvut 19–20 täysimittaisina. Luvut etenevät alkuperäisen oppaan järjestyksessä: ensin sääntö ja muodostus, sitten esimerkit ja tavalliset virheet.
 
@@ -30,7 +34,7 @@ B1-tasolla lauseiden oikeellisuuden lisäksi tärkeää on yhdistää ajatukset 
 
 | Väärin | Oikein |
 | :--- | :--- |
-| *Can you tell me where is he?* | *Can you tell me where he is.* |
+| *Can you tell me where is he?* | *Can you tell me where he is?* |
 | *I was tired. Because I went home.* | *I went home because I was tired.* |
 
 ## 20. Tavallisimmat B1-virheet
@@ -60,4 +64,4 @@ Seuraava tarkistuslista kokoaa rakenteita, joissa suomenkieliset opiskelijat use
 
 ## Kertausharjoitukset ja vastausavain
 
-Kokoavat harjoitukset, vastausavain ja itsearviointitaulukko ovat omalla sivullaan: [Kertausharjoitukset](harjoitukset.md).
+Kokoavat harjoitukset, vastausavain ja itsearviointitaulukko ovat omalla sivullaan: [Kertausharjoitukset](01-09-kertausharjoitukset.md).

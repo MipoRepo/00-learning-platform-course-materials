@@ -3,9 +3,8 @@ id: 04-03-kirjoittaminen-johtaminen-ja-neuvottelu
 title: C1-kirjoittaminen, muutosviestintä ja neuvottelu
 module: 04-c1-saavuttaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-34, SRC-0001#moduuli-35, SRC-0001#moduuli-36]
-estimated_minutes: 60
 ---
 
 ## Tavoite

@@ -1,11 +1,10 @@
 ---
-id: 05-01-aantaminen-ja-puheharjoitukset
+id: 06-01-aantaminen-ja-puheharjoitukset
 title: Ääntäminen, puherytmi ja 15 puheharjoitusta
-module: 05-aantaminen-ja-puhe
+module: 06-aantaminen-ja-puhe
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#osa-4, SRC-0001#osa-5]
-estimated_minutes: 50
 ---
 
 ## Tavoite
@@ -92,14 +91,14 @@ Seuraavat harjoitukset etenevät yksittäisistä äänteistä kokonaiseen esityk
 | 5 | Lue kuusi sanaa ja merkitse sanapaino. | Painon tunnistus |
 | 6 | Lue väite, kysymys ja varaus samasta lauseesta. | Intonaatio |
 | 7 | Lue luettelo, jossa on neljä kohtaa. | Listan intonaatio |
-| 8 | Kerro 60 sekunnissa, mitä teit eilen. | Menneen ajan sujuvuus |
-| 9 | Kerro 60 sekunnissa, mitä aiot tehdä huomenna. | Tulevan ajan sujuvuus |
+| 8 | Kerro lyhyesti, mitä teit eilen. | Menneen ajan sujuvuus |
+| 9 | Kerro lyhyesti, mitä aiot tehdä huomenna. | Tulevan ajan sujuvuus |
 | 10 | Selitä yksi bugi ilman teknisiä termejä. | Ymmärrettävyys |
-| 11 | Esittele itsesi 30 sekunnissa. | Tiiviys ja selkeys |
-| 12 | Pidä 2 minuutin tilannepäivitys. | Rakenne ja sujuvuus |
+| 11 | Esittele itsesi lyhyesti. | Tiiviys ja selkeys |
+| 12 | Pidä tilannepäivitys. | Rakenne ja sujuvuus |
 | 13 | Vastaa kysymykseen, johon sinulla ei ole varmaa vastausta. | Epävarmuuden ilmaisu |
-| 14 | Pidä 3 minuutin esitys yhdestä ominaisuudesta. | Esityksen rakenne |
-| 15 | Käy 4 minuutin neuvottelu ja tee yhteenveto. | Vuorovaikutus |
+| 14 | Pidä lyhyt esitys yhdestä ominaisuudesta. | Esityksen rakenne |
+| 15 | Käy neuvottelu ja tee yhteenveto. | Vuorovaikutus |
 
 Harjoitukset 1–7 keskittyvät äänteisiin ja rytmiin. Harjoitukset 8–12 rakentavat arjen ja työn sujuvuutta. Harjoitukset 13–15 yhdistävät ääntämisen vaativaan viestintään. Jos jokin harjoitus tuntuu liian vaikealta, palaa edelliseen eikä siirry eteenpäin.
 
@@ -126,12 +125,12 @@ Toista samat kolme harjoitusta kolmena eri päivänä. Vertaa ensimmäistä ja v
 
 ## Työelämän sovellus
 
-Pidä 3 minuutin esitys yhdestä tuotteen ominaisuudesta. Äänitä se ja kuuntele. Merkitse kohdat, joissa ääntäminen tai rytmi vaikeutti ymmärtämistä. Harjoittele ne erikseen ja pidä esitys uudelleen.
+Pidä lyhyt esitys yhdestä tuotteen ominaisuudesta. Äänitä se ja kuuntele. Merkitse kohdat, joissa ääntäminen tai rytmi vaikeutti ymmärtämistä. Harjoittele ne erikseen ja pidä esitys uudelleen.
 
-Pidä sen jälkeen 60 sekunnin vastaus kysymykseen, johon sinulla ei ole varmaa vastausta. Käytä rakennetta `What we know`, `What we don’t know` ja `How we will find out`. Tämä yhdistää ääntämisen, sujuvuuden ja C1-tason viestinnän epävarmuuden hallinnan. (SRC-0001#osa-5)
+Pidä sen jälkeen lyhyen vastauksen kysymykseen, johon sinulla ei ole varmaa vastausta. Käytä rakennetta `What we know`, `What we don’t know` ja `How we will find out`. Tämä yhdistää ääntämisen, sujuvuuden ja C1-tason viestinnän epävarmuuden hallinnan. (SRC-0001#osa-5)
 
 ## Yhteenveto
 
 Ääntämisen tavoite on ymmärrettävyys. Vokaalien laatu, loppuäänteet, sanapaino ja intonaatio kantavat merkitystä. Sujuvuus syntyy taukojen ja siirtymien hallinnasta, ei nopeudesta. Viisitoista puheharjoitusta etenevät äänteistä esitykseen. CEFR-taso kuvaa toimintakykyä, ei virheettömyyttä.
 
-Kun olet tehnyt kaikki 16 oppituntia, palaa suunnitelmaan ja tarkista osaamisnäytöt. Kurssi on valmis vasta, kun pystyt käyttämään opittua omassa työtilanteessasi etkä vain tunnistamaan sääntöjä.
+Kun olet tehnyt kaikki kurssin oppitunnit, palaa suunnitelmaan ja tarkista osaamisnäytöt. Kurssi on valmis vasta, kun pystyt käyttämään opittua omassa työtilanteessasi etkä vain tunnistamaan sääntöjä.

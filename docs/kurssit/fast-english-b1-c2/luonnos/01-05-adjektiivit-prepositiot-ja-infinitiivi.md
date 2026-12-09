@@ -1,9 +1,13 @@
 ---
+id: 01-05-adjektiivit-prepositiot-ja-infinitiivi
 title: "Kielioppi 5: Adjektiivit, prepositiot ja infinitiivi"
-status: luonnos
+module: 01-a1-b1-kielioppi
+language: fi
+status: hyväksytty
+sources: [SRC-0001#moduuli-7, SRC-0001#moduuli-8]
 ---
 
-# Adjektiivit, prepositiot ja infinitiivi
+(Lähde: SRC-0001#moduuli-7)
 
 Tämä osa sisältää luvut 13–15 täysimittaisina. Luvut etenevät alkuperäisen oppaan järjestyksessä: ensin sääntö ja muodostus, sitten esimerkit ja tavalliset virheet.
 
@@ -92,4 +96,4 @@ Englannin verbiä seuraa usein joko `to + perusmuoto` tai `-ing-muoto`. Oikea mu
 | Väärin | Oikein |
 | :--- | :--- |
 | *I enjoy to read.* | *I enjoy reading.* |
-| *I'm interested to learn* (yleensä). | *I'm interested in learning.* |
+| *I'm interested to learn* (virhe). | *I'm interested in learning.* |

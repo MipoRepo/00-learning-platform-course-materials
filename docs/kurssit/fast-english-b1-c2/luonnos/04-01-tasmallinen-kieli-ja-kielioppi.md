@@ -3,9 +3,8 @@ id: 04-01-tasmallinen-kieli-ja-kielioppi
 title: Täsmällinen kieli ja edistynyt kielioppi
 module: 04-c1-saavuttaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-29, SRC-0001#moduuli-30]
-estimated_minutes: 55
 ---
 
 ## Tavoite

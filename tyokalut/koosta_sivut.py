@@ -335,8 +335,8 @@ def render_catalog(courses: list[Course]) -> str:
         "",
         "## Kurssit",
         "",
-        "| Kurssi | Taso | Kielet | Julkiset lähteet | Tila | Päivitetty |",
-        "| :--- | :--- | :--- | ---: | :--- | :--- |",
+        "| Kurssi | Taso | Kielet | Julkiset lähteet | Tila | Päivitetty | TODO |",
+        "| :--- | :--- | :--- | ---: | :--- | :--- | :--- |",
     ]
 
     if courses:
@@ -348,14 +348,15 @@ def render_catalog(courses: list[Course]) -> str:
             sources_cell = (
                 f"[{course.registry.public} kpl]({course.course_id}/lahteet.md)"
             )
+            todo_cell = f"[{course.course_id} TODO]({course.course_id}/todo.md)"
             languages = escape_markdown(", ".join(course.languages))
             lines.append(
                 f"| {title} | {escape_markdown(course.level)} | {languages} "
                 f"| {sources_cell} | `{escape_markdown(course.status)}` "
-                f"| {format_date(course.updated)} |"
+                f"| {format_date(course.updated)} | {todo_cell} |"
             )
     else:
-        lines.append("| – | – | – | – | – | – |")
+        lines.append("| – | – | – | – | – | – | – |")
 
     lines.extend(
         [

@@ -33,12 +33,15 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
+    - toc.follow
 
 extra_css:
   - stylesheets/extra.css
 
 markdown_extensions:
   - admonition
+  - attr_list
+  - md_in_html
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.tabbed:
@@ -52,16 +55,79 @@ markdown_extensions:
   - toc:
       permalink: true
 
-# Kurssien alasivut eivät ole sivupalkissa. Ne löytyvät katalogisivun kautta.
+# Kurssien alasivut ovat pääosin katalogisivun kautta. Kurssiluonnokset
+# (luonnos/) ovat poikkeus: ne kuuluvat vasempaan valikkoon moduulirakenteena.
 not_in_nav: |
   /todo.md
   /kurssien-tila.md
-  /kurssit/**
+  /kurssit/fast-english-b1-c2/index.md
+  /kurssit/fast-english-b1-c2/suunnitelma.md
+  /kurssit/fast-english-b1-c2/lahteet.md
+  /kurssit/fast-english-b1-c2/todo.md
+  /kurssit/fast-english-b1-c2/hyvaksynta.md
+  /kurssit/fast-english-b1-c2/paatokset.md
+  /kurssit/fast-english-b1-c2/kielioppi/**
 
 nav:
   - Etusivu: index.md
   - Kurssit: kurssit/index.md
+  - Kurssiluonnokset:
+      - Aloitus:
+              - kurssit/luonnokset.md
+      - Fast English – Demo:
+          - kurssit/fast-english-b1-c2/luonnos/index.md
+          - Moduuli 0 – Kurssin periaatteet:
+              - 0.1 Kurssin periaatteet ja opiskelustrategia: kurssit/fast-english-b1-c2/luonnos/00-01-kurssin-periaatteet.md
+          - Moduuli 1 – A1–B1-kielioppi:
+              - 1.1 Lauseet, pronominit ja perusverbit: kurssit/fast-english-b1-c2/luonnos/01-01-lauseet-ja-pronominit.md
+              - 1.2 Aikamuodot: kurssit/fast-english-b1-c2/luonnos/01-02-aikamuodot.md
+              - 1.3 Kysymykset ja modaaliverbit: kurssit/fast-english-b1-c2/luonnos/01-03-kysymykset-ja-modaaliverbit.md
+              - 1.4 Substantiivit, artikkelit ja määrät: kurssit/fast-english-b1-c2/luonnos/01-04-substantiivit-artikkelit-ja-maarat.md
+              - 1.5 Adjektiivit, prepositiot ja infinitiivi: kurssit/fast-english-b1-c2/luonnos/01-05-adjektiivit-prepositiot-ja-infinitiivi.md
+              - 1.6 Ehtolauseet, passiivi ja sivulauseet: kurssit/fast-english-b1-c2/luonnos/01-06-ehtolauseet-passiivi-ja-sivulauseet.md
+              - 1.7 Sidosteisuus ja B1-virheet: kurssit/fast-english-b1-c2/luonnos/01-07-sidosteisuus-ja-b1-virheet.md
+              - 1.8 Pikakertaukset: kurssit/fast-english-b1-c2/luonnos/01-08-pikakertaukset.md
+              - 1.9 Kertausharjoitukset: kurssit/fast-english-b1-c2/luonnos/01-09-kertausharjoitukset.md
+              - 1.10 Epäsäännölliset verbit: kurssit/fast-english-b1-c2/luonnos/01-10-epasaannolliset-verbit.md
+          - Moduuli 2 – B1-vahvistaminen:
+              - 2.1 Kieliopin perusta: kurssit/fast-english-b1-c2/luonnos/02-01-kieliopin-perusta.md
+              - 2.2 Modaalisuus, arki ja keskustelu: kurssit/fast-english-b1-c2/luonnos/02-02-modaalisuus-arki-ja-keskustelu.md
+              - 2.3 Kuuntelu, lukeminen ja kirjoittaminen: kurssit/fast-english-b1-c2/luonnos/02-03-kuuntelu-lukeminen-kirjoittaminen.md
+              - 2.4 Työelämä, ohjelmisto ja B1-näyttö: kurssit/fast-english-b1-c2/luonnos/02-04-tyoelama-ohjelmisto-ja-naytto.md
+          - Moduuli 3 – B2-rakentaminen:
+              - 3.1 Edistynyt kielioppi ja sanasto: kurssit/fast-english-b1-c2/luonnos/03-01-edistynyt-kielioppi-ja-sanasto.md
+              - 3.2 Yhteiskunta, kuuntelu ja lähteet: kurssit/fast-english-b1-c2/luonnos/03-02-yhteiskunta-kuuntelu-ja-lahteet.md
+              - 3.3 Kirjoittaminen, argumentointi ja kokoukset: kurssit/fast-english-b1-c2/luonnos/03-03-kirjoittaminen-argumentointi-ja-kokoukset.md
+              - 3.4 Palaute, projektit ja prosessit: kurssit/fast-english-b1-c2/luonnos/03-04-palaute-projektit-ja-prosessit.md
+              - 3.5 Tekninen keskustelu ja B2-näyttö: kurssit/fast-english-b1-c2/luonnos/03-05-tekninen-tuote-asiakas-ja-naytto.md
+              - 3.6 B2 ICT-harjoitukset: kurssit/fast-english-b1-c2/luonnos/03-06-b2-ict-harjoitukset.md
+              - 3.7 B2 Arkielämä harjoitukset: kurssit/fast-english-b1-c2/luonnos/03-07-b2-arkielama-harjoitukset.md
+          - Moduuli 4 – C1-saavuttaminen:
+              - 4.1 Täsmällinen kieli ja edistynyt kielioppi: kurssit/fast-english-b1-c2/luonnos/04-01-tasmallinen-kieli-ja-kielioppi.md
+              - 4.2 Vaativa kuuntelu, lähteet ja argumentointi: kurssit/fast-english-b1-c2/luonnos/04-02-vaativa-kuuntelu-lahteet-ja-argumentointi.md
+              - 4.3 C1-kirjoittaminen, johtaminen ja neuvottelu: kurssit/fast-english-b1-c2/luonnos/04-03-kirjoittaminen-johtaminen-ja-neuvottelu.md
+              - 4.4 Tekninen strategia ja tuotejohtaminen: kurssit/fast-english-b1-c2/luonnos/04-04-tekninen-strategia-ja-tuotejohtaminen.md
+              - 4.5 Johtotason viestintä ja C1-näyttö: kurssit/fast-english-b1-c2/luonnos/04-05-johtotason-viestinta-dokumentaatio-ja-naytto.md
+              - 4.6 C1 ICT-harjoitukset: kurssit/fast-english-b1-c2/luonnos/04-06-c1-ict-harjoitukset.md
+              - 4.7 C1 Arkielämä harjoitukset: kurssit/fast-english-b1-c2/luonnos/04-07-c1-arkielama-harjoitukset.md
+          - Moduuli 5 – C2-jatko:
+              - 5.1 C2-rekisterin hallinta ja synteesi: kurssit/fast-english-b1-c2/luonnos/05-01-c2-rekisteri-ja-synthesis.md
+              - 5.2 Vaikuttava viestintä ja erikoisala: kurssit/fast-english-b1-c2/luonnos/05-02-c2-vaikuttaminen-ja-erikoisala.md
+              - 5.3 C2-näyttö ja tyylinhallinta: kurssit/fast-english-b1-c2/luonnos/05-03-c2-naytto.md
+              - 5.4 C2-lukeminen ja analyysi: kurssit/fast-english-b1-c2/luonnos/05-04-c2-lukeminen.md
+              - 5.5 C2-kuuntelu ja ymmärtäminen: kurssit/fast-english-b1-c2/luonnos/05-05-c2-kuuntelu.md
+              - 5.6 C2-puhuminen ja esittely: kurssit/fast-english-b1-c2/luonnos/05-06-c2-puhuminen.md
+              - 5.7 C2-kielioppi – inversio, ellipsis ja clefts: kurssit/fast-english-b1-c2/luonnos/05-07-c2-kielioppi.md
+              - 5.8 C2-sanasto, idiomit ja rekisterit: kurssit/fast-english-b1-c2/luonnos/05-08-c2-sanasto.md
+          - Moduuli 6 – Ääntäminen ja puhe:
+              - 6.1 Ääntäminen ja puheharjoitukset: kurssit/fast-english-b1-c2/luonnos/06-01-aantaminen-ja-puheharjoitukset.md
+              - 6.2 Tekoälypuhekumppani: kurssit/fast-english-b1-c2/luonnos/06-02-tekoaly-keskustelu.md
+              - 6.3 Puheharjoittelu ja esitystekniikka: kurssit/fast-english-b1-c2/luonnos/06-03-puheharjoitukset-ja-esitys.md
+          - Moduuli 7 – CEFR ja resurssit:
+              - 7.1 CEFR-tasot, kokeet ja resurssit: kurssit/fast-english-b1-c2/luonnos/07-01-cefr-ja-opiskeluresurssit.md
   - Ohjeet:
       - Työnkulku: ohjeet/tyonkulku.md
+      - Repositorion käyttö: ohjeet/repositorion-kaytto.md
+      - Rakenteen selite: ohjeet/repositorion-rakenteen-selite.md
       - Claude Code: ohjeet/claude-code.md
       - Tietoturva: ohjeet/tietoturva.md

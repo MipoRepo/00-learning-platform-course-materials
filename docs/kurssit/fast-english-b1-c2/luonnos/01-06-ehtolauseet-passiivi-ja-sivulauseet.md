@@ -1,9 +1,13 @@
 ---
+id: 01-06-ehtolauseet-passiivi-ja-sivulauseet
 title: "Kielioppi 6: Ehtolauseet, passiivi ja sivulauseet"
-status: luonnos
+module: 01-a1-b1-kielioppi
+language: fi
+status: hyväksytty
+sources: [SRC-0001#moduuli-9, SRC-0001#moduuli-10]
 ---
 
-# Ehtolauseet, passiivi ja sivulauseet
+(Lähde: SRC-0001#moduuli-9)
 
 Tämä osa sisältää luvut 16–18 täysimittaisina. Luvut etenevät alkuperäisen oppaan järjestyksessä: ensin sääntö ja muodostus, sitten esimerkit ja tavalliset virheet.
 

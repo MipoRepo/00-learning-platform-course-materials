@@ -3,9 +3,8 @@ id: 03-01-edistynyt-kielioppi-ja-sanasto
 title: Edistynyt kielioppi ja sanasto – tarkkuutta B2-tasolle
 module: 03-b2-rakentaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-13, SRC-0001#moduuli-14]
-estimated_minutes: 55
 ---
 
 ## Tavoite
@@ -93,6 +92,15 @@ Phrasal verb koostuu verbistä ja partikkelista, ja merkitys voi olla täysin er
 | sort out | selvittää | We need to sort out the permissions. |
 | back up | varmuuskopioida | Back up the database before the migration. |
 
+ICT-kollokaatiot liittyvät teknisiin työkaluihin. Ne ovat vakiintuneita yhdistelmiä, joita käytetään tyypillisesti toimintaan liittyvissä tilanteissa.
+
+| ICT-kollokaatio | Merkitys | Esimerkki |
+| :--- | :--- | :--- |
+| provision infrastructure | varmistaa infrastruktuurin | We provisioned the new production environment. |
+| debug a production issue | korjata tuotteen ongelman | We debugged a production issue this week. |
+| refactor legacy code | uudelleenrakentaa vanha koodi | The team refactored legacy code. |
+| review a pull request | katsella pull requestin | I review a pull request every Friday. |
+
 ## Rekisteri
 
 Rekisteri tarkoittaa kielen muodollisuuden tasoa. Sama asia voidaan sanoa arkitilanteessa, asiakasviestissä tai johtoryhmälle. B2-tasolla sinun pitää tunnistaa ero ja valita tilanteeseen sopiva muoto.
@@ -116,7 +124,15 @@ Kirjoita lopuksi kahdeksan omaa lausetta, joissa käytät kahdeksaa eri kollokaa
 
 Kirjoita 180 sanan kuvaus siitä, miten ominaisuus viedään tuotantoon. Käytä passiivia prosessin kuvaamiseen ja aktiivia vastuiden nimeämiseen. Kerro, mitä testataan, kuka hyväksyy julkaisun ja miten käyttöönottoa seurataan.
 
-Pidä sen jälkeen 3 minuutin suullinen selitys samasta prosessista. Käytä ilmauksia `is tested`, `is reviewed`, `is rolled out` ja `is monitored`. Vastaa lopuksi kysymykseen, mitä olisi pitänyt tehdä toisin. Tämä harjoitus valmentaa B2-näytön teknistä selitystä. (SRC-0001#moduuli-14)
+Pidä sen jälkeen lyhden suullisen selitys samasta prosessista (noin 180 sanaa). Käytä ilmauksia `is tested`, `is reviewed`, `is rolled out` ja `is monitored`. Vastaa lopuksi kysymykseen, mitä olisi pitänyt tehdä toisin. Tämä harjoitus valmentaa B2-näytön teknistä selitystä. (SRC-0001#moduuli-14)
+
+## Arviointikriteerit
+
+| Kohde | Kriteeri | Sidottu oppitunnin tavoitteisiin |
+| :--- | :--- | :--- |
+| Rakenne | Välitä tärkeät aikajuon merkit | Past perfect ja passiivi rakennetta tarvitaan |
+| Sanasto | Käytä oikeita kollokaatioita | ICT-kollokaatiot käytössä |
+| Viestintä | Erot telemaattinen ja kirjallinen viesti | Välillinen selkeys |
 
 ## Yhteenveto
 

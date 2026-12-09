@@ -11,6 +11,11 @@ Tämä repo on **kurssien suunnittelu- ja tuotantovaihetta** varten.
 - Valmiit kurssit viedään app-repoon (`learning-platform-app`).
 - Julkinen repo ja GitHub Pages toimivat työnäytteenä (CV-projekti).
 
+## Kurssirakenne
+
+- Moduulit 0–6 (yhteensä 7 moduulia)
+- 31 oppituntia
+
 ## Kansiorakenne
 
 | Polku | Tarkoitus |
@@ -37,6 +42,21 @@ Tämä repo on **kurssien suunnittelu- ja tuotantovaihetta** varten.
 - Älä käytä `127.0.0.1`-osoitetta; käytä `localhost`.
 - Kirjoita koodikommentit suomeksi ja käytä ICT-termejä englanniksi suluissa.
 - Älä lisää kommentteja `.json`-tiedostoihin.
+
+## Ulkoasu ja MkDocs Material
+
+- Suosi MkDocs Materialin omia rakenteita (otsikot, taulukot, `admonition`-lohkot ja välilehdet) raskaan oman CSS:n tai raa'an HTML:n sijaan.
+- Pidä oma CSS (`extra.css`) pienenä ja käytä ensisijaisesti teeman CSS-muuttujia ja `mkdocs.yml`-asetuksia.
+- Varmista, että käytetty Markdown-syntaksi vastaa `mkdocs.yml`-tiedostossa aktivoituja laajennuksia.
+- Vältä pitkiä tekstiseiniä ja useita peräkkäisiä huomiolaatikoita saman aiheen alla.
+- Vasemmassa valikossa on koko kurssiluonnoksen moduulirakenne (`mkdocs.yml` -> `nav`) Kurssiluonnokset-osion alla: kurssi on oma alitaso, moduuliotsikot näkyvät, mutta niiden oppitunnit avautuvat vasta moduuliotsikkoa klikattaessa. Älä käytä `navigation.expand`-asetusta, joka avaa moduulit oletuksena. Pidä kurssiluonnos-valikot ajan tasalla muokkaamalla `mkdocs.yml`: lisää ja poista oppitunnit valikkoon niiden oikeissa moduuleissa.
+- Avoimen sivun sisällysluettelo näkyy oikealla: pidä `toc.follow` käytössä äläkä piilota TOC:ia (`toc.integrate` tai `toc: false`) ilman erillistä syytä.
+- Jätä tyhjä rivi tavallisen ja numeroidun listan eteen ja perään. Merkitse koodilohkot kielimerkinnällä (esim. ```` ```text ````, ```` ```mermaid ````) ja sulje lohko ```` ``` ````-merkinnällä.
+- Käytä ulkoasuskilliä `mkdocs-material-course-ui` aina uuden materiaalin tuotannossa ja kirjaa ulkoasumuutokset tähän tiedostoon tai muistioon.
+
+## Front matter -vaatimus
+
+Kaikissa oppitunneissa täytyy olla kentät `id`, `title`, `module`, `language`, `status`, `sources`, `estimated_minutes`.
 
 ## Komennot
 
@@ -68,20 +88,3 @@ Tämä repo on **kurssien suunnittelu- ja tuotantovaihetta** varten.
 ```text
 luonnos → tarkistettu → hyväksytty → viety → julkaistu
 ```
-
-- Hubi omistaa tilat `luonnos`, `tarkistettu` ja `hyväksytty`.
-- App omistaa tilat `viety` ja `julkaistu`.
-- Hylkäys palauttaa tilan `luonnos`-tilaan; erillistä `hylatty`-tilaa ei ole.
-- Kurssin tila on hitain yksittäinen tila.
-
-## Windows
-
-- Käytä `py -3`-komentoa ja `PYTHONUTF8=1`-ympäristömuuttujaa.
-- Käytä `pathlib`-kirjastoa tiedostopoluissa.
-- Älä luota tiedostojärjestelmän kirjainkoon; CI on case-sensitive.
-
-## Linkit
-
-- Pää-TODO: `todo.md`
-- Suunnitelma: `kurssituotannon-mvp-suunnitelma.pdf` (paikallinen)
-- App-skeema: `F:\00-Learning-platform-app\backend\schemas.py`

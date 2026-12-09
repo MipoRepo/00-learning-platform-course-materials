@@ -1,9 +1,13 @@
 ---
+id: 01-09-kertausharjoitukset
 title: "Kielioppi 21–22: Kertausharjoitukset ja vastausavain"
-status: luonnos
+module: 01-a1-b1-kielioppi
+language: fi
+status: hyväksytty
+sources: [SRC-0001#osa-4, SRC-0001#osa-5]
 ---
 
-# Kertausharjoitukset ja vastausavain
+(Lähde: SRC-0001#osa-4)
 
 ## 21. Kertausharjoitukset
 

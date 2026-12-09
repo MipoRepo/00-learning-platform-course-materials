@@ -1,0 +1,36 @@
+---
+id: 05-07-c2-kielioppi
+title: C2-kielioppi – inversio, ellipsis ja clefts
+module: 05-c2-jatko
+language: fi
+status: hyväksytty
+sources: [SRC-0014, SRC-0015, SRC-0016]
+---
+
+(Lähde: SRC-0014, SRC-0015, SRC-0016)
+
+## Tavoite
+
+Tämän oppitunnin jälkeen osaat käyttää C2-tason rakenteita: inversiota korostuksessa, ellipsistä ja substituutiota toistojen välttämiseen sekä laajennettuja cleft-lauseita painotuksessa.
+
+## Selitys
+
+C2-tasolla rakennevalinnat kertovat painotuksesta ja sävystä. Inversio siirtää painon lauseen alkuun: "Never have we seen so many defects in one release." Ellipsis jättää toistuvan osan pois ja korvaa sen apuverbillä: "She can deploy faster than I can." Cleft-lauseet nostavat yhden osan esiin: "It was the payment service that failed, not the login." Näillä rakenteilla kieli kuulostaa tachsävyltä ja tarkalta ilman lisäsanoja. (SRC-0015, SRC-0016)
+
+## Esimerkkejä rakenteista
+
+| Rakenne | Esimerkki | Vaikutus |
+| :--- | :--- | :--- |
+| Negatiivinen inversio | "Rarely do we roll back a release this close to a deadline." | Korostaa harvinaisuutta |
+| Ellipsis apuverbillä | "The staging build passed, but the production one didn't." | Välttää toistoa |
+| Substituutio one/ones | "We can keep the smaller fix and drop the larger one." | Tiivistää vertailun |
+| It-cleft | "It is the timeout setting that causes the crash." | Nostaa syyn esiin |
+| Wh-cleft | "What we need is a clearer rollback plan." | Nostaa tarpeen esiin |
+
+## Harjoitus
+
+Kirjoita kuusi lausetta työelämän tilanteesta: kaksi negatiivisella inversiolla, kaksi ellipsiksellä ja kaksi cleft-rakenteella. Merkitse jokaisen viereen, minkä painotuksen rakenne tuottaa.
+
+## Yhteenveto
+
+C2-kielioppi rakentuu inversiosta, ellipsiksestä ja cleft-lauseista. Ne eivät lisää sisältöä vaan siirtävät painoa ja tiivistävät ilmaisua. Käytä niitä harkiten – harvoin ja oikeassa kohdassa.

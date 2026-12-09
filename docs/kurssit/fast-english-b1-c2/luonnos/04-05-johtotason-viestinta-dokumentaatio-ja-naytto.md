@@ -3,9 +3,8 @@ id: 04-05-johtotason-viestinta-dokumentaatio-ja-naytto
 title: Johtotason viestintä, dokumentaatio ja C1-näyttö
 module: 04-c1-saavuttaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-39, SRC-0001#moduuli-40, SRC-0001#moduuli-41]
-estimated_minutes: 60
 ---
 
 ## Tavoite

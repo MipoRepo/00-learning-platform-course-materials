@@ -1,9 +1,13 @@
 ---
+id: 01-02-aikamuodot
 title: "Kielioppi 2: Aikamuodot"
-status: luonnos
+module: 01-a1-b1-kielioppi
+language: fi
+status: hyväksytty
+sources: [SRC-0001#moduuli-3, SRC-0001#moduuli-4]
 ---
 
-# Aikamuodot
+(Lähde: SRC-0001#moduuli-3)
 
 Tämä osa sisältää luvut 4–7 täysimittaisina. Luvut etenevät alkuperäisen oppaan järjestyksessä: ensin sääntö ja muodostus, sitten esimerkit, tavalliset virheet ja harjoitukset.
 

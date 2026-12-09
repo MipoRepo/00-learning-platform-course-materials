@@ -23,8 +23,8 @@ Tämä on **kurssikohtainen TODO**. Projektin yleiset tehtävät ovat [pää-TOD
 | FEC-003 | Lähteet | Aja lähteiden poiminta | FEC-002 | done | Jokaisella lähteellä on `source_id`, SHA-256 ja poimintaraportti. |
 | FEC-004 | Lähteet | Tarkista poiminnat ihmisenä | FEC-003 | review | Epävarmat kohdat on merkitty ja tarkistettu. |
 | FEC-005 | Suunnittelu | Laadi moduuli- ja oppituntirakenne | FEC-004 | done | Moduulit, oppitunnit ja tavoitteet ovat taulukkona `suunnitelma.md`-sivulla. |
-| FEC-006 | Luonnos | Kirjoita oppitunti `01-01-opiskelumenetelma` | FEC-005 | done | Markdown, front matter, lähdeviitteet ja tuetut lohkot valmiina. |
-| FEC-007 | Luonnos | Kirjoita loput 15 oppituntia | FEC-006 | done | Kaikki 16 suunnitelman oppituntia ovat `luonnos/`-kansiossa. |
+| FEC-006 | Luonnos | Kirjoita oppitunti `00-01-kurssin-periaatteet` | FEC-005 | done | Markdown, front matter, lähdeviitteet ja tuetut lohkot valmiina. |
+| FEC-007 | Luonnos | Kirjoita loput oppitunnit | FEC-006 | doing | Kaikki 31 suunnitelman oppituntia ovat `luonnos/`-kansiossa, front matter ja lähdeviitteet valmiina. |
 | FEC-008 | Käännös | Käännä sisältö englanniksi | FEC-007 | blocked | Odottaa erillistä käännösvaihetta; kurssi on toistaiseksi suomenkielinen. |
 | FEC-009 | Tarkistus | Tarkista pedagogiikka, kieli ja lisenssit | FEC-004, FEC-007 | todo | Sivut ovat `tarkistettu`-tilassa ja huomiot kirjattu. |
 | FEC-010 | Hyväksyntä | Hyväksy kurssi | FEC-009 | todo | Ihminen on merkinnyt kurssin `hyväksytty`-tilaan ja kirjannut commitin. |
@@ -32,7 +32,7 @@ Tämä on **kurssikohtainen TODO**. Projektin yleiset tehtävät ovat [pää-TOD
 | FEC-012 | JSON | Validoi JSON | FEC-011 | todo | `validate_course.py` on vihreä: tunnisteet, rakenne, lohkot ja lähteet. |
 | FEC-013 | Vienti | Vie kurssi app-repoon | FEC-012 | todo | `export_course.py` tuottaa branchin ja PR:n sekä `vienti/export.json`-raportin. |
 | FEC-014 | Julkaisu | Varmista julkaisu appissa | FEC-013 | todo | App-repon CI on vihreä, deploy onnistuu ja kurssi näkyy appissa. |
-| FEC-015 | Jälkityö | Järjestä demokurssin sisältö uudelleen | FEC-014 | todo | Moduuli- ja oppituntijärjestys, otsikointi ja linkitys tarkistettu; muutos kirjattu `paatokset.md`-sivulle. |
+| FEC-015 | Jälkityö | Järjestä demokurssin sisältö uudelleen | FEC-014 | todo | Moduuli- ja oppituntijärjestys, otsikointi ja linkitys tarkistettu; muutos kirjattu `paatokset.md`-sivulle. Vaihdettu: järjestely tehty nyt (Moduuli 0–6, 31 oppituntia, C2 pakollinen). |
 
 ## Seuraava tehtävä
 

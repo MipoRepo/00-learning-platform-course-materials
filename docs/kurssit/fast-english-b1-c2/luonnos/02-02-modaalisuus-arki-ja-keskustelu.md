@@ -3,9 +3,8 @@ id: 02-02-modaalisuus-arki-ja-keskustelu
 title: Modaalisuus, arjen asiointi ja keskustelun ylläpito
 module: 02-b1-vahvistaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-5, SRC-0001#moduuli-6, SRC-0001#moduuli-7]
-estimated_minutes: 45
 ---
 
 ## Tavoite
@@ -84,9 +83,22 @@ Hyvä keskustelija ei odota omaa vuoroaan hiljaa, vaan osoittaa kuuntelevansa. L
 
 Väärinymmärryksen korjaaminen on taito, jota kannattaa harjoitella erikseen. Älä syytä toista. Sano esimerkiksi: `I think we may have a misunderstanding. I meant that the deadline applies to the pilot, not the full release`. Näin korjaat sisällön etkä henkilöä.
 
+## Tag questions
+
+Tag kysymys on väitelauseeseen liitettävä lyhyt kysymys, joka pyytää vahvistusta tai osoittaa yhteisymmärryksen. Myönteiseen väitteeseen lisätään kielteinen tag ja kielteiseen väitteeseen myönteinen tag.
+
+| Väitelause | Tag question | Esimerkki |
+| :--- | :--- | :--- |
+| Myönteinen | …, isn't it / don't you / doesn't she? | You are coming, aren't you? |
+| Kielteinen | …, is it / do you / does she? | You aren't tired, are you? |
+| Myönteinen (toiminta) | …, don't they? | They have finished, haven't they? |
+| Kielteinen (toiminta) | …, do they? | They haven't finished, have they? |
+
+Tyypillinen virhe on tagin suunnan kääntäminen väärin tai apuverbin unohtaminen: ~~You're ready, are you?~~ → oikein: **You're ready, aren't you?**
+
 ## Harjoitus
 
-Kirjoita kuusi ehdollista lausetta omasta työstäsi. Kaksi lausetta käsittelee todennäköistä tulevaisuutta, kaksi epätodennäköistä nykyhetkeä ja kaksi mennyttä tilannetta. Käytä jokaisessa eri modaaliverbiä ja alleviivaa se.
+Kirjoita kuusi ehdollista lausetta omasta työstäsi. Kaksi lausetta käsittelee todennäköistä tulevaisuutta, kaksi epätodennäköistä nykyhetkeä ja kaksi mennyttä tilannetta. Käytä jokaisessa eri modaaliverbiä ja alleviivaa se. **Käytä vähintään yhtä kolmannen ehdollisen (third conditional) rakennetta, esimerkki: *If we had released earlier, we would have avoided the incident*.**
 
 Kirjoita sen jälkeen kolme lyhyttä roolipelidialogia. Ensimmäisessä valitat viallista tuotetta ja pyydät hyvitystä. Toisessa muutat ajanvarausta puhelimessa. Kolmannessa keskeytät kollegan kohteliaasti ja tarkennat, mitä tämä tarkoittaa. Jokaisessa dialogissa tulee olla vähintään yksi tarkennuskysymys ja yksi kohtelias pyyntö.
 
@@ -95,6 +107,14 @@ Kirjoita sen jälkeen kolme lyhyttä roolipelidialogia. Ensimmäisessä valitat 
 Simuloi asiakastukipuhelu englanniksi. Asiakas kertoo, että kirjautuminen epäonnistuu. Sinun pitää selvittää, mitä hän on jo yrittänyt, mitä selainta hän käyttää ja milloin ongelma alkoi. Älä lupaa korjausta, jota et voi taata. Käytä varovaista modaalisuutta: `It might be related to the session timeout`, `We should have a fix by tomorrow`.
 
 Kirjoita puhelun jälkeen 100 sanan sähköposti, jossa toistat ongelman, kerrot seuraavan askeleen ja annat realistisen aikataulun. Käytä vähintään kahta ehdollista rakennetta ja kahta modaaliverbiä. Tämä on B1-näytön ydin: selviät tilanteesta itsenäisesti ja viestit ymmärrettävästi. (SRC-0001#moduuli-6)
+
+## Arviointikriteerit
+
+| Kohde | Kriteeri | Sidottu oppitunnin tavoitteisiin |
+| :--- | :--- | :--- |
+| Rakenne | Käytä oikeita modaalirakenteita | Oikea sävy modaaliverbin jälkeen |
+| Sanasto | Käytä oikeita arjen ilmauksia | Kohtelias ilmaus ilman liioittelua |
+| Viestintä | Kerro ongelma, yritys ja pyyntö | Selkeä ja kohtelias viestintä |
 
 ## Yhteenveto
 

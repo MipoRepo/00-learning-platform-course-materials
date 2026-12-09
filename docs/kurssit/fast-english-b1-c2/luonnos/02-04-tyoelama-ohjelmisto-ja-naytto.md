@@ -3,9 +3,8 @@ id: 02-04-tyoelama-ohjelmisto-ja-naytto
 title: Työelämäviestintä, ohjelmistosanasto ja B1-näyttö
 module: 02-b1-vahvistaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-10, SRC-0001#moduuli-11, SRC-0001#moduuli-12]
-estimated_minutes: 50
 ---
 
 ## Tavoite
@@ -16,7 +15,7 @@ Työelämän englanti on usein yksinkertaista ja toistuvaa. Samat rakenteet tois
 
 ## Itsensä esittely ja oman työn kuvaus
 
-Hyvä esittely vastaa kolmeen kysymykseen: kuka olet, mitä teet ja miksi se on kuulijalle merkityksellistä. Lyhyys on etu. 30 sekunnin esittely riittää useimpiin tilanteisiin.
+Hyvä esittely vastaa kolmeen kysymykseen: kuka olet, mitä teet ja miksi se on kuulijalle merkityksellistä. Lyhyys on etu. Lyhyt esittely (noin 150 sanaa) riittää useimpiin tilanteisiin.
 
 | Kysymys | Mallivastaus | Huomio |
 | :--- | :--- | :--- |
@@ -81,7 +80,7 @@ B1-näyttö yhdistää neljä taitoa samaan työpäivään. Näyttöä ei arvioi
 | Kuuntelu | Lyhyt työviesti tai keskustelu | Pääasia ja tärkein yksityiskohta |
 | Lukeminen | Lyhyt ohje tai sähköposti | Ymmärrät pyynnön ja vastaat siihen |
 | Kirjoittaminen | 120–150 sanan sähköposti | Rakenne, selkeys ja kohtelias sävy |
-| Puhuminen | 1–2 minuutin tilannepäivitys | Sujuvuus, selkeys ja rakenteen hallinta |
+| Puhuminen | Lyhyt tilannepäivitys (noin 180 sanaa) | Sujuvuus, selkeys ja rakenteen hallinta |
 
 Näytön jälkeen laadi virhelista. Kirjaa kolme asiaa: yksi toistuva kielioppivirhe, yksi sanastoaukko ja yksi viestintätilanne, jossa jäit jumiin. Valitse niistä yksi, jota harjoittelet seuraavassa moduulissa.
 
@@ -89,15 +88,23 @@ Näytön jälkeen laadi virhelista. Kirjaa kolme asiaa: yksi toistuva kielioppiv
 
 Kirjoita 150 sanan sähköposti, jossa kerrot kollegalle projektin viivästymisestä. Kerro syy, vaikutus, uusi aikataulu ja mitä tarvitset häneltä. Käytä vähintään kahta modaaliverbiä ja yhtä ehdollista rakennetta.
 
-Äänitä sen jälkeen 90 sekunnin suullinen versio samasta asiasta. Älä lue sähköpostia ääneen, vaan puhu omin sanoin. Kuuntele tallenne ja arvioi: tuliko pääasia selväksi ensimmäisen 20 sekunnin aikana? Oliko aikataulu konkreettinen? Pyysitkö apua selkeästi?
+Äänitä sen jälkeen lyhden suullisen versio samasta asiasta (noin 180 sanaa). Älä lue sähköpostia ääneen, vaan puhu omin sanoin. Kuuntele tallenne ja arvioi: tuliko pääasia selväksi ensimmäisen 20 sekunnin aikana? Oliko aikataulu konkreettinen? Pyysitkö apua selkeästi?
 
 Kirjoita lopuksi lyhyt bugikuvaus rakenteella oire, olosuhteet, vaikutus ja seuraava askel. Käytä vähintään neljää oppitunnin sanastosanoista.
 
 ## Työelämän sovellus
 
-Simuloi tilanne, jossa uusi kollega aloittaa tiimissäsi. Esittele itsesi ja työsi 30 sekunnissa. Kerro sen jälkeen, mitä tiimi tekee ja mitä hänen pitäisi tietää ensimmäisellä viikolla. Käytä selkeää yleiskieltä, koska kollega ei tunne tuotetta vielä.
+Simuloi tilanne, jossa uusi kollega aloittaa tiimissäsi. Esittele itsesi ja työsi lyhyenä (noin 150 sanaa). Kerro sen jälkeen, mitä tiimi tekee ja mitä hänen pitäisi tietää ensimmäisellä viikolla. Käytä selkeää yleiskieltä, koska kollega ei tunne tuotetta vielä.
 
-Pidä seuraavaksi 60 sekunnin tilannepäivitys rakenteella `completed`, `doing`, `blocked`. Kerro yksi asia jokaisesta. Tämä on sama rakenne, jota käytät päivittäisissä seisomispalavereissa ja myöhemmin B2-näytössä. (SRC-0001#moduuli-12)
+Pidä seuraavaksi lyhden tilannepäivitys rakenteella `completed`, `doing`, `blocked` (noin 180 sanaa). Kerro yksi asia jokaisesta. Tämä on sama rakenne, jota käytät päivittäisissä seisomispalavereissa ja myöhemmin B2-näytössä. (SRC-0001#moduuli-12)
+
+## Arviointikriteerit
+
+| Kohde | Kriteeri | Sidottu oppitunnin tavoitteisiin |
+| :--- | :--- | :--- |
+| Rakenne | Viivästysviesti: syy, vaikutus, uusi suunnitelma | Rakenteiden hallinta työssä |
+| Sanasto | Ohjelmistosanasto ja moduulit käytössä | Työelämän termistön käyttö |
+| Viestintä | Sähköposti ja puhe ymmärrettäviä | Selkeä itsenäinen viestintä |
 
 ## Yhteenveto
 

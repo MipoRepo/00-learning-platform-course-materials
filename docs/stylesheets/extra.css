@@ -8,11 +8,10 @@
   padding-right: max(1rem, 2vw);
 }
 
-/* Kiinteä alatunnisteen selauspalkki.
-   Edellinen- ja seuraava-nuolet pysyvät aina näkyvissä sivun alareunassa,
-   joten pitkässä dokumentissa ei tarvitse vierittää koko sivua alaspäin. */
+/* Alatunnisteen selauspalkki pysyy näkyvissä selaimen alareunassa,
+   mutta ei peitä sisältöä kiinteästi. */
 .md-footer__inner {
-  position: fixed;
+  position: sticky;
   right: 0;
   bottom: 0;
   left: 0;

@@ -3,9 +3,8 @@ id: 04-02-vaativa-kuuntelu-lahteet-ja-argumentointi
 title: Vaativa kuuntelu, lähdesynteesi ja vakuuttava argumentointi
 module: 04-c1-saavuttaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-31, SRC-0001#moduuli-32, SRC-0001#moduuli-33]
-estimated_minutes: 60
 ---
 
 ## Tavoite

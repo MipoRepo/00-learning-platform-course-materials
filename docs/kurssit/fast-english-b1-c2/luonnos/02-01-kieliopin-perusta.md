@@ -3,9 +3,8 @@ id: 02-01-kieliopin-perusta
 title: B1:n kielioppi – aikamuodot, lauserakenne ja artikkelit
 module: 02-b1-vahvistaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-1, SRC-0001#moduuli-2, SRC-0001#moduuli-3, SRC-0001#moduuli-4]
-estimated_minutes: 50
 ---
 
 ## Tavoite
@@ -20,9 +19,9 @@ Aloita rehellisellä arviolla. Merkitse itsellesi, missä olet vahva ja missä t
 
 | Osa-alue | Vahvuus | Kehityskohde | Konkreettinen näyttö |
 | :--- | :--- | :--- | :--- |
-| Kuuntelu | Ymmärrän pääasian | En erota yksityiskohtia | Tiivistä 2 minuutin nauha kolmella lauseella |
+| Kuuntelu | Ymmärrän pääasian | En erota yksityiskohtia | Tiivistä lyhyt äänite (noin 250 sanaa) kolmella lauseella |
 | Lukeminen | Löydän avainsanat | En tunnista näkökulmaa | Kirjoita, kuka väittää ja millä perusteella |
-| Puhuminen | Selviän tutuista aiheista | Artikkelit ja aikamuodot | Äänitä 90 sekunnin itsekuvaus |
+| Puhuminen | Selviän tutuista aiheista | Artikkelit ja aikamuodot | Äänitä lyhyt itsekuvaus (noin 150 sanaa) |
 | Kirjoittaminen | Saan viestin perille | Sidosteisuus ja rekisteri | Kirjoita 150 sanan sähköposti |
 | Kielioppi | Perusrakenteet | Perfect ja passiivi | Muunna 10 lausetta aikamuodosta toiseen |
 | Sanasto | Arkisanasto | Työelämän kollokaatiot | Kirjaa 10 ilmausta käyttöyhteyksineen |
@@ -94,6 +93,16 @@ Prepositiot kannattaa opetella kokonaisina ilmauksina, ei irrallaan. Et voi pä�
 !!! warning "Yleisin suomenkielisen oppijan virhe"
     Älä käytä `the`-artikkelia silloin, kun puhut asiasta yleisesti. `I like coffee` on oikein, `I like the coffee` tarkoittaa tiettyä kahvia. Sama sääntö koskee usein myös sanoja `information`, `advice` ja `feedback`: ne ovat laskemattomia, eivätkä ne ota monikkoa.
 
+## Used to ja would
+
+Used to kuvaa menneessä toistuvaa tilannetta, joka ei enää ole voimassa: `I used to take the bus to work`. Would kuvaa samaa, mutta sopii erityisen hyvin tarinalliseen kerronnassa: `Every morning, he would arrive early and make coffee`.
+
+| Rakenne | Muodostus | Esimerkki |
+| :--- | :--- | :--- |
+| Used to | used to + verbi | We used to deploy manually. |
+| Would | would + verbi | Before automation, we would deploy manually every Friday. |
+| Virhe | ~~I used to going~~ | I used to go to the gym. (infinitiivi, ei -ing-muotoa) |
+
 ## Harjoitus
 
 Kirjoita 180–220 sanan kuvaus omasta työpäivästäsi englanniksi. Käytä vähintään kuutta eri aikamuotoa ja merkitse ne alleviivaamalla tai lihavoimalla. Kerro, mitä teet yleensä, mitä teit eilen, mitä olet saanut valmiiksi ja mitä aiot tehdä huomenna.
@@ -115,9 +124,17 @@ Muunna sen jälkeen seuraavat kymmenen lausetta niin, että merkitys muuttuu tar
 
 ## Työelämän sovellus
 
-Pidä seuraavan sprintin alussa 90 sekunnin tilannepäivitys englanniksi. Kerro kolme asiaa: mitä teit edellisessä sprintissä, mitä teet nyt ja mitä olet saanut valmiiksi. Käytä rakennetta `I worked on…`, `I am currently…` ja `I have already…`.
+Pidä seuraavan sprintin alussa lyhyt tilannepäivitys englanniksi (noin 180 sanaa). Kerro kolme asiaa: mitä teit edellisessä sprintissä, mitä teet nyt ja mitä olet saanut valmiiksi. Käytä rakennetta `I worked on…`, `I am currently…` ja `I have already…`.
 
 Kirjoita sen jälkeen sama päivitys sähköpostiksi. Tiivistä puhe noin 80 sanaan ja käytä vähintään kolmea sidossanaa. Vertaa puhetta ja sähköpostia: kumpi oli selkeämpi ja miksi. Tämä harjoitus valmentaa B1-näyttöä, jossa arvioidaan sekä suullista että kirjallista viestintää. (SRC-0001#moduuli-12)
+
+## Arviointikriteerit
+
+| Kohde | Kriteeri | Sidottu oppitunnin tavoitteisiin |
+| :--- | :--- | :--- |
+| Rakenne | Käytä oikeaa aikamuotoa kuvatulle tilanteelle | Kyky valita puhuttuun tilanteeseen sopiva muoto |
+| Sanasto | Käytä arkisanastoa ja työelämän kokonaisuuksia | Oikea sanavalinta kontekstissa |
+| Viestintä | Kerro yleisiä toimista, eilistä ja tulevaisuutta | Selkeä ja ymmärrettävä viesti |
 
 ## Yhteenveto
 

@@ -3,9 +3,8 @@ id: 02-03-kuuntelu-lukeminen-kirjoittaminen
 title: Kuuntelu, lukeminen ja ymmärrettävä kirjoittaminen
 module: 02-b1-vahvistaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-8, SRC-0001#moduuli-9]
-estimated_minutes: 45
 ---
 
 ## Tavoite
@@ -86,7 +85,7 @@ Sidosteisuus syntyy siitä, että lauseet viittaavat toisiinsa. Käytä samoja a
 
 ## Harjoitus
 
-Kuuntele englanninkielinen 2–3 minuutin uutis- tai podcastikatkelma. Kirjoita ensin yksi lause pääajatuksesta. Kirjoita sen jälkeen viisi yksityiskohtaa: numerot, nimet, päivämäärät ja syyt. Kuuntele kolmannen kerran ja korjaa väärin kuulemasi kohdat.
+Kuuntele englanninkielinen lyhyt uutis- tai podcastikatkelma (noin 300 sanaa). Kirjoita ensin yksi lause pääajatuksesta. Kirjoita sen jälkeen viisi yksityiskohtaa: numerot, nimet, päivämäärät ja syyt. Kuuntele kolmannen kerran ja korjaa väärin kuulemasi kohdat.
 
 Lue sen jälkeen lyhyt ohje tai työviesti ja tiivistä se viiteen kohtaan omin sanoin. Älä kopioi lauseita. Kirjoita lopuksi 120–150 sanan sähköposti, jossa pyydät lisätietoa tai käyttöoikeutta. Käytä vähintään neljää sidossanaa ja yhtä kohteliasta pyyntöä.
 
@@ -95,6 +94,14 @@ Lue sen jälkeen lyhyt ohje tai työviesti ja tiivistä se viiteen kohtaan omin 
 Ota tallenne viimeisimmästä tiimipalaverista tai kuuntele lyhyt tuote-esittely. Kirjoita muistio, jossa on kolme osaa: päätökset, avoimet kysymykset ja seuraavat askeleet. Käytä rakennetta `We decided to…`, `It is still unclear whether…` ja `The next step is to…`.
 
 Lähetä muistio kuvitteelliselle kollegalle englanniksi. Tarkista ennen lähettämistä, että jokainen väite on kuultu nauhalta eikä oletettu. Tämä harjoitus yhdistää kuuntelun, lukemisen ja kirjoittamisen samaan työtilanteeseen ja valmentaa B1-näytön kuullun tiivistämistä. (SRC-0001#moduuli-9)
+
+## Arviointikriteerit
+
+| Kohde | Kriteeri | Sidottu oppitunnin tavoitteisiin |
+| :--- | :--- | :--- |
+| Kuuntelu | Erota pääajatus ja yksityiskohdat | Kuuntelustrategian soveltaminen |
+| Lukeminen | Erota pääajatus, yksityiskohdat ja näkökulma | Tekstin rakenteen ymmärtäminen |
+| Kirjoittaminen | Pyyntö näkyvissä, sidossanat käytössä | Ymmärrettävä sähköposti |
 
 ## Yhteenveto
 

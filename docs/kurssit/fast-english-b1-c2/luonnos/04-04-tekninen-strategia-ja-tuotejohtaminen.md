@@ -3,9 +3,8 @@ id: 04-04-tekninen-strategia-ja-tuotejohtaminen
 title: Tekninen strategia, arkkitehtuuri ja tuotejohtaminen
 module: 04-c1-saavuttaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-37, SRC-0001#moduuli-38]
-estimated_minutes: 55
 ---
 
 ## Tavoite

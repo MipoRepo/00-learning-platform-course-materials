@@ -3,9 +3,8 @@ id: 03-02-yhteiskunta-kuuntelu-ja-lahteet
 title: Yhteiskunta, vaativa kuuntelu ja lähteiden arviointi
 module: 03-b2-rakentaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-15, SRC-0001#moduuli-16, SRC-0001#moduuli-17]
-estimated_minutes: 55
 ---
 
 ## Tavoite
@@ -87,13 +86,21 @@ Valitse kaksi lyhyttä englanninkielistä tekstiä samasta yhteiskunnallisesta a
 
 Kirjoita sen jälkeen 150–180 sanan synteesi, jossa yhdistät molemmat tekstit. Älä kirjoita peräkkäisiä tiivistelmiä. Erottele, mistä lähteet ovat samaa mieltä, mistä eri mieltä ja mikä on oma johtopäätöksesi.
 
-Kuuntele lopuksi 3–5 minuutin englanninkielinen keskustelu tai haastattelu. Kirjaa pääajatus, kaksi yksityiskohtaa, puhujan asenne ja yksi asia, joka jäi epäselväksi. Palauta nauha kohtaan, jossa tulkintasi oli epävarma.
+Kuuntele lopuksi lyhden englanninkielisen keskustelun tai haastattelun (noin 400 sanaa). Kirjaa pääajatus, kaksi yksityiskohtaa, puhujan asenne ja yksi asia, joka jäi epäselväksi. Palaa kohtaan, jossa tulkintasi oli epävarma.
 
 ## Työelämän sovellus
 
 Kuvittele, että kaksi tiimiä on eri mieltä arkkitehtuuriratkaisusta. Toinen puolustaa nopeaa julkaisua, toinen pitkän aikavälin ylläpidettävyyttä. Kuuntele tai lue molempien perustelut ja kirjoita synteesi, jossa erotat faktat, oletukset ja riskit.
 
-Pidä sen jälkeen 3 minuutin puhe, jossa esität oman suosituksesi. Käytä vähintään kahta myönnytystä ja yhtä varovaista väitettä. Vastaa lopuksi kolmeen jatkokysymykseen. Tämä harjoitus valmentaa B2-näytön keskustelua ja teknistä perustelua. (SRC-0001#moduuli-17)
+Pidä sen jälkeen lyhden puheen, jossa esität oman suosituksesi (noin 180 sanaa). Käytä vähintään kahta myönnytystä ja yhtä varovaista väitettä. Vastaa lopuksi kolmeen jatkokysymykseen. Tämä harjoitus valmentaa B2-näytön keskustelua ja teknistä perustelua. (SRC-0001#moduuli-17)
+
+## Arviointikriteerit
+
+| Kohde | Kriteeri | Sidottu oppitunnin tavoitteisiin |
+| :--- | :--- | :--- |
+| Rakenne | Väite, perustelu, esimerkki | Abstraktien aiheiden käsittely |
+| Sanasto | Aksenttien ja asenteiden tunnistaminen | Kuuntelustrategioiden soveltaminen |
+| Viestintä | Kriittinen lukeminen ja synteesi | Lähteiden vertailu ja oman kannan muodostaminen |
 
 ## Yhteenveto
 

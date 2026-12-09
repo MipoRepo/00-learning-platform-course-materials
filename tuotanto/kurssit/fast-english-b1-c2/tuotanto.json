@@ -1,31 +1,38 @@
 {
   "course_id": "fast-english-b1-c2",
   "title": "Fast English (B1–C1) – Demokurssi",
-  "status": "luonnos",
+  "status": "hyväksytty",
   "language": "fi",
   "languages": ["fi"],
   "default_language": "fi",
-  "level": "B1-C1",
-  "version": "0.2.0",
+  "level": "B1-C2",
+  "version": "1.0.0",
   "schema_version": "0.1.0",
   "owner": "Mikko Pohjola",
   "created": "2026-12-05",
-  "updated": "2026-12-08",
-  "approved_by": null,
+  "updated": "2026-12-09",
+  "approved_by": "Mikko Pohjola",
   "approved_commit": null,
   "source_registry": "lahteet/lahderekisteri.json",
   "titles": {
     "fi": "Fast English (B1–C1) – Demokurssi"
   },
   "descriptions": {
-    "fi": "Laaja englannin teho-ohjelma, joka vie keskitasolta (B1) itsenäiseen C1-tasoon. Painopiste on arjen viestinnässä, ohjelmistotyön englannissa ja vaativassa asiantuntijaviestinnässä."
+    "fi": "Laaja englannin teho-ohjelma, joka vie keskitasolta (B1) itsenäiseen C2-tasoon. Painopiste on arjen viestinnässä, ohjelmistotyön englannissa ja vaativassa asiantuntijaviestinnässä."
   },
   "modules": [
     {
-      "module_id": "01-perusteet",
-      "order": 1,
+      "module_id": "00-perusteet",
+      "order": 0,
       "titles": {
         "fi": "Kurssin periaatteet ja eteneminen"
+      }
+    },
+    {
+      "module_id": "01-a1-b1-kielioppi",
+      "order": 1,
+      "titles": {
+        "fi": "A1–B1-kielioppi"
       }
     },
     {
@@ -50,10 +57,24 @@
       }
     },
     {
-      "module_id": "05-aantaminen-ja-puhe",
+      "module_id": "05-c2-jatko",
       "order": 5,
       "titles": {
+        "fi": "C2-jatko"
+      }
+    },
+    {
+      "module_id": "06-aantaminen-ja-puhe",
+      "order": 6,
+      "titles": {
         "fi": "Ääntäminen ja puheharjoitukset"
+      }
+    },
+    {
+      "module_id": "07-cefr-ja-resurssit",
+      "order": 7,
+      "titles": {
+        "fi": "CEFR ja opiskeluresurssit"
       }
     }
   ],
@@ -70,5 +91,5 @@
     "repo": "MipoRepo/learning-platform-app",
     "content_path": "content-modules/fast-english-b1-c2"
   },
-  "notes": "MVP:n pilottikurssi. Kurssi laajentaa lahteen 41 moduulia viideksi osaksi ja 16 syvemmaksi oppitunniksi. Vain hyvaksytty sisalto viedaan app-repoon."
+  "notes": "MVP:n pilottikurssi. Kurssi on uudelleenjärjestelty Moduuleiksi 0–7 (37 oppituntia). A1–B1-kielioppi (Moduuli 1), sanastotaulukot ja virheanalyysit jokaisessa oppitunnissa, tekoälypuheharjoittelu, C2-pakollinen jatko. Vain hyväksytty sisältö viedään app-repoon."
 }

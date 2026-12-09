@@ -1,9 +1,13 @@
 ---
+id: 01-03-kysymykset-ja-modaaliverbit
 title: "Kielioppi 3: Kysymykset ja modaaliverbit"
-status: luonnos
+module: 01-a1-b1-kielioppi
+language: fi
+status: hyväksytty
+sources: [SRC-0001#moduuli-5, SRC-0001#moduuli-6]
 ---
 
-# Kysymykset ja modaaliverbit
+(Lähde: SRC-0001#moduuli-5)
 
 Tämä osa sisältää luvut 8–9 täysimittaisina. Luvut etenevät alkuperäisen oppaan järjestyksessä: ensin sääntö ja muodostus, sitten esimerkit ja tavalliset virheet.
 

@@ -3,9 +3,8 @@ id: 03-04-palaute-projektit-ja-prosessit
 title: Palaute, projektin tila ja ketterät prosessit
 module: 03-b2-rakentaminen
 language: fi
-status: luonnos
+status: hyväksytty
 sources: [SRC-0001#moduuli-21, SRC-0001#moduuli-22, SRC-0001#moduuli-23]
-estimated_minutes: 50
 ---
 
 ## Tavoite
@@ -101,7 +100,15 @@ Valmistele lopuksi retrospektiivin puheenvuoro: yksi asia, joka toimi, yksi asia
 
 Simuloi palautekeskustelu, jossa toimitus ei vastaa sovittua laatua. Aloita havainnolla, kerro vaikutus asiakkaaseen ja kysy, mitä tukea toinen tarvitsee. Älä syytä. Sovi korjaussuunnitelma, jossa on tekijä ja päivämäärä.
 
-Pidä sen jälkeen 3 minuutin tilannepäivitys, jossa nimeät yhden riippuvuuden, yhden riskin ja yhden lievennyksen. Kerro, mitä päätöstä tarvitset ja keneltä. Tämä harjoitus valmentaa B2-näytön priorisointia ja vaikean tilanteen käsittelyä. (SRC-0001#moduuli-22)
+Pidä sen jälkeen lyhden tilannepäivitys, jossa nimeät yhden riippuvuuden, yhden riskin ja yhden lievennyksen (noin 180 sanaa). Kerro, mitä päätöstä tarvitset ja keneltä. Tämä harjoitus valmentaa B2-näytön priorisointia ja vaikean tilanteen käsittelyä. (SRC-0001#moduuli-22)
+
+## Arviointikriteerit
+
+| Kohde | Kriteeri | Sidottu oppitunnin tavoitteisiin |
+| :--- | :--- | :--- |
+| Rakenne | Havainto, vaikutus, pyyntö | Rakentava palaute |
+| Sanasto | Riippuvuudet, riskit, lieventymät | Projektin tilan käsittely |
+| Viestintä | Huolen sitominen työhön | Kohtelias palaute |
 
 ## Yhteenveto
 
