@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.20  
+**Versio:** 1.21  
 **Päiväys:** 9.12.2026  
 **Tila:** Toteutus käynnissä – pilottikurssi hyväksytty, viety app-repoon ja mergattu; deploy GitHubista Azureen seuraavana
 **Omistaja:** Mikko  
@@ -204,6 +204,9 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-076 | Malli C -suunnitelma | P2 | HUB-067 | todo | 5.12.2026 | Tilit, tallennus ja moderointi suunniteltu. |
 | HUB-077 | Kartoita ympäristön teknologiat | P2 | HUB-067 | todo | 9.12.2026 | Teknologialista kirjattu: Python/FastAPI, Pydantic, SQLAlchemy (SQLite/PostgreSQL), Next.js/React/TypeScript, Tailwind CSS, Docker, GitHub Actions CI, Playwright, Postman/Newman, MkDocs ja Azure. |
 | HUB-078 | Luo teknologiademokurssit MVP-versioon | P2 | HUB-077 | todo | 9.12.2026 | 1–2 pilottikurssia luotu docs-repon luentomateriaalista hubin putken kautta (lähteet → luonnokset → tarkistus → hyväksyntä → JSON → vienti); alustan yleiskäyttöisyys osoitettu käytännössä. |
+| HUB-079 | Varmista kuvien, videoiden ja erilaisten dokumenttien tuki ja ota käyttöön | P2 | HUB-067 | todo | 9.12.2026 | Skeema, builderi, validaattori ja renderöinti tukevat kuva-, video- ja dokumenttilohkoja; assettien tallennus ja tarjoilu toimii; mallipohjat ja promptit päivitetty vastaavasti. |
+| HUB-080 | Äänen ja puheen tunnistuksen selvitys ja demo | P2 | HUB-079 | todo | 9.12.2026 | Selvitys puheentunnistuksen käyttömahdollisuuksista oppitunneilla sekä videoiden (esim. YouTube) ääniraidan litteroinnista tekstiksi; teknologiat, kustannukset ja lisenssit arvioitu, demo toteutettu tarvittaessa. |
+| HUB-081 | Teams- ja Zoom-litterointien tuonnin selvitys | P2 | HUB-080 | todo | 9.12.2026 | Selvitys Teams- ja Zoom-tallenteiden litterointien (VTT/SRT/DOCX/TXT) tuonnista järjestelmään kurssimateriaaliksi ja muistiinpanoiksi; tuonnin työnkulku ja muodot määritelty. |
 
 ---
 
@@ -298,3 +301,4 @@ Seuraavaksi: **HUB-056** – deploy GitHubista Azureen (app-palvelin) sekä **HU
 | 1.17 | 8.12.2026 | Pilottikurssi kirjoitettu suomeksi: `SRC-0001` purettu ja rekisteröity, suunnitelma laajennettu viideksi moduuliksi ja 16 oppitunniksi, kaikki oppitunnit kirjoitettu `luonnos/`-kansioon. Kurssi on toistaiseksi suomenkielinen; englanninkieliset käännökset siirretty erilliseen vaiheeseen. HUB-037, HUB-040, HUB-042 ja HUB-043 valmiina; HUB-038 ja HUB-044 odottavat. |
 | 1.19 | 9.12.2026 | TODO-statukset päivitetty vastaamaan tilannetta: pilottikurssi tarkistettu, hyväksytty, rakennettu JSONiksi ja viety app-repoon (PR mergattu); deploy nimetty tehtäväksi GitHubista Azureen (HUB-056). |
 | 1.20 | 9.12.2026 | Lisätty v1.1-backlogiin ympäristön teknologioiden kartoitus (HUB-077) ja teknologiademokurssien luonti MVP-versioon (HUB-078). |
+| 1.21 | 9.12.2026 | Lisätty v1.1-backlogiin kuvien, videoiden ja dokumenttien tuen käyttöönotto (HUB-079), äänen ja puheen tunnistuksen selvitys ja demo (HUB-080) sekä Teams- ja Zoom-litterointien tuonnin selvitys (HUB-081). Deploy GitHubista Azureen säilyy seuraavana vaiheena (HUB-056). |
