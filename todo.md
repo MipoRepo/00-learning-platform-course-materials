@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.19  
+**Versio:** 1.20  
 **Päiväys:** 9.12.2026  
 **Tila:** Toteutus käynnissä – pilottikurssi hyväksytty, viety app-repoon ja mergattu; deploy GitHubista Azureen seuraavana
 **Omistaja:** Mikko  
@@ -202,6 +202,8 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-074 | Kansikuva | P2 | HUB-067 | todo | 5.12.2026 | Asset-pipeline ja katalogi. |
 | HUB-075 | Interaktiiviset lohkot | P2 | HUB-067 | todo | 5.12.2026 | `exercise` ja `quiz` skeemassa. |
 | HUB-076 | Malli C -suunnitelma | P2 | HUB-067 | todo | 5.12.2026 | Tilit, tallennus ja moderointi suunniteltu. |
+| HUB-077 | Kartoita ympäristön teknologiat | P2 | HUB-067 | todo | 9.12.2026 | Teknologialista kirjattu: Python/FastAPI, Pydantic, SQLAlchemy (SQLite/PostgreSQL), Next.js/React/TypeScript, Tailwind CSS, Docker, GitHub Actions CI, Playwright, Postman/Newman, MkDocs ja Azure. |
+| HUB-078 | Luo teknologiademokurssit MVP-versioon | P2 | HUB-077 | todo | 9.12.2026 | 1–2 pilottikurssia luotu docs-repon luentomateriaalista hubin putken kautta (lähteet → luonnokset → tarkistus → hyväksyntä → JSON → vienti); alustan yleiskäyttöisyys osoitettu käytännössä. |
 
 ---
 
@@ -294,3 +296,5 @@ Seuraavaksi: **HUB-056** – deploy GitHubista Azureen (app-palvelin) sekä **HU
 | 1.15 | 7.12.2026 | Hyväksynnän valvonta toteutettu: `CODEOWNERS` suojaa hyväksyntätiedostot, validaattori tarkistaa `approved_by`- ja `approved_commit`-kentät, hyväksyntäsivun yhteneväisyyden sekä git-historiasta commitin olemassaolon, esivanhemmuuden, muuttuneet tiedostot ja ihmisen tekijyyden. CI tarkistaa historian `--approval-history`-lipulla. 8 uutta testiä, yhteensä 201 vihreänä. HUB-047 valmis. |
 | 1.16 | 7.12.2026 | Branch protection otettu käyttöön `main`-branchilla: pakollinen pull request ja code owner -review, neljä pakollista CI-tarkistusta, ajan tasalla oleva haarautuma, ei force pushia eikä branchin poistoa. CODEOWNERS-tiedosto validoituu ilman virheitä. HUB-066 valmis. |
 | 1.17 | 8.12.2026 | Pilottikurssi kirjoitettu suomeksi: `SRC-0001` purettu ja rekisteröity, suunnitelma laajennettu viideksi moduuliksi ja 16 oppitunniksi, kaikki oppitunnit kirjoitettu `luonnos/`-kansioon. Kurssi on toistaiseksi suomenkielinen; englanninkieliset käännökset siirretty erilliseen vaiheeseen. HUB-037, HUB-040, HUB-042 ja HUB-043 valmiina; HUB-038 ja HUB-044 odottavat. |
+| 1.19 | 9.12.2026 | TODO-statukset päivitetty vastaamaan tilannetta: pilottikurssi tarkistettu, hyväksytty, rakennettu JSONiksi ja viety app-repoon (PR mergattu); deploy nimetty tehtäväksi GitHubista Azureen (HUB-056). |
+| 1.20 | 9.12.2026 | Lisätty v1.1-backlogiin ympäristön teknologioiden kartoitus (HUB-077) ja teknologiademokurssien luonti MVP-versioon (HUB-078). |
