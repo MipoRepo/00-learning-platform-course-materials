@@ -93,7 +93,7 @@ AI-työnkulun promptit. **Versioituja** — muutosten jälkeen on nostettava ver
 | `06-korjaus.md` | Korjausohjeet (minimikorjaus, ei uusia otsikoita/taulukoita) |
 
 ### `skeemat/`
-App-repon skeemasta (`F:\00-Learning-platform-app\backend\schemas.py`) generoidut JSON-skeemat. **Ei muokata käsin** — aja `tyokalut/sync_schema.py`.
+App-repon skeemasta (`backend/schemas.py` app-repossa) generoidut JSON-skeemat. **Ei muokata käsin** — aja `tyokalut/sync_schema.py`.
 
 | Tiedosto | Sisältö |
 |---|---|
