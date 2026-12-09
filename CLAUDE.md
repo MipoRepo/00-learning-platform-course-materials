@@ -13,8 +13,8 @@ Tämä repo on **kurssien suunnittelu- ja tuotantovaihetta** varten.
 
 ## Kurssirakenne
 
-- Moduulit 0–6 (yhteensä 7 moduulia)
-- 31 oppituntia
+- Moduulit 0–7 (yhteensä 8 moduulia)
+- 41 oppituntia (Fast English -demokurssi)
 
 ## Kansiorakenne
 
