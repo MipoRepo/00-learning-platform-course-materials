@@ -1,7 +1,7 @@
 # Kurssituotannon hub – toteutussuunnitelma
 
 **Projekti:** `learning-platform-course-materials`  
-**Versio:** 1.21  
+**Versio:** 1.22  
 **Päiväys:** 9.12.2026  
 **Tila:** Toteutus käynnissä – pilottikurssi hyväksytty, viety app-repoon ja mergattu; deploy GitHubista Azureen seuraavana
 **Omistaja:** Mikko  
@@ -207,6 +207,7 @@ lähteet → suunnitelma → Markdown-luonnokset → tarkistus
 | HUB-079 | Varmista kuvien, videoiden ja erilaisten dokumenttien tuki ja ota käyttöön | P2 | HUB-067 | todo | 9.12.2026 | Skeema, builderi, validaattori ja renderöinti tukevat kuva-, video- ja dokumenttilohkoja; assettien tallennus ja tarjoilu toimii; mallipohjat ja promptit päivitetty vastaavasti. |
 | HUB-080 | Äänen ja puheen tunnistuksen selvitys ja demo | P2 | HUB-079 | todo | 9.12.2026 | Selvitys puheentunnistuksen käyttömahdollisuuksista oppitunneilla sekä videoiden (esim. YouTube) ääniraidan litteroinnista tekstiksi; teknologiat, kustannukset ja lisenssit arvioitu, demo toteutettu tarvittaessa. |
 | HUB-081 | Teams- ja Zoom-litterointien tuonnin selvitys | P2 | HUB-080 | todo | 9.12.2026 | Selvitys Teams- ja Zoom-tallenteiden litterointien (VTT/SRT/DOCX/TXT) tuonnista järjestelmään kurssimateriaaliksi ja muistiinpanoiksi; tuonnin työnkulku ja muodot määritelty. |
+| HUB-082 | Demoa tulevaisuuden ominaisuuksien käyttöliittymiä visuaalisesti verkkosivulla | P1 | HUB-067 | todo | 9.12.2026 | Etusivulle/demo-näkymiin toteutettu visuaaliset mockupit tulevista ominaisuuksista (kurssin luonti AI-professorilla, osallistujahallinta, hallintapaneeli, kirjautuminen, kurssitodistukset, media sekä litterointien tuonti) ilman taustatoiminnallisuutta; nykyinen toiminnallisuus ja CI säilyvät ennallaan. |
 
 ---
 
@@ -302,3 +303,4 @@ Seuraavaksi: **HUB-056** – deploy GitHubista Azureen (app-palvelin) sekä **HU
 | 1.19 | 9.12.2026 | TODO-statukset päivitetty vastaamaan tilannetta: pilottikurssi tarkistettu, hyväksytty, rakennettu JSONiksi ja viety app-repoon (PR mergattu); deploy nimetty tehtäväksi GitHubista Azureen (HUB-056). |
 | 1.20 | 9.12.2026 | Lisätty v1.1-backlogiin ympäristön teknologioiden kartoitus (HUB-077) ja teknologiademokurssien luonti MVP-versioon (HUB-078). |
 | 1.21 | 9.12.2026 | Lisätty v1.1-backlogiin kuvien, videoiden ja dokumenttien tuen käyttöönotto (HUB-079), äänen ja puheen tunnistuksen selvitys ja demo (HUB-080) sekä Teams- ja Zoom-litterointien tuonnin selvitys (HUB-081). Deploy GitHubista Azureen säilyy seuraavana vaiheena (HUB-056). |
+| 1.22 | 9.12.2026 | Lisätty backlogiin tulevaisuuden ominaisuuksien käyttöliittymien visuaalinen demoaminen verkkosivulla (HUB-082): mockup-näkymät esim. kurssin luontiin AI-professorilla ilman taustatoiminnallisuutta. |

@@ -9,16 +9,16 @@ Tämä sivu kokoaa pää-TODO:n ja kurssien TODOt. Sivu generoidaan `todo.md`- j
 
 | Kohde | Arvo |
 | :--- | ---: |
-| Tehtäviä yhteensä | 85 |
+| Tehtäviä yhteensä | 86 |
 | Valmiit | 67 |
 | Työn alla | 0 |
 | Tarkistuksessa | 0 |
 | Estetty | 2 |
-| Aloittamatta | 16 |
-| Valmiusaste | 79 % |
+| Aloittamatta | 17 |
+| Valmiusaste | 78 % |
 | MVP-valmius | 92 % (67/73) |
 
-Pää-TODO: `todo.md` (versio 1.21, päiväys 9.12.2026). Projektin tila: Toteutus käynnissä – pilottikurssi hyväksytty, viety app-repoon ja mergattu; deploy GitHubista Azureen seuraavana.
+Pää-TODO: `todo.md` (versio 1.22, päiväys 9.12.2026). Projektin tila: Toteutus käynnissä – pilottikurssi hyväksytty, viety app-repoon ja mergattu; deploy GitHubista Azureen seuraavana.
 
 ## Pää-TODO:n vaiheet
 
@@ -30,7 +30,7 @@ Pää-TODO: `todo.md` (versio 1.21, päiväys 9.12.2026). Projektin tila: Toteut
 | Vaihe 3 – Sisältö ja hyväksyntä | 9 | 8 | 0 | 0 | 89 % |
 | Vaihe 4 – JSON ja vienti | 7 | 6 | 0 | 1 | 86 % |
 | Vaihe 5 – CI ja julkaisu | 8 | 7 | 0 | 1 | 88 % |
-| Vaihe 6 – v1.1 backlog | 12 | 0 | 0 | 12 | 0 % |
+| Vaihe 6 – v1.1 backlog | 13 | 0 | 0 | 13 | 0 % |
 
 ## Seuraava tehtävä
 
