@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="fi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kokeiden hallinnan visuaalinen malli — geneerinen esimerkki</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#17233b; --muted:#64748b;
+    --line:#e2e8f0; --primary:#2563eb; --primary-soft:#dbeafe;
+    --radius:14px; --shadow:0 1px 3px rgba(15,23,42,.08),0 4px 14px rgba(15,23,42,.06);
+  }
+  [data-theme="dark"]{
+    --bg:#0f172a; --card:#1e293b; --ink:#e8eef8; --muted:#94a3b8;
+    --line:#334155; --primary:#60a5fa; --primary-soft:#1e3a5f;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1400px;margin:0 auto;padding:12px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topbar h1{font-size:18px;margin:0;font-weight:700}
+  .demo-badge{background:var(--primary-soft);color:var(--primary);border:1px solid var(--primary);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+  .spacer{flex:1}
+  .saved{font-size:13px;color:var(--muted)}
+  button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;font-size:13px}
+  button:hover{border-color:var(--primary)}
+  button.primary{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+  button.primary:hover{filter:brightness(1.08)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  main{max-width:1400px;margin:0 auto;padding:16px 18px 28px;display:grid;grid-template-columns:280px minmax(0,1fr) 320px;gap:16px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .panel > h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0;padding:13px 15px 8px}
+  .panel .body{padding:0 15px 14px}
+  details{border-top:1px solid var(--line);padding:6px 0}
+  details:first-of-type{border-top:none}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:6px 2px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+  details[open] summary::before{transform:rotate(90deg)}
+  .mod-count{margin-left:auto;font-size:12px;color:var(--muted);font-weight:500}
+  .lesson{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:none;background:transparent;padding:6px 8px 6px 22px;border-radius:8px;font-size:13.5px;color:var(--ink)}
+  .lesson:hover{background:var(--primary-soft)}
+  .lesson.active{background:var(--primary-soft);outline:1px solid var(--primary)}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .dot.done{background:#22c55e}.dot.progress{background:#eab308}.dot.todo{background:#fb923c}
+  .add-row{padding:10px 15px 14px;display:flex;gap:8px}
+  .chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid;margin-left:auto;flex:none}
+  .chip-draft{background:#e0e7ff;border-color:#a5b4fc;color:#3730a3}
+  .chip-review{background:#fef9c3;border-color:#facc15;color:#854d0e}
+  .chip-approved{background:#dcfce7;border-color:#86efac;color:#166534}
+  .chip-warn{background:#fef9c3;border-color:#facc15;color:#854d0e}
+  .chip-future{background:transparent;border-color:var(--primary);color:var(--primary)}
+  .editor-head{padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+  .editor-head h2{margin:0 0 4px;font-size:20px}
+  .editor-head p{margin:0;color:var(--muted);font-size:13px}
+  .blocks{padding:12px 18px;display:flex;flex-direction:column;gap:12px}
+  .block{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+  .block-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .handle{color:var(--muted);cursor:grab;user-select:none}
+  .block-type{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--primary)}
+  .block h3{margin:2px 0 6px;font-size:17px}
+  .block p{margin:0 0 6px;line-height:1.55;font-size:14.5px}
+  .block.future{border-style:dashed;background:transparent}
+  .block.future .block-type{color:var(--muted)}
+  .callout{border-left:4px solid var(--primary);background:var(--primary-soft);border-radius:0 10px 10px 0;padding:10px 13px}
+  [data-theme="dark"] .callout{background:#1e3a5f}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:4px 0}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  th{background:var(--primary-soft);font-weight:600}
+  .add-blocks{padding:0 18px 14px;display:flex;gap:8px;flex-wrap:wrap}
+  .editor-foot{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .validation{font-size:13px;color:var(--muted)}
+  .validation b{color:#16a34a}
+  .inspector{position:sticky;top:78px}
+  .field{padding:11px 0;border-top:1px solid var(--line)}
+  .field:first-child{border-top:none;padding-top:2px}
+  .field h3{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0}
+  .kv span:first-child{color:var(--muted)}
+  .steps{display:flex;flex-wrap:wrap;gap:5px}
+  .step{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
+  .step.now{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}
+  .src{display:inline-block;background:var(--primary-soft);color:var(--primary);border-radius:7px;padding:2px 8px;font-size:12px;font-weight:600;margin:2px 3px 2px 0}
+  .tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;margin:2px 3px 2px 0}
+  .findings{margin:0;padding-left:17px;font-size:13px;line-height:1.5}
+  .info{max-width:1400px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:13px}
+  .mtabs{display:none}
+  @media (max-width:1080px){ main{grid-template-columns:230px minmax(0,1fr)} .inspector{grid-column:1/-1;position:static} }
+  @media (max-width:760px){
+    main{grid-template-columns:1fr}
+    .mtabs{display:flex;gap:6px;padding:10px 18px 0;max-width:1400px;margin:0 auto;width:100%}
+    .mtabs button{flex:1}
+  }
+
+  /* Oikean paneelin välilehdet */
+  .rtabs{display:flex;gap:6px;padding:12px 15px 0}
+  .rtab{flex:1;font-size:12px;font-weight:600;padding:8px 6px;text-align:center}
+  .rtab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .tab-panel[hidden]{display:none}
+  .ai-field{padding:9px 0;border-top:1px solid var(--line)}
+  .ai-field:first-child{border-top:none;padding-top:2px}
+  .ai-field label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .ai-field input[type="text"], .ai-field textarea, .ai-field select{width:100%;font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+  .ai-field textarea{min-height:74px;resize:vertical}
+  .ai-check{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:3px 0;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500}
+  .ai-check input{width:auto}
+  .mat-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin:6px 0;font-size:13px;background:var(--card)}
+  .mat-row .mat-type{font-size:10.5px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.05em}
+  .mat-row button{margin-left:auto;padding:3px 9px;font-size:12px}
+
+  .doc-block{cursor:text}
+  .doc-block.selected{outline:2px solid var(--primary);outline-offset:3px}
+  .paper{background:#fff;color:#111827;margin:14px;padding:34px 40px;box-shadow:0 1px 4px rgba(15,23,42,.18);font-family:Arial,Helvetica,sans-serif}
+  .paper h3{font-size:24px;margin:0 0 10px}
+  .paper p{line-height:1.6;margin:0 0 12px}
+  .ai-check{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:4px 0}
+  .color-circle{width:64px;height:64px;border-radius:50%;border:1px solid var(--line);position:relative;flex:none;cursor:pointer;background:conic-gradient(#ff0000,#ff8000,#ffff00,#00d000,#00b0f0,#0000ff,#8000ff,#ff00a8,#ff0000)}
+  .color-circle-inner{position:absolute;inset:0;margin:auto;width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:#000}
+  .dlg-palette{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+  .dlg-swatch{height:32px;border-radius:6px;border:1px solid var(--line)}
+  .dlg-swatch.active{outline:2px solid var(--primary);outline-offset:1px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <h1>Kokeiden hallinta — [Kurssin aihe]</h1>
+    <span class="demo-badge">VISUAALINEN MALLI · DEMO</span>
+    <span class="spacer"></span>
+    <span class="saved" id="savedNote">Tämä malli ei tallenna tietoja</span>
+    <button type="button" id="homeBtn">← Etusivu</button>
+    <button type="button" id="themeBtn" aria-label="Vaihda vaalea ja tumma tila">🌗 Tumma tila</button>
+    <button type="button" id="previewBtn">Esikatsele oppijana</button>
+    <button type="button" class="primary" id="publishBtn" disabled title="Julkaise vaatii hyväksynnän (FR-28)">Julkaise</button>
+  </div>
+</header>
+
+<nav class="mtabs" aria-label="Mobiilinäkymän välilehdet">
+  <button type="button" data-target="treePanel">Rakenne</button>
+  <button type="button" data-target="editorPanel">Sisältö</button>
+  <button type="button" data-target="inspectorPanel">Tiedot</button>
+</nav>
+
+<main>
+  <!-- VASEN: rakennepuu -->
+  <section class="panel" id="treePanel" aria-label="Kurssin rakenne">
+    <h2>Kokeet, testit ja harjoitukset · [N] kohdetta</h2>
+    <div class="body">
+        <button type="button" id="frontBtn" class="lesson" style="font-weight:600;padding-left:8px"><span aria-hidden="true">⌂</span><span>Etusivu</span><span class="chip chip-draft">[Kurssin etusivu]</span></button>
+      </div>
+      <div class="body" id="tree" style="padding-top:0"></div>
+    <div class="add-row">
+      <button type="button" id="addModuleBtn">+ Aihe</button>
+      <button type="button" id="addLessonBtn">+ Osio</button>
+    </div>
+  </section>
+
+  <!-- KESKI: editori -->
+  <section class="panel" id="editorPanel" aria-label="Sisällön editori">
+    <div class="editor-head">
+      <h2 id="lessonTitle">Aiheen osio 1.1</h2>
+      <p><span id="lessonMeta">Aihe 1</span> · tunniste <b id="lessonId">[osion-id]</b> · tila: <span id="lessonState">kesken</span></p>
+    </div>
+
+    <div id="blocks">
+<div class="paper" id="paper">
+      <div id="docView">
+        <article class="doc-block" data-block><h3>Koe 1 — [Monivalintapohja]</h3></article>
+        <article class="doc-block" data-block><p><b>Ohjeet:</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Valitse oikea vaihtoehto jokaiseen kysymykseen.</p></article>
+        <article class="doc-block" data-block><p><b>1.</b> Lorem ipsum dolor sit amet?<br>A) [Vaihtoehto A]<br>B) [Vaihtoehto B]<br>C) [Vaihtoehto C]<br>D) [Vaihtoehto D]</p></article>
+        <article class="doc-block" data-block><p><b>2.</b> Täydennä lause: Lorem ipsum _____ dolor sit amet, consectetur adipiscing elit.</p></article>
+        <article class="doc-block" data-block>
+          <table>
+            <thead><tr><th>Kysymys</th><th>Pisteet</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>[1 p]</td></tr>
+              <tr><td>2</td><td>[1 p]</td></tr>
+              <tr><td>3</td><td>[2 p]</td></tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="doc-block" data-block><p><b>3. Avoin vastaus:</b> Lorem ipsum dolor sit amet — kirjoita vastauksesi alle.</p><p style="border-bottom:1px solid #94a3b8">&nbsp;</p><p style="border-bottom:1px solid #94a3b8">&nbsp;</p></article>
+      </div>
+      <div id="frontView" hidden>
+        <h3>[Kurssin aihe]</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Kurssin kuvaus ja tarkoitus näkyvät tässä oppijalle suunnitellulla etusivulla.</p>
+        <p><b>Kokeet</b><br><button type="button" class="front-link" data-lesson="[koe-1]" style="color:var(--primary);text-decoration:underline;background:none;border:none;padding:0;font:inherit;cursor:pointer">Koe 1 — Monivalinta</button></p>
+        <p><b>Testit</b><br><button type="button" class="front-link" data-lesson="[testi-1]" style="color:var(--primary);text-decoration:underline;background:none;border:none;padding:0;font:inherit;cursor:pointer">Testi 1 — Oikein/väärin</button></p>
+        <p><b>Harjoitukset</b><br><button type="button" class="front-link" data-lesson="[harjoitus-1]" style="color:var(--primary);text-decoration:underline;background:none;border:none;padding:0;font:inherit;cursor:pointer">Harjoitus 1 — Aukkotehtävät</button></p>
+      </div>
+    </div>
+    </div>
+
+    <div class="add-blocks">
+      <button type="button" data-add="Teksti">+ Teksti</button>
+      <button type="button" data-add="Taulukko">+ Taulukko</button>
+      <button type="button" data-add="Huomiolaatikko">+ Huomio</button>
+      <span class="validation" style="margin-left:auto"><b>✓ 0 estoa</b> · 2 huomautusta (lähteen lisenssi, toinen kieliversio puuttuu)</span>
+    </div>
+
+    <div class="editor-foot">
+      <button type="button" id="saveDraftBtn">Tallenna luonnos</button>
+      <button type="button" id="sendReviewBtn">Lähetä tarkistukseen</button>
+      <span class="validation" id="footNote">Julkaise aktivoituu vasta, kun oppitunti on hyväksytty-tilassa.</span>
+    </div>
+  </section>
+
+  <!-- OIKEA: tarkastuspaneeli -->
+  <aside class="panel inspector" id="inspectorPanel" aria-label="Oikean paneelin välilehdet ja työkalut">
+    <div class="rtabs" role="tablist" aria-label="Oikean paneelin välilehdet">
+      <button type="button" role="tab" class="rtab active" data-tab="tab-sources" aria-selected="true">Lähteet ja materiaalit</button>
+      <button type="button" role="tab" class="rtab" data-tab="tab-ai" aria-selected="false">AI-professori</button>
+      <button type="button" role="tab" class="rtab" data-tab="tab-tools" aria-selected="false">Muokkaustyökalut</button>
+    </div>
+
+    <!-- Välilehti 1: Lähteet ja materiaalit -->
+    <section class="tab-panel" id="tab-sources" role="tabpanel">
+      <h2>Lähteet</h2>
+      <div class="body">
+        <div class="field">
+          <span class="src">[SRC-XXX]</span><span class="src">[SRC-YYY]</span>
+          <div class="kv" style="margin-top:6px"><span>Lisenssi</span><b>[ei määritetty]</b></div>
+          <div class="kv"><span>Julkinen viite</span><b>[kyllä / ei]</b></div>
+          <div class="kv"><span>Tarkistustila</span><b>[tarkistamatta / tarkistettu]</b></div>
+          <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0"><span class="chip chip-warn" style="margin:0">Varoitus:</span> lähteen [SRC-YYY] lisenssitieto puuttuu.</p>
+        </div>
+        <div class="field">
+          <h3>Lisätyt materiaalit</h3>
+          <div id="materialList">
+            <div class="mat-row"><span class="mat-type">PDF</span><span>[Tiedoston nimi.pdf]</span><button type="button" class="mat-remove">Poista</button></div>
+            <div class="mat-row"><span class="mat-type">Teksti</span><span>[Tekstitiedoston nimi]</span><button type="button" class="mat-remove">Poista</button></div>
+            <div class="mat-row"><span class="mat-type">Linkki</span><span>[https://esimerkki.osoite]</span><button type="button" class="mat-remove">Poista</button></div>
+            <div class="mat-row"><span class="mat-type">Video</span><span>YouTube-video [https://esimerkki.osoite/video] — videon ääni litteroidaan tekstiksi ja tekstityksinä kurssimateriaalin pohjaksi (FR-26)</span><button type="button" class="mat-remove">Poista</button></div>
+          </div>
+          <button type="button" id="addMaterialBtn" style="margin-top:4px">+ Lisää materiaali</button>
+          <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Materiaalit ovat kurssin pohjana: AI-professori käyttää niitä luonnoksen laatimiseen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Välilehti 2: AI-professorin hallintapaneeli -->
+    <section class="tab-panel" id="tab-ai" role="tabpanel" hidden>
+      <h2>AI-professorin hallintapaneeli</h2>
+      <div class="body">
+        <div class="field">
+          <h3>Analyysi</h3>
+          <button type="button" class="primary" id="analyzeBtn" style="width:100%">Analysoi kurssimateriaali</button>
+          <p id="aiAnalysisStatus" style="font-size:13px;color:var(--muted);margin:8px 0 0">AI-professori käy lisätyt materiaalit läpi ja ehdottaa aiheet sekä koe-, testi- ja harjoitusvaihtoehdot.</p>
+          <div id="aiProposals" hidden style="margin-top:8px">
+            <label class="ai-check"><input type="checkbox" class="ai-proposal" data-group="0" data-title="Koe 3 — Monivalinta (Aihe 1)" checked> Aihe 1 → Koe: monivalinta, 8 kysymystä</label>
+            <label class="ai-check"><input type="checkbox" class="ai-proposal" data-group="1" data-title="Testi 2 — Oikein/väärin (Aihe 2)" checked> Aihe 2 → Testi: oikein/väärin, 6 väittämää</label>
+            <label class="ai-check"><input type="checkbox" class="ai-proposal" data-group="2" data-title="Harjoitus 2 — Aukkotehtävät (Aihe 1)" checked> Aihe 1 → Harjoitus: aukkotehtävät, 5 kohtaa</label>
+            <label class="ai-check"><input type="checkbox" class="ai-proposal" data-group="0" data-title="Koe 4 — Avoin vastaus (Aihe 3)"> Aihe 3 → Koe: avoin vastaus, 1 tehtävä</label>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="ai-field">
+          <label for="aiName">Kurssin nimi</label>
+          <input type="text" id="aiName" placeholder="[Kurssin nimi]">
+        </div>
+        <div class="ai-field">
+          <label for="aiPurpose">Kuvaus ja tarkoitus</label>
+          <textarea id="aiPurpose" placeholder="Kerro, mitä kurssilla halutaan oppia ja miksi: kohde, tavoitteet ja lopputulos. Esim. ”Kurssin tarkoitus on rakentaa taito X vaiheittain osiosta osioon.”"></textarea>
+        </div>
+        <div class="ai-field">
+          <label for="aiAudience">Kohderyhmä ja lähtötaso</label>
+          <select id="aiAudience">
+            <option>Aloittelija</option>
+            <option selected="">Jatko-opiskelija</option>
+            <option>Edistynyt</option>
+          </select>
+        </div>
+        <div class="ai-field">
+          <label for="aiLevel">Tavoitetaso</label>
+          <select id="aiLevel">
+            <option>[Taso A]</option>
+            <option selected="">[Taso B]</option>
+            <option>[Taso C]</option>
+          </select>
+        </div>
+        <div class="ai-field">
+          <label for="aiLanguage">Kurssin kieli</label>
+          <select id="aiLanguage">
+            <option selected="">[Kieli 1]</option>
+            <option>[Kieli 2]</option>
+          </select>
+        </div>
+        <div class="ai-field">
+          <label for="aiModules">Opinto-moduulien määrä</label>
+          <select id="aiModules">
+            <option>2</option>
+            <option>4</option>
+            <option selected="">6</option>
+            <option>8</option>
+          </select>
+        </div>
+        <div class="ai-field">
+          <label>Käytettävät materiaalit</label>
+          <span class="ai-check"><input type="checkbox" checked> Lisätyt materiaalit (Lähteet-välilehti)</span>
+          <span class="ai-check"><input type="checkbox"> Verkkosivut ja linkit</span>
+          <span class="ai-check"><input type="checkbox"> Videot ja litterointi (Versio 3.0)</span>
+        </div>
+        <div class="ai-field">
+          <label for="aiStyle">Tyyli ja materiaalipohja</label>
+          <select id="aiStyle">
+            <option selected="">[Peruspohja]</option>
+            <option>[Pohja 2]</option>
+            <option>[Oma brändipohja]</option>
+          </select>
+        </div>
+        <div class="ai-field">
+          <label style="text-transform:none;letter-spacing:0">
+            <input type="checkbox" id="aiExercises" style="width:auto"> Sisällytä harjoitukset ja mallivastaukset
+          </label>
+          <label style="text-transform:none;letter-spacing:0">
+            <input type="checkbox" id="aiSources" checked style="width:auto"> Lisää lähdeviitteet automaattisesti
+          </label>
+        </div>
+        <div class="ai-field">
+          <label for="aiExtra">Lisäohjeet promptille</label>
+          <textarea id="aiExtra" style="min-height:52px" placeholder="Erityistoiveet sisällöstä, rakenteesta tai sävystä."></textarea>
+        </div>
+        <p id="aiStatus" style="font-size:13px;color:var(--muted);margin:6px 0 0">AI-professori rakentaa luonnoksen antamiesi tietojen ja lisättyjen materiaalien pohjalta. Sinä tarkistat ja hyväksyt lopputuloksen.</p>
+        <button type="button" class="primary" id="createCourseBtn" style="width:100%;margin-top:10px;padding:11px">Lisää valitut vasempaan valikkoon</button>
+      </div>
+    </section>
+
+    <!-- Välilehti 3: Muokkaustyökalut -->
+    <section class="tab-panel" id="tab-tools" role="tabpanel" hidden>
+      <h2>Muokkaustyökalut</h2>
+      <div class="body">
+        <div class="field">
+          <div class="field">
+          <h3>Värit</h3>
+          <div style="display:flex;align-items:center;gap:12px">
+            <button type="button" id="colorCircle" class="color-circle" aria-label="Tekstin väri — avaa värinvalinnan" title="Klikkaa ympyrää avataksesi värinvalinnan (demo)"><span class="color-circle-inner" id="colorCircleInner"></span></button>
+            <div><div id="colorHex" style="font-family:monospace;font-size:14px">#000000</div><div style="font-size:12.5px;color:var(--muted)">Klikkaa ympyrää avataksesi värinvalinnan.</div></div>
+          </div>
+        </div>
+        <div class="field">
+          <h3>Fontti</h3>
+          <select id="fontSelect" class="ai-input" style="width:100%;font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)" aria-label="Fontti">
+            <option>Arial</option><option>Calibri</option><option>Times New Roman</option><option>Georgia</option><option>Verdana</option><option>Courier New</option>
+          </select>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <button type="button" id="indentOut">← Vähennä sisennystä</button>
+            <button type="button" id="indentIn">→ Lisää sisennystä</button>
+          </div>
+        </div>
+        <div class="field">
+          <h3>Pisteytys</h3>
+          <div class="kv"><span>Kokonaispisteet</span><input type="number" id="totalPoints" value="20" min="0" style="width:80px;font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></div>
+          <div class="kv"><span>Läpäisypisteet</span><input type="number" id="passPoints" value="12" min="0" style="width:80px;font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></div>
+        </div>
+        <h3>Tekstin muotoilu</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="tool-btn" id="toolBoldBtn" data-tool="Lihavoi">B</button>
+            <button type="button" class="tool-btn" id="toolItalicBtn" data-tool="Kursivoi">I</button>
+            <button type="button" class="tool-btn" data-tool="Linkki">Linkki</button>
+            <button type="button" class="tool-btn" data-tool="Luettelo">Luettelo</button>
+            <button type="button" class="tool-btn" data-tool="Lähdeviite">+ Lähdeviite</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Työkalut koskevat keskimmäisen alueen valittua lohkoa (demo).</p>
+        </div>
+        <div class="field">
+          <h3>Tila</h3>
+          <div class="steps" id="steps">
+            <span class="step">luonnos</span><span class="step">tarkistettu</span><span class="step now">hyväksytty</span><span class="step">viety</span><span class="step">julkaistu</span>
+          </div>
+        </div>
+        <div class="field">
+          <h3>Metatiedot</h3>
+          <div class="kv"><span>Tunniste</span><b id="inspId">[oppitunnin-id]</b></div>
+          <div class="kv"><span>Aihe</span><b id="inspModule">[aihe-id]</b></div>
+          <div class="kv"><span>Kieli</span><b>[Kieli 1]</b></div>
+          <div class="kv"><span>Näkyvyys</span><b>[Julkinen / yksityinen / ryhmän sisäinen]</b></div>
+        </div>
+        <div class="field">
+          <h3>Kieliversiot</h3>
+          <div class="kv"><span>[Kieli 1]</span><b>✓ valmis</b></div>
+          <div class="kv"><span>[Kieli 2]</span><b>puuttuu</b></div>
+        </div>
+        <div class="field">
+          <h3>Pääkategoria ja tagit</h3>
+          <div><span class="tag">[Pääkategoria]</span></div>
+          <div style="margin-top:5px"><span class="tag">[tagi 1]</span><span class="tag">[tagi 2]</span><span class="tag">[tagi 3]</span></div>
+        </div>
+        <div class="field">
+          <h3>Validointi</h3>
+          <ul class="findings">
+            <li><b>✓</b> Lähdeviitteet kunnossa</li>
+            <li><b>!</b> Lähteen [SRC-YYY] lisenssitieto puuttuu</li>
+            <li><b>!</b> Toinen kieliversio puuttuu (FR-31)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<p class="info">Tämä tiedosto on geneerinen visuaalinen malli (malli.html) kurssinhallinnan v2-suunnitelmasta, tarkoitettu app-repon MVP-web-sivujen demon pohjaksi.
+Kaikki nimet ovat yleispäteviä paikkamerkkejä ([Kurssin aihe], opinto-moduuli 1, oppitunnin otsikko …) eikä malli perustu mihinkään tiettyyn kurssiin.
+Rakenne: vasemmalla kokeiden, testien ja harjoitusten valikko (Etusivu ylimpänä), keskellä muokattava koeasiakirja, oikealla välilehdet: 1) Lähteet ja materiaalit, 2) AI-professori (Analysoi kurssimateriaali -painike ja ehdotukset, päättyy ”Lisää valitut vasempaan valikkoon”), 3) Muokkaustyökalut (värit väriympyrästä, fontti, B/I, sisennys, pisteytys, tila, kieliversiot, kategoria ja validointi). Malli on staattinen eikä tallenna tietoja; painikkeet ovat demotoimintoja.</p>
+
+<script>
+  // Geneerinen demodata: opinto-moduulit ja oppitunnit pelkkine paikkamerkkeineen
+  const MODULES = [
+    {n:1, id:"[koe-id]", title:"Kokeet", lessons:[["[koe-1]","Koe 1 — Monivalinta","progress","kesken"],["[koe-2]","Koe 2 — Sekapohja","todo","luonnos"]]},
+    {n:2, id:"[testi-id]", title:"Testit", lessons:[["[testi-1]","Testi 1 — Oikein/väärin","todo","luonnos"]]},
+    {n:3, id:"[harjoitus-id]", title:"Harjoitukset", lessons:[["[harjoitus-1]","Harjoitus 1 — Aukkotehtävät","done","hyväksytty"]]}
+  ];
+
+  const tree = document.getElementById("tree");
+  MODULES.forEach((m, idx) => {
+    const d = document.createElement("details");
+    if (idx === 0) d.open = true;
+    const s = document.createElement("summary");
+    s.innerHTML = `<span>[${m.n}] ${m.title}</span><span class="mod-count">[${m.lessons.length} osiota]</span>`;
+    d.appendChild(s);
+    m.lessons.forEach(([id, title, dot, state]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "lesson" + (id === "[koe-1]" ? " active" : "");
+      b.dataset.id = id; b.dataset.title = title; b.dataset.module = m.id; b.dataset.modtitle = m.title; b.dataset.state = state;
+      const chipClass = state === "hyväksytty" ? "chip-approved" : state === "kesken" ? "chip-review" : "chip-draft";
+      b.innerHTML = `<span class="dot ${dot}"></span><span>${title}</span><span class="chip ${chipClass}">${state}</span>`;
+      d.appendChild(b);
+    });
+    tree.appendChild(d);
+  });
+
+  const stepsMap = { "luonnos":0, "kesken":0, "tarkistettu":1, "hyväksytty":2, "viety":3, "julkaistu":4 };
+  function selectLesson(btn){
+    document.getElementById("frontView").hidden = true;
+    document.getElementById("docView").hidden = false;
+    document.querySelectorAll(".lesson.active").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("lessonTitle").textContent = btn.dataset.title;
+    document.getElementById("lessonId").textContent = btn.dataset.id;
+    document.getElementById("lessonState").textContent = btn.dataset.state;
+    document.getElementById("lessonMeta").textContent = btn.dataset.modtitle;
+    document.getElementById("inspId").textContent = btn.dataset.id;
+    document.getElementById("inspModule").textContent = btn.dataset.module;
+    const stepIdx = stepsMap[btn.dataset.state] ?? 0;
+    document.querySelectorAll("#steps .step").forEach((el, i) => el.classList.toggle("now", i === stepIdx));
+    document.getElementById("publishBtn").disabled = btn.dataset.state !== "hyväksytty";
+  }
+  tree.addEventListener("click", e => {
+    const b = e.target.closest(".lesson");
+    if (b) selectLesson(b);
+  });
+
+  document.querySelectorAll("[data-add]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const type = btn.dataset.add;
+      const art = document.createElement("article");
+      art.className = "block";
+      const sample = type === "Taulukko"
+        ? `<table><thead><tr><th>[Sarake 1]</th><th>[Sarake 2]</th></tr></thead><tbody><tr><td>[Esimerkkirivi]</td><td>[Kuvaus]</td></tr></tbody></table>`
+        : type === "Huomiolaatikko"
+          ? `<div class="callout"><b>Huomio:</b> uusi huomiolaatikko (demo).</div>`
+          : `<p>Uusi tekstikappale (demo). Korvaa tämä teksti sisällölläsi.</p>`;
+      art.innerHTML = `<div class="block-head"><span class="handle" aria-hidden="true">⠿</span><span class="block-type">${type}</span></div>${sample}`;
+      document.getElementById("blocks").appendChild(art);
+    });
+  });
+
+  const themeBtn = document.getElementById("themeBtn");
+  themeBtn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme !== "dark";
+    root.dataset.theme = dark ? "dark" : "light";
+    themeBtn.textContent = dark ? "☀ Vaalea tila" : "🌗 Tumma tila";
+  });
+  document.getElementById("saveDraftBtn").addEventListener("click", () => {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0"), mm2 = String(now.getMinutes()).padStart(2, "0");
+    document.getElementById("savedNote").textContent = `Muutokset tallennettu (demo) klo ${hh}:${mm2}`;
+  });
+  document.getElementById("sendReviewBtn").addEventListener("click", () => {
+    alert("Demo: oppitunti lähetettäisiin tarkistukseen (tila: luonnos → tarkistuksessa). Tässä mallissa ei tapahdu oikeaa tallennusta.");
+  });
+  document.querySelectorAll(".tool-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("savedNote").textContent = `Demo-työkalu: ${btn.dataset.tool} (koskisi valittua lohkoa)`;
+    });
+  });
+  document.getElementById("homeBtn").addEventListener("click", () => {
+    window.location.href = "etusivu.html";
+  });
+  document.getElementById("previewBtn").addEventListener("click", () => {
+    document.getElementById("editorPanel").scrollIntoView({behavior:"smooth"});
+  });
+  document.querySelectorAll(".mtabs button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById(btn.dataset.target).scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+
+  // Oikean paneelin välilehdet: Lähteet ja materiaalit / AI-professori / Muokkaustyökalut
+  document.querySelectorAll(".rtab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".rtab").forEach(t => {
+        t.classList.toggle("active", t === tab);
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => { p.hidden = p.id !== tab.dataset.tab; });
+    });
+  });
+
+  // Materiaalin lisäys ja poisto (demo)
+  const MAT_TYPES = [["PDF","[Uusi tiedosto.pdf]"],["Teksti","[Uusi tekstitiedosto]"],["Linkki","[https://esimerkki.osoite/uusi]"],["Taulukko","[Uusi taulukko]"],["Kuva","[Uusi kuva]"]];
+  let matIdx = 0;
+  document.getElementById("addMaterialBtn").addEventListener("click", () => {
+    const [type, label] = MAT_TYPES[matIdx % MAT_TYPES.length];
+    matIdx++;
+    const row = document.createElement("div");
+    row.className = "mat-row";
+    row.innerHTML = `<span class="mat-type">${type}</span><span>${label}</span><button type="button" class="mat-remove">Poista</button>`;
+    document.getElementById("materialList").appendChild(row);
+  });
+  document.getElementById("materialList").addEventListener("click", e => {
+    const b = e.target.closest(".mat-remove");
+    if (b) b.closest(".mat-row").remove();
+  });
+
+  document.getElementById("createCourseBtn").addEventListener("click", () => {
+    const detailsList = document.querySelectorAll("#tree details");
+    let added = 0;
+    document.querySelectorAll(".ai-proposal:checked").forEach((cb) => {
+      const group = detailsList[Number(cb.dataset.group || 0)];
+      if (!group) return;
+      const title = cb.dataset.title || "Uusi kohde";
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "lesson";
+      b.dataset.id = "[kohde-uusi]";
+      b.dataset.title = title;
+      b.dataset.module = "[ryhma-id]";
+      b.dataset.modtitle = title;
+      b.dataset.state = "luonnos";
+      b.innerHTML = `<span class="dot todo"></span><span>${title}</span><span class="chip chip-draft">luonnos</span>`;
+      group.appendChild(b);
+      group.open = true;
+      added++;
+    });
+    const st = document.getElementById("aiAnalysisStatus");
+    if (st) st.textContent = added ? `Lisätty ${added} ehdotusta vasempaan valikkoon (demo).` : "Valitse vähintään yksi ehdotus ensin Analysoi-painikkeella.";
+  });
+
+  // AI-professori: analysoi materiaalit ja näytä ehdotukset (demo)
+  const analyzeBtn = document.getElementById("analyzeBtn");
+  if (analyzeBtn) {
+    analyzeBtn.addEventListener("click", () => {
+      document.getElementById("aiProposals").hidden = false;
+      document.getElementById("aiAnalysisStatus").textContent =
+        "Analyysi valmis (demo): materiaaleista löytyi 4 ehdotusta. Hyväksy ehdotukset ja lisää ne vasempaan valikkoon.";
+    });
+  }
+
+  // Etusivunäkymä: Etusivu-painike ja etusivun linkit
+  function showFrontView() {
+    document.getElementById("frontView").hidden = false;
+    document.getElementById("docView").hidden = true;
+    document.getElementById("lessonTitle").textContent = "Kurssin etusivu";
+    document.getElementById("lessonMeta").textContent = "[Kurssin aihe]";
+  }
+  document.getElementById("frontBtn").addEventListener("click", showFrontView);
+  document.querySelectorAll(".front-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      const target = document.querySelector(`.lesson[data-id="${link.dataset.lesson}"]`);
+      if (target) selectLesson(target);
+    });
+  });
+
+  // Asiakirjan lohkon valinta (väri ja muotoilu kohdistuvat valittuun lohkoon)
+  let selectedBlockEl = document.querySelector(".doc-block");
+  function selectBlock(el) {
+    document.querySelectorAll(".doc-block.selected").forEach((x) => x.classList.remove("selected"));
+    selectedBlockEl = el;
+    if (el) el.classList.add("selected");
+  }
+  if (selectedBlockEl) selectedBlockEl.classList.add("selected");
+  document.getElementById("paper")?.addEventListener("click", (e) => {
+    const b = e.target.closest(".doc-block");
+    if (b) selectBlock(b);
+  });
+  document.getElementById("paper")?.setAttribute("id", "paper");
+
+  // Fontti, lihavointi, kursivointi ja sisennys
+  document.getElementById("fontSelect").addEventListener("change", (e) => {
+    if (selectedBlockEl) selectedBlockEl.style.fontFamily = e.target.value;
+  });
+  document.getElementById("toolBoldBtn")?.addEventListener("click", () => {
+    if (!selectedBlockEl) return;
+    const on = selectedBlockEl.style.fontWeight !== "700";
+    selectedBlockEl.style.fontWeight = on ? "700" : "";
+  });
+  document.getElementById("toolItalicBtn")?.addEventListener("click", () => {
+    if (!selectedBlockEl) return;
+    selectedBlockEl.style.fontStyle = selectedBlockEl.style.fontStyle === "italic" ? "" : "italic";
+  });
+  function shiftIndent(delta) {
+    if (!selectedBlockEl) return;
+    const cur = parseInt(selectedBlockEl.style.marginLeft || "0", 10) || 0;
+    selectedBlockEl.style.marginLeft = `${Math.max(0, Math.min(112, cur + delta * 28))}px`;
+  }
+  document.getElementById("indentIn").addEventListener("click", () => shiftIndent(1));
+  document.getElementById("indentOut").addEventListener("click", () => shiftIndent(-1));
+
+  // Värinvalinta: ympyrä avaa GIMP-tyylisen dialogin (paletti + RGB/HEX)
+  let dialogColor = "#000000";
+  const dlg = document.getElementById("colorDialog");
+  const dlgPreview = document.getElementById("dlgPreview");
+  const dlgHexLabel = document.getElementById("dlgHexLabel");
+  function hexToRgb(hex) {
+    const n = parseInt(hex.replace("#", ""), 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+  function rgbToHex(r, g, b) {
+    const part = (v) => Math.max(0, Math.min(255, Math.round(v) || 0)).toString(16).padStart(2, "0");
+    return `#${part(r)}${part(g)}${part(b)}`;
+  }
+  function syncDialog() {
+    dlgPreview.style.background = dialogColor;
+    dlgHexLabel.textContent = dialogColor.toUpperCase();
+    const rgb = hexToRgb(dialogColor);
+    document.getElementById("dlgR").value = rgb.r;
+    document.getElementById("dlgG").value = rgb.g;
+    document.getElementById("dlgB").value = rgb.b;
+    document.getElementById("dlgHex").value = dialogColor.toUpperCase();
+    document.querySelectorAll(".dlg-swatch").forEach((sw) => {
+      sw.classList.toggle("active", sw.dataset.color.toLowerCase() === dialogColor.toLowerCase());
+    });
+  }
+  document.getElementById("colorCircle").addEventListener("click", () => {
+    syncDialog();
+    dlg.hidden = false;
+  });
+  document.querySelectorAll(".dlg-swatch").forEach((sw) => {
+    sw.addEventListener("click", () => { dialogColor = sw.dataset.color; syncDialog(); });
+  });
+  ["dlgR", "dlgG", "dlgB"].forEach((id) => {
+    document.getElementById(id).addEventListener("change", (e) => {
+      const rgb = hexToRgb(dialogColor);
+      rgb[id.slice(-1).toLowerCase()] = Number(e.target.value);
+      dialogColor = rgbToHex(rgb.r, rgb.g, rgb.b);
+      syncDialog();
+    });
+  });
+  document.getElementById("dlgHex").addEventListener("change", (e) => {
+    const v = e.target.value.trim();
+    if (/^#?[0-9a-fA-F]{6}$/.test(v)) { dialogColor = v.startsWith("#") ? v : `#${v}`; syncDialog(); }
+  });
+  document.getElementById("dlgCancel").addEventListener("click", () => { dlg.hidden = true; });
+  document.getElementById("dlgClose").addEventListener("click", () => { dlg.hidden = true; });
+  document.getElementById("dlgApply").addEventListener("click", () => {
+    if (selectedBlockEl) selectedBlockEl.style.color = dialogColor;
+    document.getElementById("colorCircleInner").style.background = dialogColor;
+    document.getElementById("colorHex").textContent = dialogColor.toUpperCase();
+    dlg.hidden = true;
+  });
+</script>
+
+  <div id="colorDialog" hidden style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px">
+    <div role="dialog" aria-modal="true" aria-label="Valitse väri" style="background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;width:100%;max-width:440px;box-shadow:0 10px 30px rgba(0,0,0,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <h3 style="margin:0;font-size:18px">Valitse väri</h3>
+        <button type="button" id="dlgClose" style="border:none;background:none;font-size:16px;cursor:pointer;color:var(--muted)">✕</button>
+      </div>
+      <div id="dlgPreview" style="height:72px;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:#000000"></div>
+      <div id="dlgHexLabel" style="text-align:right;font-family:monospace;font-size:13px;color:var(--muted);margin-top:4px">#000000</div>
+      <div class="dlg-palette" style="margin-top:10px"><button type="button" class="dlg-swatch" data-color="#000000" style="background:#000000" aria-label="#000000"></button><button type="button" class="dlg-swatch" data-color="#404040" style="background:#404040" aria-label="#404040"></button><button type="button" class="dlg-swatch" data-color="#808080" style="background:#808080" aria-label="#808080"></button><button type="button" class="dlg-swatch" data-color="#bfbfbf" style="background:#bfbfbf" aria-label="#bfbfbf"></button><button type="button" class="dlg-swatch" data-color="#d9d9d9" style="background:#d9d9d9" aria-label="#d9d9d9"></button><button type="button" class="dlg-swatch" data-color="#ffffff" style="background:#ffffff" aria-label="#ffffff"></button><button type="button" class="dlg-swatch" data-color="#1f3864" style="background:#1f3864" aria-label="#1f3864"></button><button type="button" class="dlg-swatch" data-color="#2e75b6" style="background:#2e75b6" aria-label="#2e75b6"></button><button type="button" class="dlg-swatch" data-color="#5b9bd5" style="background:#5b9bd5" aria-label="#5b9bd5"></button><button type="button" class="dlg-swatch" data-color="#9dc3e6" style="background:#9dc3e6" aria-label="#9dc3e6"></button><button type="button" class="dlg-swatch" data-color="#00b0f0" style="background:#00b0f0" aria-label="#00b0f0"></button><button type="button" class="dlg-swatch" data-color="#00b050" style="background:#00b050" aria-label="#00b050"></button><button type="button" class="dlg-swatch" data-color="#92d050" style="background:#92d050" aria-label="#92d050"></button><button type="button" class="dlg-swatch" data-color="#fff2cc" style="background:#fff2cc" aria-label="#fff2cc"></button><button type="button" class="dlg-swatch" data-color="#ffd966" style="background:#ffd966" aria-label="#ffd966"></button><button type="button" class="dlg-swatch" data-color="#ffc000" style="background:#ffc000" aria-label="#ffc000"></button><button type="button" class="dlg-swatch" data-color="#ed7d31" style="background:#ed7d31" aria-label="#ed7d31"></button><button type="button" class="dlg-swatch" data-color="#e36c0a" style="background:#e36c0a" aria-label="#e36c0a"></button><button type="button" class="dlg-swatch" data-color="#c55a11" style="background:#c55a11" aria-label="#c55a11"></button><button type="button" class="dlg-swatch" data-color="#843c0c" style="background:#843c0c" aria-label="#843c0c"></button><button type="button" class="dlg-swatch" data-color="#c00000" style="background:#c00000" aria-label="#c00000"></button><button type="button" class="dlg-swatch" data-color="#ff0000" style="background:#ff0000" aria-label="#ff0000"></button><button type="button" class="dlg-swatch" data-color="#e91e63" style="background:#e91e63" aria-label="#e91e63"></button><button type="button" class="dlg-swatch" data-color="#7030a0" style="background:#7030a0" aria-label="#7030a0"></button><button type="button" class="dlg-swatch" data-color="#7e57c2" style="background:#7e57c2" aria-label="#7e57c2"></button><button type="button" class="dlg-swatch" data-color="#375623" style="background:#375623" aria-label="#375623"></button><button type="button" class="dlg-swatch" data-color="#548235" style="background:#548235" aria-label="#548235"></button><button type="button" class="dlg-swatch" data-color="#a9d08e" style="background:#a9d08e" aria-label="#a9d08e"></button><button type="button" class="dlg-swatch" data-color="#385723" style="background:#385723" aria-label="#385723"></button><button type="button" class="dlg-swatch" data-color="#107360" style="background:#107360" aria-label="#107360"></button><button type="button" class="dlg-swatch" data-color="#bf8f00" style="background:#bf8f00" aria-label="#bf8f00"></button><button type="button" class="dlg-swatch" data-color="#7f6000" style="background:#7f6000" aria-label="#7f6000"></button></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px">
+        <label style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted)">R<input type="number" id="dlgR" min="0" max="255" value="0" style="width:100%;font:inherit;font-size:13.5px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:4px"></label>
+        <label style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted)">G<input type="number" id="dlgG" min="0" max="255" value="0" style="width:100%;font:inherit;font-size:13.5px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:4px"></label>
+        <label style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted)">B<input type="number" id="dlgB" min="0" max="255" value="0" style="width:100%;font:inherit;font-size:13.5px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:4px"></label>
+        <label style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted)">HEX<input type="text" id="dlgHex" value="#000000" style="width:100%;font-family:monospace;font-size:13.5px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:4px"></label>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px">
+        <button type="button" id="dlgCancel">Peruuta</button>
+        <button type="button" id="dlgApply" class="primary" style="background:var(--primary);color:#fff;border-color:var(--primary)">Käytä väriä</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

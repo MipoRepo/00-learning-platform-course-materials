@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sovelluskehitys ja julkaisut — Knowvera-hallinta</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav a:hover{color:var(--ink);background:var(--bg)}
+  nav a.active{color:var(--primary);background:var(--primary-soft)}
+  main{max-width:1150px;margin:0 auto;padding:26px 18px 44px}
+  h1{font-size:30px;margin:4px 0 10px}
+  h2{font-size:21px;margin:30px 0 10px}
+  h3{font-size:16px;margin:18px 0 6px}
+  p,li{line-height:1.65}
+  .lead{font-size:16.5px;max-width:860px}
+  .muted{color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.06);margin-top:14px}
+  table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;font-size:14px;margin-top:10px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--primary-soft);font-weight:600}
+  code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <img src="logo.png" alt="Knowvera">
+    <nav aria-label="Hallinnan sivut">
+      <a href="index.html" class="">Kokonaiskuva</a>
+      <a href="backend.html" class="">Backend</a>
+      <a href="asiakkuudet.html" class="">Asiakkuudet</a>
+      <a href="kehitys.html" class="active">Kehitys ja julkaisut</a>
+      <a href="infra.html" class="">Infra ja ajo</a>
+    
+      <a href="backend-demo.html">Backend-demo</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <h1>Sovelluskehitys ja julkaisut</h1>
+  <p class="lead">Kehitystä hallitaan kolmen repon yhteistyönä: vaatimus jäädytetään docs-repoon, sisältö tuotetaan hubissa ja sovellus toteutetaan app-repossa. Jokainen muutos kulkee samojen porttien kautta — näin kokonaisuus pysyy johdonmukaisena.</p>
+
+  <h2>Repot ja vastuunjako</h2>
+  <table>
+    <thead><tr><th>Repo</th><th>Vastuu</th><th>Muutoksen lähtöpiste</th></tr></thead>
+    <tbody>
+      <tr><td>Kurssituotannon hubi</td><td>Lähteet, luonnokset, tarkistus ja hyväksyntä, JSON-rakennus, vienti appiin</td><td>Uusi tai muuttuva kurssisisältö</td></tr>
+      <tr><td>App</td><td>Backend, frontend, <code>content-modules/</code>, CI ja Docker-julkaisu</td><td>Ominaisuudet ja korjaukset (FR-viitteellä)</td></tr>
+      <tr><td>Docs</td><td>Vaatimukset (FR-lista = totuuslähde), arkkitehtuuri, hinnoittelu, ohjeet</td><td>Uusi tai muuttuva vaatimus</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Julkaisuportit (CI)</h2>
+  <ul>
+    <li><b>App CI:</b> backend-testit (PostgreSQL-palvelulla), frontendin typecheck/lint/build, Playwright E2E, Newman-rajapintatestit, Docker-rakennus ja savutesti.</li>
+    <li><b>Hub CI:</b> rakenne- ja vuoto­tarkistukset, skeemavertailu, round-trip-testit, kurssivalidointi.</li>
+    <li>Portit on läpäistävä ennen yhdistämistä päähaaraan ja ennen tuotantoon julkaisua.</li>
+  </ul>
+
+  <h2>Sisällön julkaisuputki (hubista appiin)</h2>
+  <ul>
+    <li>Luonnokset → ihmisen pedagoginen ja sisällöllinen tarkistus → <b>hyväksyntäcommit</b> (ihmisen tekemä) → JSON-rakennus ja validointi → vienti <code>content-modules/</code>:iin → sovelluksen uudelleenrakennus ja julkaisu.</li>
+    <li>Sisällön tilat: luonnos → tarkistettu → hyväksytty → viety → julkaistu. Tilat ja vientiraportit näkyvät hallinnassa.</li>
+  </ul>
+
+  <h2>Ympäristöt, versiot ja palautus</h2>
+  <ul>
+    <li><b>Ympäristöt:</b> paikallinen kehitys → CI → tuotanto (Azure VM). Ennen tuotantoon menoa ajetaan varmuuskopio ja tietokantamigraatiot.</li>
+    <li><b>Versiot ja muutosloki:</b> jokaisesta julkaisusta kirjataan mitä muuttui; merkittävistä muutoksista viestitään käyttäjille.</li>
+    <li><b>Rollback:</b> paluu edelliseen Docker-imageen ja sisältötilaan, jos julkaisu osoittautuu virheelliseksi.</li>
+    <li><b>Teknologia­päätökset:</b> avoimet valinnat (kirjautuminen, ASR, editori, jono, sähköposti) tehdään pienellä demolla ja kirjataan teknologiavalintoihin.</li>
+  </ul>
+
+</main>
+<footer>
+  <p>Knowvera — sovelluksen ja asiakkuuksien hallinnan suunnitelmaesitys. Kokonaiskuva: <a href="index.html">index.html</a>.</p>
+</footer>
+</body>
+</html>

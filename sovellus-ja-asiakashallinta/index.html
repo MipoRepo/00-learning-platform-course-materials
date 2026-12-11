@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sovelluksen ja asiakkuuksien hallinta — kokonaiskuva</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav a:hover{color:var(--ink);background:var(--bg)}
+  nav a.active{color:var(--primary);background:var(--primary-soft)}
+  main{max-width:1150px;margin:0 auto;padding:26px 18px 44px}
+  h1{font-size:30px;margin:4px 0 10px}
+  h2{font-size:21px;margin:30px 0 10px}
+  h3{font-size:16px;margin:18px 0 6px}
+  p{line-height:1.65}
+  .lead{font-size:16.5px;max-width:860px}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  .card h3{margin-top:0}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .card a{color:var(--primary);font-weight:600;text-decoration:none;font-size:14px}
+  table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--primary-soft);font-weight:600}
+  ul{line-height:1.65}
+  .phase{display:flex;gap:14px;margin-top:12px}
+  .phase .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .phase p{margin:2px 0 0}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <img src="logo.png" alt="Knowvera">
+    <nav aria-label="Hallinnan sivut">
+      <a href="index.html" class="active">Kokonaiskuva</a>
+      <a href="backend.html">Backend</a>
+      <a href="asiakkuudet.html">Asiakkuudet</a>
+      <a href="kehitys.html">Kehitys ja julkaisut</a>
+      <a href="infra.html">Infra ja ajo</a>
+    
+      <a href="backend-demo.html">Backend-demo</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Sovelluksen ja asiakkuuksien hallinta</h1>
+  <p class="lead">Tämä kansio kuvaa Knowvera-oppimisalustan **hallintajärjestelmän**: mitä kokonaisuudessa hallitaan, miten backend toimii ja sitä valvotaan, miten asiakkuuksia ja tilauksia hoidetaan, miten sovellusta kehitetään ja julkaistaan sekä miten infra, data ja turvallisuus pysyvät hallinnassa. Sivut ovat suunnitelmaesitys — toteutus etenee vaiheittain (vaihe 0–4 alla).</p>
+
+  <h2>Mitä pitää hallita — seitsemän osa-aluetta</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>1. Käyttäjät ja käyttöoikeudet</h3>
+      <p>Tunnistautuminen, istunnot ja roolit (ylläpitäjä, organisaatio-admin, kouluttaja/creator, oppija). Kaikki hallintatoiminnot vaativat oikean roolin.</p>
+      <p style="margin-top:10px"><a href="backend.html">Backend ja roolit →</a></p>
+    </div>
+    <div class="card">
+      <h3>2. Asiakkuudet ja tilaukset</h3>
+      <p>Organisaatiot, jäsenyydet, osallistujaryhmät, paketit (Free/Pro/Creator/Team), kokeilujaksot, laskutus ja Creator-myynti.</p>
+      <p style="margin-top:10px"><a href="asiakkuudet.html">Asiakkuuksien hallinta →</a></p>
+    </div>
+    <div class="card">
+      <h3>3. Sisältö</h3>
+      <p>Kurssit, moduulit ja oppitunnit, kokeet ja testit, lähteet ja lisenssit, näkyvyydet ja kategoriat sekä julkaisutilat.</p>
+      <p style="margin-top:10px"><a href="kehitys.html">Sisällön julkaisuputki →</a></p>
+    </div>
+    <div class="card">
+      <h3>4. Sovelluskehitys ja julkaisut</h3>
+      <p>Kolme reposta, vaatimuslista totuuslähteenä, CI-portit, versiot ja muutosloki, rollback ja ympäristöt (dev → CI → tuotanto).</p>
+      <p style="margin-top:10px"><a href="kehitys.html">Kehitysprosessi →</a></p>
+    </div>
+    <div class="card">
+      <h3>5. Infra ja ajo</h3>
+      <p>Azure VM ja Docker-palvelut, automaattinen sammutus ja herätys vierailusta, ympäristömuuttujat ja salaisuudet, kustannukset.</p>
+      <p style="margin-top:10px"><a href="infra.html">Infra ja ajo →</a></p>
+    </div>
+    <div class="card">
+      <h3>6. Data, valvonta ja varmuuskopiot</h3>
+      <p>PostgreSQL ja sisältöpaketit, lokitus ja hälytykset, auditointiloki, ajastetut varmuuskopiot ja palautusohjeet.</p>
+      <p style="margin-top:10px"><a href="backend.html">Havaittavuus ja varmuuskopiot →</a></p>
+    </div>
+    <div class="card">
+      <h3>7. Tuki, viestintä ja dokumentaatio</h3>
+      <p>Käyttäjätuki asiakaskorteittain, vikailmoitukset ja tilanneviestintä sekä docs-sivuston ja käyttöohjeiden ylläpito.</p>
+      <p style="margin-top:10px"><a href="asiakkuudet.html">Tuki ja tietosuoja →</a></p>
+    </div>
+  </div>
+
+  <h2>Nykytila ja tavoite</h2>
+  <table>
+    <thead><tr><th>Osa-alue</th><th>Nykytila (11.12.2026)</th><th>Tavoite</th></tr></thead>
+    <tbody>
+      <tr><td>Backend</td><td>Kurssi- ja edistymisrajapinnat, SQLite/JSON + PostgreSQL-valmius, terveystarkistus</td><td>Hallintarajapinnat rooleineen, auditointi, taustatyöt, valvonta</td></tr>
+      <tr><td>Käyttäjät</td><td>Ei tilejä — kirjautuminen on visuaalinen demo</td><td>Tunnistautuminen, roolit, organisaatiojäsenyydet ja ryhmät</td></tr>
+      <tr><td>Asiakkuudet</td><td>Ei tilauksia; hinnoittelumalli dokumentoitu</td><td>Paketit ja tilaukset (Stripe), kokeilujaksot, laskutusnäkymä</td></tr>
+      <tr><td>Sisältö</td><td>Hubin putki toimii (luonnos → hyväksytty → JSON → vienti app:iin)</td><td>Sisällönhallinta appissa, lähde- ja lisenssirekisteri, julkaisutilat hallinnassa</td></tr>
+      <tr><td>Kehitys</td><td>CI-portit käytössä kaikissa repoissa, julkaisut käsin pushaamalla</td><td>Versiot, muutosloki, rollback-käytäntö ja staging-ympäristö</td></tr>
+      <tr><td>Infra</td><td>Azure VM hankittu, paikallinen ajo toimii; julkaisu seuraava askel</td><td>Tuotanto VM:llä, herätys vierailusta, kustannus- ja tilavalvonta</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Vaiheistus</h2>
+  <div class="phase"><div class="n">0</div><div><b>Nykytilan hallinta</b><p>Tämä suunnitelma, vaatimus- ja arkkitehtuuripäivitykset, käyttö- ja palautusohjeet.</p></div></div>
+  <div class="phase"><div class="n">1</div><div><b>Backendin hallintaperusta</b><p>Kirjautuminen ja roolit, `/api/admin`-runko, auditointiloki, konfiguraatio, lokitus ja varmuuskopioprosessi.</p></div></div>
+  <div class="phase"><div class="n">2</div><div><b>Asiakkuus- ja tilausmalli</b><p>Käyttäjä/organisaatio/jäsenyys-tietomalli, ryhmät ja kutsut, paketit ja Stripe-tilaukset.</p></div></div>
+  <div class="phase"><div class="n">3</div><div><b>Hallintapaneeli</b><p>Ylläpitäjän näkymät (yleiskatsaus, asiakkuudet, tilaukset, sisältö, kehitys, infra, asetukset) sekä kouluttajan työpöytä.</p></div></div>
+  <div class="phase"><div class="n">4</div><div><b>Infra-automaatio</b><p>Wake-on-Visit, valvonta- ja hälytysautomaatio, palautusharjoitukset ja kustannusseuranta.</p></div></div>
+
+  <h2>Miten sivuja luetaan</h2>
+  <p>Ylävalikon sivut syventävät osa-alueita: <a href="backend.html">Backend</a> kuvaa palvelun toiminnan ja hallinnan perusteet, <a href="asiakkuudet.html">Asiakkuudet</a> asiakas- ja tilauselinkaaret, <a href="kehitys.html">Kehitys ja julkaisut</a> repositoriot, CI-portit sekä sisällön julkaisuputken, ja <a href="infra.html">Infra ja ajo</a> palvelimet, herätyksen, kustannukset ja palautusprosessin. Valikon viimeinen välilehti <a href="backend-demo.html">Backend-demo</a> on järjestelmän hallinnan varsinainen admin-demonsivu: se kokoaa kaikki hallinnan osiot (yleiskatsaus, asiakkuudet, sisältö, rajapinnat, kehitys ja julkaisut, lokit, taustatyöt, infra ja turvallisuus) omine välilehtineen, kun muut välilehdet esittelevät sisältöä.</p>
+</main>
+<footer>
+  <p>Knowvera — sovelluksen ja asiakkuuksien hallinnan suunnitelmaesitys (HTML-demo). Viralliset vaatimukset ovat docs-repon toiminnallisissa vaatimuksissa (FR-14, FR-15, FR-17, FR-18, FR-20, FR-23, FR-24, FR-28).</p>
+</footer>
+</body>
+</html>

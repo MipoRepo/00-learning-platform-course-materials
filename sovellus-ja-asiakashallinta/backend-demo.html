@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backend-hallinnan esimerkki — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px;--green:#16a34a;--yellow:#ca8a04;--red:#dc2626}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1200px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav a:hover{color:var(--ink);background:var(--bg)}
+  main{max-width:1200px;margin:0 auto;padding:22px 18px 44px}
+  h1{font-size:27px;margin:4px 0 6px}
+  h2{font-size:19px;margin:22px 0 10px}
+  p{line-height:1.6}
+  .muted{color:var(--muted)}
+  .demo-badge{background:var(--primary-soft);color:var(--primary);border:1px solid var(--primary);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+  .tabs button{font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+  .tabs button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.06);margin-top:12px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .kpi .label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .kpi .value{font-size:28px;font-weight:700;margin:4px 0 2px}
+  .kpi .sub{font-size:13px;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:850px){.grid2{grid-template-columns:1fr}}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  th{background:var(--primary-soft);font-weight:600}
+  code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:12.5px}
+  .status{display:inline-flex;align-items:center;gap:7px;font-size:13.5px}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .ok{background:var(--green)} .warn{background:var(--yellow)} .err{background:var(--red)}
+  .chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
+  .chip-get{background:#e0e7ff;border-color:#a5b4fc;color:#3730a3}
+  .chip-post{background:#dcfce7;border-color:#86efac;color:#166534}
+  .chip-admin{background:#fef9c3;border-color:#facc15;color:#854d0e}
+  button.act{font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:9px;border:1px solid var(--primary);background:var(--primary);color:#fff;cursor:pointer}
+  button.ghost{font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .log{font-family:Consolas,Menlo,monospace;font-size:12.5px;line-height:1.7;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;overflow-x:auto;white-space:pre}
+  .bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar > div{height:100%;background:var(--primary);width:0%}
+  footer{max-width:1200px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  .sev{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid}
+  .sev-crit{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+  .sev-high{background:#ffedd5;border-color:#fdba74;color:#9a3412}
+  .sev-med{background:#fef9c3;border-color:#facc15;color:#854d0e}
+  .sev-ok{background:#dcfce7;border-color:#86efac;color:#166534}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <img src="logo.png" alt="Knowvera">
+    <nav aria-label="Hallinnan sivut">
+      <a href="index.html">Kokonaiskuva</a>
+      <a href="backend.html">Backend</a>
+      <a href="asiakkuudet.html">Asiakkuudet</a>
+      <a href="kehitys.html">Kehitys ja julkaisut</a>
+      <a href="infra.html">Infra ja ajo</a>
+    
+      <a href="backend-demo.html" class="active">Backend-demo</a>
+    </nav>
+    <span class="demo-badge">BACKEND-HALLINNAN ESIMERKKI · DEMO</span>
+  </div>
+</header>
+<main>
+  <h1>Backend-hallinta</h1>
+  <p class="muted" style="max-width:820px">Demoesimerkki ylläpitäjän näkymästä: palveluiden tila, rajapinnat, taustatyöt sekä loki ja auditointi. Luvut ja rivit ovat paikkamerkkidataa — painikkeet päivittävät vain tätä sivua.</p>
+
+  <div class="tabs" role="tablist" aria-label="Backend-hallinnan välilehdet">
+    <button type="button" role="tab" class="active" data-tab="tab-overview" aria-selected="true">Yleiskatsaus</button>
+    <button type="button" role="tab" data-tab="tab-api" aria-selected="false">Rajapinnat</button>
+    <button type="button" role="tab" data-tab="tab-logs" aria-selected="false">Lokit ja auditointi</button>
+    <button type="button" role="tab" data-tab="tab-jobs" aria-selected="false">Taustatyöt</button>
+    <button type="button" role="tab" data-tab="tab-security" aria-selected="false">Turvallisuus</button>
+    <button type="button" role="tab" data-tab="tab-customers" aria-selected="false">Asiakkuudet</button>
+    <button type="button" role="tab" data-tab="tab-content" aria-selected="false">Sisältö</button>
+    <button type="button" role="tab" data-tab="tab-releases" aria-selected="false">Kehitys ja julkaisut</button>
+    <button type="button" role="tab" data-tab="tab-infra" aria-selected="false">Infra</button>
+  </div>
+
+  <section id="tab-overview" role="tabpanel">
+    <div class="kpis" style="margin-top:14px">
+      <div class="kpi"><div class="label">Käyttäjiä</div><div class="value">[N]</div><div class="sub">[N] aktiivista tällä viikolla</div></div>
+      <div class="kpi"><div class="label">Aktiivisia tilauksia</div><div class="value">[N]</div><div class="sub">Free / Pro / Creator / Team</div></div>
+      <div class="kpi"><div class="label">Julkaistuja kursseja</div><div class="value">[N]</div><div class="sub">[N] moduulia · [M] oppituntia</div></div>
+      <div class="kpi"><div class="label">Tallennettua edistymistä</div><div class="value">[N]</div><div class="sub">suoritettua + kesken-merkintää</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h2 style="margin-top:0">Palveluiden tila</h2>
+        <table>
+          <tbody>
+            <tr><td><span class="status"><span class="dot ok"></span>Backend API</span></td><td><code>GET /api/health</code> OK</td></tr>
+            <tr><td><span class="status"><span class="dot ok"></span>Frontend (Next.js)</span></td><td>Tuotanto-ajo kunnossa</td></tr>
+            <tr><td><span class="status"><span class="dot warn"></span>PostgreSQL</span><br><span class="muted" style="font-size:12.5px">sqlite käytössä paikallisesti</span></td><td>Vaihto tuotantoon vaiheessa 2</td></tr>
+            <tr><td><span class="status"><span class="dot ok"></span>Taustatyöt</span></td><td>Jonossa [N] työtä</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h2 style="margin-top:0">Varmuuskopiot</h2>
+        <p>Viimeisin varmuuskopio: <b id="backupTime">[pvm klo aika]</b><br><span class="muted">Sisältöpaketit ja tietokanta · ennen jokaista julkaisua</span></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="act" id="backupBtn">Ota varmuuskopio (demo)</button>
+          <button type="button" class="ghost" id="restoreBtn">Palautusohje</button>
+        </div>
+        <p id="backupMsg" class="muted" style="font-size:13px"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-api" role="tabpanel" hidden>
+    <div class="panel">
+      <h2 style="margin-top:0">Rajapinnat</h2>
+      <table>
+        <thead><tr><th>Metodi</th><th>Polku</th><th>Kuvaus</th><th>Rooli</th></tr></thead>
+        <tbody>
+          <tr><td><span class="chip chip-get">GET</span></td><td><code>/api/health</code></td><td>Palvelun terveystarkistus</td><td>Julkinen</td></tr>
+          <tr><td><span class="chip chip-get">GET</span></td><td><code>/api/courses</code></td><td>Kurssilista ja moduulirakenne</td><td>Julkinen</td></tr>
+          <tr><td><span class="chip chip-get">GET</span></td><td><code>/api/courses/{id}/lessons/{id}</code></td><td>Oppitunnin lohkosisältö</td><td>Julkinen</td></tr>
+          <tr><td><span class="chip chip-post">POST</span></td><td><code>/api/progress/{kurssi}/{oppitunti}</code></td><td>Merkitse suoritettu / kesken</td><td>Kirjautunut</td></tr>
+          <tr><td><span class="chip chip-admin">ADMIN</span></td><td><code>/api/admin/users</code></td><td>Käyttäjät ja roolit</td><td>Ylläpitäjä</td></tr>
+          <tr><td><span class="chip chip-admin">ADMIN</span></td><td><code>/api/admin/subscriptions</code></td><td>Tilaukset ja paketit</td><td>Ylläpitäjä</td></tr>
+          <tr><td><span class="chip chip-admin">ADMIN</span></td><td><code>/api/admin/content</code></td><td>Sisällön tilat ja julkaisut</td><td>Ylläpitäjä</td></tr>
+          <tr><td><span class="chip chip-admin">ADMIN</span></td><td><code>/api/admin/jobs</code></td><td>Taustatyöt (litterointi, AI-luonti)</td><td>Ylläpitäjä</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Hallintarajapinnat (`/api/admin/*`) vaativat ylläpitäjäroolin; pääsyn tarkistaa palvelin jokaisella kutsulla.</p>
+    </div>
+  </section>
+
+  <section id="tab-logs" role="tabpanel" hidden>
+    <div class="panel">
+      <h2 style="margin-top:0">Lokit ja auditointi</h2>
+      <div class="log" id="logBox">[esimerkki] GET /api/courses 200 OK
+[esimerkki] GET /api/progress/fast-english-b1-c2 200 OK
+[audit] ylläpitäjä: sisältö hyväksytty → viety
+[audit] ylläpitäjä: varmuuskopio otettu ennen julkaisua</div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="ghost" id="logRefreshBtn">Päivitä loki (demo)</button>
+        <span class="muted" style="font-size:13px">Uusimmat rivit ylimpänä · hallintatoimet auditointilokissa</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-jobs" role="tabpanel" hidden>
+    <div class="panel">
+      <h2 style="margin-top:0">Taustatyöt</h2>
+      <table>
+        <thead><tr><th>Työ</th><th>Tila</th><th>Eteneminen</th></tr></thead>
+        <tbody>
+          <tr><td>Videon litterointi (FR-26)</td><td id="job1State">Odottaa</td><td><div class="bar"><div id="job1Bar"></div></div></td></tr>
+          <tr><td>AI-luonnin pohjatyö (FR-16)</td><td>Valmis (esimerkki)</td><td><div class="bar"><div style="width:100%"></div></div></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="act" id="jobStartBtn">Käynnistä litterointi (demo)</button>
+        <span class="muted" style="font-size:13px">Pitkä työ ei estä muita pyyntöjä; eteneminen näkyy palkissa.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-security" role="tabpanel" hidden>
+    <div class="panel">
+      <h2 style="margin-top:0">Turvallisuus ja auditointi</h2>
+      <p class="muted">Ylläpitäjän analyysi järjestelmän tietoturvasta (demotilanne 11.12.2026): keskeiset uhat, jatkuva seuranta, kriittiset päivitykset ja auditointitaulukko. Tila-kohdat näkyvät vain ylläpitäjälle.</p>
+
+      <h3>Tietoturvauhat</h3>
+      <table>
+        <thead><tr><th>Uhka</th><th>Vakavuus</th><th>Torjunta ja tila</th></tr></thead>
+        <tbody>
+          <tr><td><b>Puuttuva tunnistautuminen</b> — kirjautuminen on demo, rajapinnat avoimia</td><td><span class="sev sev-crit">KRIITTINEN</span></td><td>Ei vielä toteutettu; FR-14 + roolit ennen julkaisua</td></tr>
+          <tr><td><b>HTTPS puuttuu</b> — tuotanto-IP ilman TLS:ää</td><td><span class="sev sev-crit">KRIITTINEN</span></td><td>TLS + verkkotunnus ennen oikeita tilejä</td></tr>
+          <tr><td><b>SQL-injektio / syötevirheet</b></td><td><span class="sev sev-high">KORKEA</span></td><td>Parametroidut kyselyt + Pydantic-validointi käytössä</td></tr>
+          <tr><td><b>XSS ja sisältöinjektio</b> (kurssisisältö renderöidään)</td><td><span class="sev sev-high">KORKEA</span></td><td>Sallitut lohkotyypit, ei raakaa HTML:ää käyttäjältä</td></tr>
+          <tr><td><b>Tiedostolataukset</b> (FR-25/30: PDF/kuvat/videot)</td><td><span class="sev sev-high">KORKEA</span></td><td>Tyyppi- ja kokorajoitukset, tallennus erillään koodista</td></tr>
+          <tr><td><b>Riippuvuus­haavoittuvuudet</b> (npm/PyPI)</td><td><span class="sev sev-high">KORKEA</span></td><td>Skannaukset CI:hyn (<code>npm audit</code>, <code>pip-audit</code>), viikkopäivitykset</td></tr>
+          <tr><td><b>Salaisuuksien vuodot</b></td><td><span class="sev sev-high">KORKEA</span></td><td>Vain ympäristömuuttujiin/vaultiin; tarkistus ennen committia</td></tr>
+          <tr><td><b>SSH- ja porttihyökkäykset</b> (Azure VM)</td><td><span class="sev sev-med">KESKITASO</span></td><td>Avainkirjautuminen, NSG vain tarvittavat lähteet</td></tr>
+          <tr><td><b>Prompt-injektiot ja AI-sisältö</b> (FR-16)</td><td><span class="sev sev-med">KESKITASO</span></td><td>Ihminen hyväksyy kaiken; aineisto datana, ei ohjeina</td></tr>
+          <tr><td><b>Tietosuoja (GDPR)</b></td><td><span class="sev sev-med">KESKITASO</span></td><td>Vientioikeus ja poistoprosessi asiakkuusvaiheessa</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Mitä seurataan</h3>
+      <table>
+        <thead><tr><th>Seurattava</th><th>Tarkistusväli</th></tr></thead>
+        <tbody>
+          <tr><td>Kirjautumisyritykset ja epäonnistumiset</td><td>Päivittäin + hälytys poikkeamasta</td></tr>
+          <tr><td>Ylläpitäjätoimet (auditointiloki)</td><td>Viikoittain</td></tr>
+          <tr><td>Riippuvuuksien haavoittuvuudet (CI-skannaus)</td><td>Jokaisessa CI-ajossa</td></tr>
+          <tr><td>Käyttöjärjestelmän ja Docker-imagen päivitykset</td><td>Viikoittain</td></tr>
+          <tr><td>Varmuuskopioiden onnistuminen</td><td>Jokaisen ajon jälkeen</td></tr>
+          <tr><td>Levyn ja resurssien käyttö sekä Azure-kustannukset</td><td>Kuukausittain + hälytysrajat</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Kriittisesti päivitettävät</h3>
+      <ul>
+        <li><b>Ennen oikeita tilejä:</b> tunnistautuminen + roolit palvelimessa ja TLS — demo-kirjautuminen ei ole tietoturvaa.</li>
+        <li><b>Viikoittain:</b> npm/Python-riippuvuudet ja VM:n järjestelmäpäivitykset (turvapäivitykset ensin).</li>
+        <li><b>Välittömästi:</b> julkistettu kriittinen haavoittuvuus — päivitä, testaa, julkaise ohitusversiona.</li>
+        <li><b>Kuukausittain:</b> palautuskoe, käyttöoikeuksien siivous, lokien läpikäynti.</li>
+      </ul>
+
+      <h3>Kokonaisvaltainen auditointi</h3>
+      <table>
+        <thead><tr><th>Alue</th><th>Tila nyt</th><th>Seuraava askel</th></tr></thead>
+        <tbody>
+          <tr><td>Tunnistautuminen ja istunnot</td><td><span class="sev sev-crit">PUUTTUU</span></td><td>FR-14, vahva tiivistys, istuntojen hallinta</td></tr>
+          <tr><td>Käyttöoikeudet ja roolit</td><td><span class="sev sev-crit">PUUTTUU</span></td><td>Roolit palvelimessa, <code>/api/admin/*</code>-suojaus</td></tr>
+          <tr><td>Syötteiden validointi</td><td><span class="sev sev-ok">OSIN OK</span></td><td>Latausvalidointi FR-25/30 myötä</td></tr>
+          <tr><td>Riippuvuudet</td><td><span class="sev sev-med">KEHITETTÄVÄ</span></td><td>Skannaukset CI-portteihin</td></tr>
+          <tr><td>Salaisuudet</td><td><span class="sev sev-med">KEHITETTÄVÄ</span></td><td>Key Vault + tarkistuslistat</td></tr>
+          <tr><td>Verkko, infra ja TLS</td><td><span class="sev sev-med">KEHITETTÄVÄ</span></td><td>TLS + SSH-kovennus julkaisussa</td></tr>
+          <tr><td>Lokitus ja auditointi</td><td><span class="sev sev-med">SUUNNITELTU</span></td><td>Lokitus + auditointiloki vaiheessa 1</td></tr>
+          <tr><td>Varmuuskopiot ja palautus</td><td><span class="sev sev-med">SUUNNITELTU</span></td><td>Prosessi + ensimmäinen palautuskoe</td></tr>
+          <tr><td>Sisältö ja lisenssit</td><td><span class="sev sev-ok">TOIMII</span></td><td>FR-29-näkymä hallintaan</td></tr>
+          <tr><td>Kehitys- ja julkaisuprosessi</td><td><span class="sev sev-ok">TOIMII</span></td><td>Staging + rollback-harjoitus</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Auditointirytmi: viikoittain riippuvuudet ja kapasiteetti · kuukausittain lokit, palautuskoe ja oikeudet · ennen jokaista tuotantojulkaisua varmuuskopio ja migraatiotestaus · puolivuosittain koko lista läpi.</p>
+    </div>
+  </section>
+
+  <section id="tab-customers" role="tabpanel" hidden>
+    <div class="panel">
+      <h2 style="margin-top:0">Asiakkuudet</h2>
+      <p class="muted">Organisaatiot, käyttäjät ja tilaukset (FR-14, FR-17, FR-23). Demodata — lisää käyttäjä testaa taulukon päivittymistä.</p>
+      <h3>Käyttäjät</h3>
+      <table id="usersTable">
+        <thead><tr><th>Nimi</th><th>Rooli</th><th>Tila</th></tr></thead>
+        <tbody>
+          <tr><td>[Käyttäjä 1]</td><td>Ylläpitäjä</td><td>Aktiivinen</td></tr>
+          <tr><td>[Käyttäjä 2]</td><td>Kouluttaja</td><td>Aktiivinen</td></tr>
+          <tr><td>[Käyttäjä 3]</td><td>Oppija</td><td>Kutsuttu</td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <input type="text" id="newUserName" placeholder="[Uuden käyttäjän nimi]" style="font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)">
+        <button type="button" class="act" id="addUserBtn">Lisää käyttäjä (demo)</button>
+      </div>
+      <h3>Tilaukset</h3>
+      <table>
+        <thead><tr><th>Organisaatio</th><th>Paketti</th><th>Tila</th></tr></thead>
+        <tbody>
+          <tr><td>[Organisaatio 1]</td><td>Team</td><td>Aktiivinen</td></tr>
+          <tr><td>[Organisaatio 2]</td><td>Creator</td><td>Kokeilu</td></tr>
+          <tr><td>[Organisaatio 3]</td><td>Pro</td><td>Aktiivinen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-content" role="tabpanel" hidden>
+    <div class="panel">
+      <h2 style="margin-top:0">Sisältö</h2>
+      <p class="muted">Kurssien julkaisutilat, lähde- ja lisenssirekisteri sekä kokeet (FR-21, FR-28, FR-29).</p>
+      <h3>Kurssit</h3>
+      <table>
+        <thead><tr><th>Kurssi</th><th>Tila</th><th>Web-osoite</th></tr></thead>
+        <tbody>
+          <tr><td>[Kurssin aihe]</td><td>Julkaistu</td><td><code>knowvera.com/[kurssin-aihe]</code></td></tr>
+          <tr><td>[Toinen kurssi]</td><td>Tarkistuksessa</td><td><code>knowvera.com/[toinen-kurssi]</code></td></tr>
+          <tr><td>[Kolmas kurssi]</td><td>Luonnos</td><td><code>knowvera.com/[kolmas-kurssi]</code></td></tr>
+        </tbody>
+      </table>
+      <h3>Lähteet ja lisenssit</h3>
+      <table>
+        <thead><tr><th>Tunniste</th><th>Lisenssi</th><th>Julkinen viite</th></tr></thead>
+        <tbody>
+          <tr><td>[SRC-XXX]</td><td>[ei määritetty]</td><td>Ei</td></tr>
+          <tr><td>[SRC-YYY]</td><td>[lisenssi]</td><td>Kyllä</td></tr>
+        </tbody>
+      </table>
+      <h3>Kokeet ja testit</h3>
+      <table>
+        <thead><tr><th>Kohde</th><th>Tyyppi</th><th>Tila</th></tr></thead>
+        <tbody>
+          <tr><td>Koe 1</td><td>Monivalinta</td><td>Luonnos</td></tr>
+          <tr><td>Testi 1</td><td>Oikein/väärin</td><td>Tarkistettu</td></tr>
+          <tr><td>Harjoitus 1</td><td>Aukkotehtävät</td><td>Hyväksytty</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-releases" role="tabpanel" hidden>
+    <div class="panel">
+      <h2 style="margin-top:0">Kehitys ja julkaisut</h2>
+      <p class="muted">Versiot, CI-portit ja julkaisuhistoria (FR-06). Demo näyttää rakenteen; oikeat tilat tulevat CI-rajapinnasta.</p>
+      <table>
+        <thead><tr><th>Versio</th><th>CI-portit</th><th>Julkaisu</th></tr></thead>
+        <tbody>
+          <tr><td>[versio X]</td><td><span class="sev sev-ok">LÄPI</span> backend + frontend + E2E</td><td>[pvm]</td></tr>
+          <tr><td>[versio Y]</td><td><span class="sev sev-med">KESKEN</span></td><td>—</td></tr>
+        </tbody>
+      </table>
+      <h3>Julkaisuputki</h3>
+      <ul>
+        <li>CI-portit: backend-testit, frontend typecheck/lint/build, E2E, Docker-savutesti.</li>
+        <li>Ennen julkaisua: varmuuskopio + migraatiot; ongelmatilanteessa rollback edelliseen imageen.</li>
+        <li>Sisältöputki hubista appiin: hyväksyntä → JSON → vienti → julkaisu.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tab-infra" role="tabpanel" hidden>
+    <div class="panel">
+      <h2 style="margin-top:0">Infra</h2>
+      <p class="muted">Palvelimet, herätys ja kustannukset (FR-24). Yksityiskohtainen esittely Infra ja ajo -sivulla.</p>
+      <table>
+        <thead><tr><th>Palvelu</th><th>Tila</th><th>Huomio</th></tr></thead>
+        <tbody>
+          <tr><td>Azure VM (Docker)</td><td><span class="status"><span class="dot ok"></span>Käynnissä</span></td><td>Automaattisammutus yöaikaan</td></tr>
+          <tr><td>Wake-on-Visit (Azure Function)</td><td><span class="status"><span class="dot warn"></span>Suunniteltu</span></td><td>FR-24: herätys profiilisivun linkistä</td></tr>
+          <tr><td>PostgreSQL</td><td><span class="status"><span class="dot warn"></span>SQLite paikallisesti</span></td><td>Tuotantoon siirryttäessä</td></tr>
+          <tr><td>Kustannusbudjetti</td><td>Seurannassa</td><td>Opiskelijakrediitit, hälytysrajat</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Varmuuskopioiden ja palautuksen toiminnot ovat Yleiskatsaus-välilehdellä.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Knowvera — backend-hallinnan esimerkkisivu. Vastaava toiminnallisuus toteutetaan vaiheittain (vaihe 1: hallintaperusta, vaihe 3: hallintapaneeli). Takaisin: <a href="backend.html" style="color:var(--primary)">Backend-sivu</a></p>
+</footer>
+
+<script>
+  // Välilehtien vaihto
+  document.querySelectorAll(".tabs button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tabs button").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      document.querySelectorAll("main > section[id^='tab-']").forEach((s) => {
+        s.hidden = s.id !== btn.dataset.tab;
+      });
+    });
+  });
+
+  // Varmuuskopio (demo): päivittää ajan ja lisää rivin lokiin
+  function stamp() {
+    const d = new Date();
+    const pad = (v) => String(v).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} klo ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  function addLog(line) {
+    const box = document.getElementById("logBox");
+    box.textContent = `[${stamp()}] ${line}\n` + box.textContent;
+  }
+  document.getElementById("backupBtn").addEventListener("click", () => {
+    document.getElementById("backupTime").textContent = stamp();
+    document.getElementById("backupMsg").textContent = "Varmuuskopio otettu (demo).";
+    addLog("audit: ylläpitäjä otti varmuuskopion");
+  });
+  document.getElementById("restoreBtn").addEventListener("click", () => {
+    document.getElementById("backupMsg").textContent =
+      "Palautus: pysäytä palvelut, palauta tietokanta- ja sisältövarmuuskopio, tarkista /api/health, käynnistä palvelut (demo-ohje).";
+  });
+  document.getElementById("logRefreshBtn").addEventListener("click", () => {
+    addLog("GET /api/health 200 OK");
+  });
+
+  // Litterointi-demotyö: etenemispalkki täyttyy vähitellen
+  let jobTimer = null;
+  document.getElementById("jobStartBtn").addEventListener("click", () => {
+    if (jobTimer) return;
+    const bar = document.getElementById("job1Bar");
+    const state = document.getElementById("job1State");
+    let pct = 0;
+    state.textContent = "Käynnissä";
+    jobTimer = setInterval(() => {
+      pct = Math.min(100, pct + 10);
+      bar.style.width = pct + "%";
+      if (pct >= 100) {
+        clearInterval(jobTimer);
+        jobTimer = null;
+        state.textContent = "Valmis (demo)";
+        addLog("taustatyö: litterointi valmis (demo)");
+      }
+    }, 350);
+  });
+  document.getElementById("addUserBtn")?.addEventListener("click", () => {
+    const input = document.getElementById("newUserName");
+    const name = (input?.value || "").trim();
+    if (!name) return;
+    const row = document.createElement("tr");
+    row.innerHTML = `<td>${name}</td><td>Oppija</td><td>Kutsuttu</td>`;
+    document.querySelector("#usersTable tbody").appendChild(row);
+    input.value = "";
+    addLog(`audit: käyttäjä lisätty: ${name} (demo)`);
+  });
+</script>
+</body>
+</html>

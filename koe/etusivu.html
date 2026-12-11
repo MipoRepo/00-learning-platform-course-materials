@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kokeiden ja testien luominen</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#17233b; --muted:#64748b;
+    --line:#e2e8f0; --primary:#2563eb; --primary-soft:#dbeafe;
+    --radius:14px; --shadow:0 1px 3px rgba(15,23,42,.08),0 4px 14px rgba(15,23,42,.06);
+  }
+  [data-theme="dark"]{
+    --bg:#0f172a; --card:#1e293b; --ink:#e8eef8; --muted:#94a3b8;
+    --line:#334155; --primary:#60a5fa; --primary-soft:#1e3a5f;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topbar .brand{font-weight:700;font-size:16px}
+  .demo-badge{background:var(--primary-soft);color:var(--primary);border:1px solid var(--primary);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+  .spacer{flex:1}
+  button, a.btn{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 15px;font-size:13.5px;text-decoration:none;display:inline-block}
+  button:hover, a.btn:hover{border-color:var(--primary)}
+  a.primary, button.primary{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+  a.primary:hover{filter:brightness(1.08)}
+  main{max-width:1100px;margin:0 auto;padding:28px 18px 40px}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:34px 36px}
+  .hero h1{margin:0 0 12px;font-size:32px;line-height:1.2}
+  .hero p{margin:0 0 14px;font-size:16px;line-height:1.6;color:var(--ink);max-width:820px}
+  .hero p.lead{color:var(--muted)}
+  .hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .step b{display:block;margin-bottom:5px;font-size:14px}
+  .step span{font-size:13.5px;color:var(--muted);line-height:1.5}
+  h2.section{font-size:21px;margin:30px 0 6px}
+  .section-note{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .course-list{display:flex;flex-direction:column;gap:12px}
+  .course{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 20px;flex-wrap:wrap}
+  .course .thumb{width:52px;height:52px;flex:none;border-radius:12px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:24px}
+  .course .info{flex:1;min-width:220px}
+  .course h3{margin:0 0 4px;font-size:17px}
+  .course p{margin:0;color:var(--muted);font-size:13.5px}
+  .chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid}
+  .chip-draft{background:#e0e7ff;border-color:#a5b4fc;color:#3730a3}
+  .chip-review{background:#fef9c3;border-color:#facc15;color:#854d0e}
+  .chip-progress{background:#fef9c3;border-color:#facc15;color:#854d0e}
+  .chip-approved{background:#dcfce7;border-color:#86efac;color:#166534}
+  .chip-todo{background:#ffedd5;border-color:#fdba74;color:#9a3412}
+  .course .actions{display:flex;gap:8px;align-items:center}
+  .new-card{border:1.5px dashed var(--line);background:transparent;border-radius:14px;padding:20px;text-align:center;color:var(--muted)}
+  .new-card p{margin:0 0 12px;font-size:14.5px}
+  footer{max-width:1100px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr} .hero{padding:24px 20px} .hero h1{font-size:25px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <span class="brand">Kokeiden luominen</span>
+    <span class="demo-badge">VISUAALINEN MALLI · DEMO</span>
+    <span class="spacer"></span>
+    <button type="button" id="themeBtn" aria-label="Vaihda vaalea ja tumma tila">🌗 Tumma tila</button>
+    <button type="button" class="primary" id="newCourseBtn">+ Luo uusi koe</button>
+    <a class="btn" href="malli.html">Avaa kokeiden hallinta</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <h1 id="heroTitle">Luo kokeita ja testejä</h1>
+    <p class="lead">Laadi kokeet, testit ja harjoitukset kurssimateriaalista valmiilla pohjilla tai tyhjästä. AI-professori analysoi kurssimateriaalin ja ehdottaa aiheet sekä koe-, testi- ja harjoitusvaihtoehdot — sinä hyväksyt ehdotukset ja muokkaat dokumentteja haluamaasi muotoon.</p>
+    <p>Jokainen koe, testi ja harjoitus rakentuu kysymyslohkoista: monivalinnoista, aukkotehtävistä, avoimista vastauksista ja pisteytyksestä. Lähteet ja materiaalit pysyvät mukana koko työn ajan, ja julkaisu tapahtuu vasta hyväksynnän jälkeen.</p>
+    <div class="cta">
+      <a class="btn primary" href="malli.html">+ Luo uusi koe</a>
+      <a class="btn" href="#omat-kurssit">Katso omat kokeet ↓</a>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1. Valitse koepohja</b><span>Valitse monivalinta-, aukkotehtävä-, testi-, essee- tai sekapohja — tai aloita tyhjästä.</span></div>
+      <div class="step"><b>2. Analysoi materiaali</b><span>AI-professori käy kurssimateriaalin läpi ja ehdottaa aiheet sekä koe-, testi- ja harjoitusvaihtoehdot.</span></div>
+      <div class="step"><b>3. Muokkaa ja julkaise</b><span>Muokkaa kysymyksiä ja pisteytystä dokumentissa, tarkista lähteet ja julkaise vasta hyväksynnän jälkeen.</span></div>
+    </div>
+  </section>
+
+  
+  <h2 class="section">Valitse koepohja</h2>
+  <p class="section-note">Eri pohjia eri tarkoituksiin. Valinta avaa hallinnan, jossa AI-professori voi ehdottaa materiaaliin sopivat aiheet ja kysymykset.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px">
+    <div style="border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px;box-shadow:var(--shadow)">
+      <h3 style="margin:0 0 6px;font-size:16px">Monivalintakoe</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5">Kysymyksiä vastausvaihtoehdoineen (A–D), yksi oikea vastaus.</p>
+      <a class="btn" href="malli.html">Valitse pohja</a>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px;box-shadow:var(--shadow)">
+      <h3 style="margin:0 0 6px;font-size:16px">Aukkotehtäväkoe</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5">Täydennettävät kohdat lauseissa ja tekstikappaleissa.</p>
+      <a class="btn" href="malli.html">Valitse pohja</a>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px;box-shadow:var(--shadow)">
+      <h3 style="margin:0 0 6px;font-size:16px">Oikein/väärin-testi</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5">Nopeat väittämät — soveltuu kertaus- ja diagnostiikkakäyttöön.</p>
+      <a class="btn" href="malli.html">Valitse pohja</a>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px;box-shadow:var(--shadow)">
+      <h3 style="margin:0 0 6px;font-size:16px">Yhdistämistehtävä</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5">Parit ja niiden yhdistäminen — käsitteet ja määritelmät.</p>
+      <a class="btn" href="malli.html">Valitse pohja</a>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px;box-shadow:var(--shadow)">
+      <h3 style="margin:0 0 6px;font-size:16px">Avoin vastaus / essee</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5">Kirjoitustehtävät ja pisteytysohjeet arvioijalle.</p>
+      <a class="btn" href="malli.html">Valitse pohja</a>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px;box-shadow:var(--shadow)">
+      <h3 style="margin:0 0 6px;font-size:16px">Sekapohja</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5">Yhdistelmä monivalintoja, aukkoja ja avoimia tehtäviä.</p>
+      <a class="btn" href="malli.html">Valitse pohja</a>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px;box-shadow:var(--shadow)">
+      <h3 style="margin:0 0 6px;font-size:16px">Tyhjä pohja</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5">Aloita pelkällä otsikolla ja lisää kysymykset itse.</p>
+      <a class="btn" href="malli.html">Valitse pohja</a>
+    </div>
+  </div>
+
+<h2 class="section" id="omat-kurssit">Omat kokeet, testit ja harjoitukset</h2>
+  <p class="section-note">Kaikki luomasi kokeet, testit ja harjoitukset yhdessä paikassa. Klikkaa ”Muokkaa” avataksesi kohteen kokeiden hallinnassa.</p>
+
+  <div class="course-list" id="courseList">
+    <article class="course">
+      <div class="thumb" aria-hidden="true">📘</div>
+      <div class="info">
+        <h3>Koe 1 — Monivalinta</h3>
+        <p>[N] kysymystä · [pohjan nimi] · päivitetty [pvm]</p>
+      </div>
+      <span class="chip chip-progress">kesken</span>
+      <div class="actions"><a class="btn" href="malli.html">Muokkaa</a></div>
+    </article>
+
+    <article class="course">
+      <div class="thumb" aria-hidden="true">📗</div>
+      <div class="info">
+        <h3>Testi 1 — Oikein/väärin</h3>
+        <p>[N] kysymystä · [pohjan nimi] · päivitetty [pvm]</p>
+      </div>
+      <span class="chip chip-draft">luonnos</span>
+      <div class="actions"><a class="btn" href="malli.html">Muokkaa</a></div>
+    </article>
+
+    <article class="course">
+      <div class="thumb" aria-hidden="true">📙</div>
+      <div class="info">
+        <h3>Harjoitus 1 — Aukkotehtävät</h3>
+        <p>[N] kysymystä · [pohjan nimi] · päivitetty [pvm]</p>
+      </div>
+      <span class="chip chip-review">tarkistuksessa</span>
+      <div class="actions"><a class="btn" href="malli.html">Muokkaa</a></div>
+    </article>
+
+    <article class="course">
+      <div class="thumb" aria-hidden="true">📕</div>
+      <div class="info">
+        <h3>Koe 2 — Sekapohja</h3>
+        <p>[N] kysymystä · [pohjan nimi] · päivitetty [pvm]</p>
+      </div>
+      <span class="chip chip-approved">hyväksytty</span>
+      <div class="actions"><a class="btn" href="malli.html">Muokkaa</a></div>
+    </article>
+  </div>
+
+  <div class="new-card" style="margin-top:14px">
+    <p>Eikö koetta vielä ole? Valitse pohja yltä tai aloita uusi koe AI-professorin avulla.</p>
+    <a class="btn primary" href="malli.html">+ Luo uusi koe</a>
+  </div>
+</main>
+
+<footer>
+  <p>Tämä sivu on geneerinen visuaalinen malli (etusivu.html) kurssin luonnin demoa varten. Kurssien nimet ovat paikkamerkkejä (Kurssi 1, Kurssi 2 …), eikä sivu tallenna tietoja. Kurssinhallinnan malli: <a href="malli.html" style="color:var(--primary)">malli.html</a>.</p>
+</footer>
+
+<script>
+  // Luo uusi kurssi: lisää demona uuden kurssin listaan seuraavalla numerolla
+  document.getElementById("newCourseBtn").addEventListener("click", () => {
+    const list = document.getElementById("courseList");
+    const n = list.querySelectorAll(".course").length + 1;
+    const art = document.createElement("article");
+    art.className = "course";
+    art.innerHTML = `<div class="thumb" aria-hidden="true">📘</div>
+      <div class="info"><h3>Koe ${n}</h3><p>[N] kysymystä · [pohjan nimi] · päivitetty [pvm]</p></div>
+      <span class="chip chip-draft">luonnos</span>
+      <div class="actions"><a class="btn" href="malli.html">Muokkaa</a></div>`;
+    list.appendChild(art);
+    art.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  const themeBtn = document.getElementById("themeBtn");
+  themeBtn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme !== "dark";
+    root.dataset.theme = dark ? "dark" : "light";
+    themeBtn.textContent = dark ? "☀ Vaalea tila" : "🌗 Tumma tila";
+  });
+</script>
+</body>
+</html>

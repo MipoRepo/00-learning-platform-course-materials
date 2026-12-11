@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infra ja ajo — Knowvera-hallinta</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav a:hover{color:var(--ink);background:var(--bg)}
+  nav a.active{color:var(--primary);background:var(--primary-soft)}
+  main{max-width:1150px;margin:0 auto;padding:26px 18px 44px}
+  h1{font-size:30px;margin:4px 0 10px}
+  h2{font-size:21px;margin:30px 0 10px}
+  h3{font-size:16px;margin:18px 0 6px}
+  p,li{line-height:1.65}
+  .lead{font-size:16.5px;max-width:860px}
+  .muted{color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.06);margin-top:14px}
+  table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;font-size:14px;margin-top:10px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--primary-soft);font-weight:600}
+  code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <img src="logo.png" alt="Knowvera">
+    <nav aria-label="Hallinnan sivut">
+      <a href="index.html" class="">Kokonaiskuva</a>
+      <a href="backend.html" class="">Backend</a>
+      <a href="asiakkuudet.html" class="">Asiakkuudet</a>
+      <a href="kehitys.html" class="">Kehitys ja julkaisut</a>
+      <a href="infra.html" class="active">Infra ja ajo</a>
+    
+      <a href="backend-demo.html">Backend-demo</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <h1>Infra ja ajo</h1>
+  <p class="lead">Tuotanto pyörii Azure VM:llä Docker-konteissa. Hallinta kattaa palvelinten elinkaaren, herätyksen käyttötarkoituksen mukaan, kustannukset sekä valvonnan — niin että palvelu maksaa vain käytettäessä.</p>
+
+  <h2>Palvelinympäristö</h2>
+  <table>
+    <thead><tr><th>Alue</th><th>Käytäntö</th></tr></thead>
+    <tbody>
+      <tr><td>Palvelimet</td><td>Azure VM (Ubuntu, Docker): backend portissa 8000, frontend 3000, SSH 22. NSG-säännöt vain tarpeellisille lähteille.</td></tr>
+      <tr><td>Automaattinen sammutus</td><td>VM dealloikoidaan yöaikaan ja viikonloppuisin — sammutettuna kone ei kuluta laskutusta.</td></tr>
+      <tr><td>Herätys vierailusta (FR-24)</td><td>Profiilisivun linkki kutsuu Azure Functionia, joka käynnistää VM:n hallitulla identiteetillä; vierailija ohjataan sovellukseen terveystarkistuksen vastattua.</td></tr>
+      <tr><td>Julkaisu</td><td>Docker-image CI:stä tai palvelimelta; frontendin API-osoite sidotaan build-vaiheessa; verkkotunnus + TLS tuotannossa.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Kustannusten hallinta</h2>
+  <ul>
+    <li>Budjetti ja kustannushälytykset Azureen (esimerkki: opiskelijatilin krediitit ja kuukausiennuste).</li>
+    <li>Dealloikoidun VM:n säilytyskulut tarkistetaan Cost Managementista — herätysmalli pitää kiinteät kulut olemattomina.</li>
+    <li>Palveluiden (tietokanta, valvonta, sähköposti) hintavaikutukset arvioidaan ennen käyttöönottoa.</li>
+  </ul>
+
+  <h2>Valvonta, lokit ja hälytykset</h2>
+  <ul>
+    <li>Terveystarkistusten seuranta (<code>/api/health</code>) ja hälytykset kriittisistä virheistä sovittuun kanavaan.</li>
+    <li>Lokien säilytys ja haku ongelmatilanteissa; ylläpitotoimet auditointilokissa.</li>
+    <li>Kuukausittainen ylläpitotarkistus: päivitykset, varmuuskopiot, levyn käyttö, kustannukset.</li>
+  </ul>
+
+  <h2>Varmuuskopiot ja palautus</h2>
+  <ul>
+    <li>PostgreSQL ja sisältö-/mediamateriaalit varmuuskopiodaan ajastetusti ja ennen jokaista julkaisua.</li>
+    <li>Palautusohje testattu harjoituksella; palautusaika ja -piste dokumentoitu.</li>
+  </ul>
+
+  <h2>Salaisuudet ja ympäristöt</h2>
+  <ul>
+    <li>Ympäristömuuttujat palvelimella; salaisuudet eivät kuulu imageen eivätkä repositorioon — tuotannossa Azure Key Vault tai vastaava.</li>
+    <li>Konfiguraatioeroavaisuudet (dev/staging/tuotanto) hallitaan ympäristöittäin, ei koodimuutoksin.</li>
+  </ul>
+
+</main>
+<footer>
+  <p>Knowvera — sovelluksen ja asiakkuuksien hallinnan suunnitelmaesitys. Kokonaiskuva: <a href="index.html">index.html</a>.</p>
+</footer>
+</body>
+</html>
