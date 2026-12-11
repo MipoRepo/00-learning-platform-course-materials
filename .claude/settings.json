@@ -18,7 +18,18 @@
       "Bash(git commit:*)",
       "Bash(git push:*)",
       "Bash(py -3 -m pip install:*)",
-      "Bash(gh auth *)"
+      "Bash(gh auth *)",
+      "Bash(py -3 -I \"C:/Users/mikko/AppData/Local/Temp/tee_kollaasi.py\")",
+      "Bash(node \"C:/Users/mikko/AppData/Local/Temp/kuvaa_ai_valilehti.cjs\")",
+      "Read(//c/Users/mikko/AppData/Local/Temp/app-kuvat/**)",
+      "Bash(py -3 -I \"C:/Users/mikko/AppData/Local/Temp/tee_kollaasi2.py\")",
+      "Bash(py -3 -I \"C:/Users/mikko/AppData/Local/Temp/tee_kollaasi3.py\")",
+      "Bash(py -3 -I \"C:/Users/mikko/AppData/Local/Temp/tee_2kielinen_readme.py\")",
+      "Bash(curl -s -o /dev/null -w \"EN etusivu: %{http_code}\\\\n\" http://localhost:8001/en/index.html)",
+      "Bash(curl -s -o /dev/null -w \"EN admin: %{http_code}\\\\n\" http://localhost:8001/en/08-admin-hallinta/)",
+      "Bash(curl -s http://localhost:8001/en/01-vaatimusmaarittely/toiminnalliset-vaatimukset.html)",
+      "Bash(PYTHONIOENCODING=utf-8 py -3 -I \"C:/Users/mikko/AppData/Local/Temp/tee_materials_en.py\")",
+      "Bash(py -3 -m mkdocs serve -a localhost:8002)"
     ],
     "deny": [
       "Read(.env)",

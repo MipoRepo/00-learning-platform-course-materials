@@ -40,6 +40,9 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+extra_javascript:
+  - javascripts/lang-toggle.js
+
 markdown_extensions:
   - admonition
   - attr_list
